@@ -98,6 +98,62 @@ class Peak:
         return self.x1 - self.x0
 
 
+@dataclasses.dataclass(frozen=True)
+class RiseStart:
+    """Diagnostics for the detected start point of a rising curve."""
+
+    x: float
+    y: float
+    peak_x: float
+    peak_y: float
+    is_fallback: bool
+
+
+@dataclasses.dataclass(frozen=True)
+class _BackgroundSignal:
+    values: pd.Series
+    end_index: int
+
+
+def _find_background_signal(
+    df: pd.DataFrame,
+    *,
+    window: int,
+    k: int,
+) -> _BackgroundSignal:
+    rolling = df["y"].rolling(window)
+    sup_noise = rolling.mean().to_numpy() + k * rolling.std().to_numpy()
+    mask = df["y"].gt(sup_noise).shift(-1, fill_value=False)
+    background_end_index = np.flatnonzero(mask.to_numpy())
+    if len(background_end_index) == 0:
+        return _BackgroundSignal(pd.Series(dtype=float), 0)
+    end_index = int(background_end_index[0])
+    background = df["y"][df["x"].le(float(df["x"].iloc[end_index]))]
+    return _BackgroundSignal(background, end_index)
+
+
+def _trim_background_signal(background: pd.Series) -> pd.Series:
+    if background.empty:
+        return background
+    lower = background.quantile(0.05)
+    upper = background.quantile(0.95)
+    return background[background.between(lower, upper)]
+
+
+def _get_background_stats(
+    background: pd.Series,
+    *,
+    fallback_zero: bool,
+) -> tuple[float, float]:
+    trimmed = _trim_background_signal(background)
+    baseline = float(trimmed.mean())
+    noise_std = float(trimmed.std(ddof=0))
+    if fallback_zero:
+        baseline = baseline if np.isfinite(baseline) else 0.0
+        noise_std = noise_std if np.isfinite(noise_std) else 0.0
+    return baseline, noise_std
+
+
 def find_peaks(
     xdata: abc.Collection[float],
     ydata: abc.Collection[float],
@@ -258,19 +314,81 @@ def find_scdc(  # SCDC: the Start Coordinates of a Decay Curve
     # Determine a range of the background signal
     window, k = _window, _k
     df = pd.DataFrame(dict(x=xdata, y=ydata))
-    rolling = df["y"].rolling(window)
-    sup_noise = rolling.mean().to_numpy() + k * rolling.std().to_numpy()
-    background = df["y"][
-        df["x"].le(df["x"][df["y"].gt(sup_noise).shift(-1, fill_value=False)].min())
-    ]
-    baseline = background[
-        background.between(background.quantile(0.05), background.quantile(0.95))
-    ].mean()
+    background = _find_background_signal(df, window=window, k=k)
+    baseline, _ = _get_background_stats(background.values, fallback_zero=False)
     # Determine (x, y) coordinates of a start point
     index = np.arange(len(xdata))[
         (df.index < df["y"].argmax()) & (df["y"] < baseline)
     ].max()
     return (float(df["x"][index]), float(df["y"][index]))
+
+
+def find_rise_start(
+    xdata: abc.Collection[float],
+    ydata: abc.Collection[float],
+    *,
+    _window: int = 10,
+    _k: int = 2,
+) -> RiseStart:
+    """
+    Finds the start point of a rising curve.
+
+    The primary start point is the local minimum immediately before the peak,
+    searched after the estimated background region.
+
+    Parameters
+    ----------
+    xdata : collections.abc.Collection[float]
+        The independent data for x axis.
+    ydata : collections.abc.Collection[float]
+        The dependent data for y axis.
+
+    Returns
+    -------
+    RiseStart
+        Diagnostics for the detected rise start.
+    """
+    validate_xdata_and_ydata(xdata, ydata)
+
+    df = pd.DataFrame(dict(x=xdata, y=ydata))
+    background = _find_background_signal(df, window=_window, k=_k)
+    peak_index = int(df["y"].argmax())
+    peak_x = float(df["x"].iloc[peak_index])
+    peak_y = float(df["y"].iloc[peak_index])
+
+    if peak_index > 0:
+        y_values = df["y"].to_numpy(dtype=float)
+        search_start_index = min(max(background.end_index, 0), peak_index - 1)
+        pre_peak_y = y_values[search_start_index:peak_index]
+        start_index = None
+        for index in range(peak_index - 1, search_start_index, -1):
+            if (
+                y_values[index] <= y_values[index - 1]
+                and y_values[index] < y_values[index + 1]
+            ):
+                start_index = index
+                break
+        if start_index is None:
+            min_y = float(pre_peak_y.min())
+            start_index = (
+                int(np.flatnonzero(pre_peak_y == min_y)[-1]) + search_start_index
+            )
+        start_y = float(y_values[start_index])
+        return RiseStart(
+            x=float(df["x"].iloc[start_index]),
+            y=start_y,
+            peak_x=peak_x,
+            peak_y=peak_y,
+            is_fallback=False,
+        )
+
+    return RiseStart(
+        x=peak_x,
+        y=peak_y,
+        peak_x=peak_x,
+        peak_y=peak_y,
+        is_fallback=True,
+    )
 
 
 def determine_fit_range_dc(
