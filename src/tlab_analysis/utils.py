@@ -6,6 +6,7 @@ import typing as t
 from collections import abc
 
 import numpy as np
+import numpy.typing as npt
 import pandas as pd
 from scipy import interpolate, optimize, signal
 
@@ -77,6 +78,258 @@ def smooth(x: abc.Collection[float], window: int | float = 3) -> list[float]:
     return (
         pd.Series(list(x)).rolling(_window, center=True, min_periods=1).mean().to_list()
     )
+
+
+def _as_sorted_arrays(
+    xdata: abc.Collection[float],
+    ydata: abc.Collection[float],
+) -> tuple[npt.NDArray[np.float64], npt.NDArray[np.float64]]:
+    validate_xdata_and_ydata(xdata, ydata)
+    x = np.asarray(list(xdata), dtype=float)
+    y = np.asarray(list(ydata), dtype=float)
+    finite = np.isfinite(x) & np.isfinite(y)
+    if not finite.any():
+        raise ValueError("`xdata` and `ydata` must contain finite values")
+    x = x[finite]
+    y = y[finite]
+    order = np.argsort(x)
+    return x[order], y[order]
+
+
+def _odd_window_length(n: int, window_length: int, polyorder: int) -> int:
+    window = min(max(int(window_length), polyorder + 2), n)
+    if window % 2 == 0:
+        window -= 1
+    if window <= polyorder:
+        window = polyorder + 1
+        if window % 2 == 0:
+            window += 1
+    return min(window, n if n % 2 == 1 else n - 1)
+
+
+def estimate_pl_envelope(
+    wavelength: abc.Collection[float],
+    intensity: abc.Collection[float],
+    *,
+    method: str = "savgol",
+    window_length: int = 101,
+    polyorder: int = 3,
+    floor: float | None = None,
+) -> npt.NDArray[np.float64]:
+    """
+    Estimates a smooth PL envelope from a wavelength spectrum.
+
+    Parameters
+    ----------
+    wavelength : collections.abc.Collection[float]
+        Wavelength values in nanometers.
+    intensity : collections.abc.Collection[float]
+        Observed PL intensity.
+    method : str
+        Envelope method. Currently only ``"savgol"`` is supported.
+    window_length : int
+        Savitzky-Golay window length. It is clipped to the data size and forced
+        to be odd.
+    polyorder : int
+        Polynomial order for the Savitzky-Golay filter.
+    floor : float | None
+        Minimum allowed envelope value. If omitted, a small positive value is
+        estimated from the data.
+
+    Returns
+    -------
+    numpy.ndarray
+        Estimated envelope aligned with wavelength sorted in ascending order.
+    """
+    wavelength_array, intensity_array = _as_sorted_arrays(wavelength, intensity)
+    if method != "savgol":
+        raise ValueError(f"Unsupported envelope method: {method}")
+
+    data_floor = (
+        float(floor)
+        if floor is not None
+        else max(float(np.nanmax(np.abs(intensity_array))) * 1e-9, 1e-12)
+    )
+    if len(wavelength_array) <= polyorder + 2:
+        return np.maximum(intensity_array, data_floor)
+
+    window = _odd_window_length(len(wavelength_array), window_length, polyorder)
+    envelope = signal.savgol_filter(
+        intensity_array,
+        window_length=window,
+        polyorder=min(polyorder, window - 1),
+        mode="interp",
+    )
+    return np.maximum(envelope, data_floor)
+
+
+def extract_fabry_fringe(
+    wavelength: abc.Collection[float],
+    intensity: abc.Collection[float],
+    *,
+    envelope: abc.Collection[float] | None = None,
+    mode: str = "denominator",
+    epsilon: float = 1e-12,
+) -> tuple[
+    npt.NDArray[np.float64],
+    npt.NDArray[np.float64],
+    npt.NDArray[np.float64],
+    npt.NDArray[np.float64],
+]:
+    """
+    Extracts the Fabry-Perot fringe from an observed PL spectrum.
+
+    The assumed observation model is
+    ``I_obs(lambda) = I_PL(lambda) / D(lambda)`` where lambda is wavelength in nm.
+    In ``mode="denominator"``, the extracted fringe is
+    ``R(lambda) = I_env(lambda) / I_obs(lambda)`` and ``u = 1 / lambda``.
+
+    Returns
+    -------
+    tuple[numpy.ndarray, numpy.ndarray, numpy.ndarray, numpy.ndarray]
+        ``wavelength``, ``u``, ``fringe``, and ``envelope`` arrays aligned with
+        wavelength sorted in ascending order.
+    """
+    if mode != "denominator":
+        raise ValueError(f"Unsupported fringe extraction mode: {mode}")
+
+    wavelength_array, intensity_array = _as_sorted_arrays(wavelength, intensity)
+    if envelope is None:
+        envelope_array = estimate_pl_envelope(wavelength_array, intensity_array)
+    else:
+        _, envelope_array = _as_sorted_arrays(wavelength, envelope)
+
+    denominator = np.where(
+        np.abs(intensity_array) < epsilon,
+        np.sign(intensity_array) * epsilon + (intensity_array == 0) * epsilon,
+        intensity_array,
+    )
+    fringe = envelope_array / denominator
+    u = 1.0 / wavelength_array
+    return wavelength_array, u, fringe, envelope_array
+
+
+def estimate_fabry_phase_fft(
+    wavelength: abc.Collection[float],
+    fringe: abc.Collection[float],
+    *,
+    freq_min: float = 5000.0,
+    freq_max: float = 80000.0,
+    n_grid: int | None = None,
+    apply_window: bool = True,
+    fallback_phase: float = 97919.534816,
+) -> tuple[float, npt.NDArray[np.float64], npt.NDArray[np.float64]]:
+    """
+    Estimates Fabry-Perot phase from a fringe in inverse-wavelength space.
+
+    The denominator model is ``D(lambda) = 0.5 + F sin^2(P / lambda)``.
+    With ``u = 1 / lambda``, this becomes
+    ``D(u) = 0.5 + F / 2 - F / 2 cos(2 P u)``. Comparing with
+    ``cos(2 pi f u)`` gives ``P = pi f``.
+
+    Returns
+    -------
+    tuple[float, numpy.ndarray, numpy.ndarray]
+        Estimated ``fp_phase`` in nm, FFT frequency in u-space, and FFT
+        amplitude spectrum.
+    """
+    import warnings
+
+    wavelength_array, fringe_array = _as_sorted_arrays(wavelength, fringe)
+    u = 1.0 / wavelength_array
+    order = np.argsort(u)
+    u = u[order]
+    fringe_array = fringe_array[order]
+
+    if len(u) < 4 or u.max() <= u.min():
+        warnings.warn("FFT phase estimate needs at least four distinct points")
+        return fallback_phase, np.array([], dtype=float), np.array([], dtype=float)
+
+    grid_size = int(n_grid or max(256, min(4096, len(u) * 4)))
+    u_grid = np.linspace(float(u.min()), float(u.max()), grid_size)
+    fringe_grid = np.interp(u_grid, u, fringe_array)
+    signal_for_fft = fringe_grid - np.mean(fringe_grid)
+    if apply_window:
+        signal_for_fft = signal_for_fft * np.hanning(len(signal_for_fft))
+
+    spacing = float(u_grid[1] - u_grid[0])
+    freq = np.fft.rfftfreq(len(u_grid), d=spacing)
+    spectrum = np.abs(np.fft.rfft(signal_for_fft))
+    mask = (freq >= freq_min) & (freq <= freq_max)
+    if not mask.any() or np.nanmax(spectrum[mask]) <= 0:
+        warnings.warn("No clear FFT peak was found; using fallback phase")
+        return fallback_phase, freq, spectrum
+
+    peak_index = np.flatnonzero(mask)[int(np.argmax(spectrum[mask]))]
+    return float(np.pi * freq[peak_index]), freq, spectrum
+
+
+def fit_fabry_fringe_u_space(
+    wavelength: abc.Collection[float],
+    fringe: abc.Collection[float],
+    *,
+    phase0: float | None = None,
+    finesse0: float | None = None,
+    phase_bounds: tuple[float, float] = (1.0, 200000.0),
+    finesse_bounds: tuple[float, float] = (0.0, 1.0),
+    loss: str = "soft_l1",
+    max_nfev: int = 5000,
+) -> tuple[
+    float,
+    float,
+    npt.NDArray[np.float64],
+    npt.NDArray[np.float64],
+]:
+    """
+    Fits an extracted Fabry-Perot fringe in inverse-wavelength space.
+
+    The fitted helper model is ``fringe(u) = C + A sin^2(P u + phi)`` where
+    ``u = 1 / wavelength`` in 1/nm. ``P`` is returned as the initial
+    ``fp_phase`` for the final PL fit. ``C`` and ``phi`` are nuisance parameters
+    used only for this prefit. The returned ``fp_finesse`` rescales ``A`` to the
+    final denominator baseline of 0.5, so envelope-scale errors do not directly
+    bias the final initial value.
+    """
+    wavelength_array, fringe_array = _as_sorted_arrays(wavelength, fringe)
+    u = 1.0 / wavelength_array
+    order = np.argsort(u)
+    u_fit = u[order]
+    fringe_fit = fringe_array[order]
+
+    if phase0 is None:
+        phase0 = estimate_fabry_phase_fft(wavelength_array, fringe_array)[0]
+    amplitude0 = float(np.nanpercentile(fringe_fit, 95) - np.nanpercentile(fringe_fit, 5))
+    amplitude0 = max(amplitude0, 1e-6)
+    if finesse0 is None:
+        finesse0 = amplitude0
+    c0 = float(np.nanmedian(fringe_fit))
+    initial = np.array([c0, finesse0, phase0, 0.0], dtype=float)
+    lower = np.array([-np.inf, finesse_bounds[0], phase_bounds[0], -2 * np.pi])
+    upper = np.array([np.inf, finesse_bounds[1], phase_bounds[1], 2 * np.pi])
+    initial = np.clip(initial, lower, upper)
+
+    def fringe_model(
+        params: npt.NDArray[np.float64],
+        x: npt.NDArray[np.float64],
+    ) -> npt.NDArray[np.float64]:
+        c, amplitude, phase, phi = params
+        return c + amplitude * np.sin(phase * x + phi) ** 2
+
+    scale = max(float(np.nanstd(fringe_fit)), 1e-12)
+    result = optimize.least_squares(
+        lambda params: (fringe_model(params, u_fit) - fringe_fit) / scale,
+        initial,
+        bounds=(lower, upper),
+        loss=loss,
+        max_nfev=max_nfev,
+        x_scale="jac",
+    )
+    fit_params = result.x
+    fit_curve = fringe_model(fit_params, u)
+    c, amplitude = float(fit_params[0]), float(fit_params[1])
+    finesse_est = amplitude if c <= 0 or not np.isfinite(c) else amplitude * 0.5 / c
+    finesse_est = float(np.clip(finesse_est, finesse_bounds[0], finesse_bounds[1]))
+    return float(fit_params[2]), finesse_est, fit_params, fit_curve
 
 
 @dataclasses.dataclass(frozen=True)

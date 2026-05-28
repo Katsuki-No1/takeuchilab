@@ -235,6 +235,62 @@ def test_find_rise_start_uses_minimum_before_single_peak() -> None:
     assert rise_start.peak_y == pytest.approx(y[25])
 
 
+def test_estimate_pl_envelope_handles_unsorted_input() -> None:
+    wavelength = np.array([500.0, 490.0, 510.0, 480.0, 520.0])
+    intensity = np.array([10.0, 8.0, 9.0, 7.0, 6.0])
+
+    envelope = utils.estimate_pl_envelope(
+        wavelength,
+        intensity,
+        window_length=9,
+        polyorder=2,
+    )
+
+    assert len(envelope) == len(wavelength)
+    assert np.all(envelope > 0)
+
+
+def test_fabry_prefit_estimates_synthetic_phase_and_finesse() -> None:
+    rng = np.random.default_rng(42)
+    wavelength = np.linspace(470.0, 560.0, 640)
+    pl_envelope = 10000.0 * np.exp(-0.5 * ((wavelength - 515.0) / 20.0) ** 2) + 200
+    phase_true = 98000.0
+    finesse_true = 0.1
+    denominator = 0.5 + finesse_true * np.sin(phase_true / wavelength) ** 2
+    intensity = pl_envelope / denominator + rng.normal(0.0, 20.0, wavelength.size)
+
+    envelope = utils.estimate_pl_envelope(
+        wavelength,
+        intensity,
+        window_length=151,
+        polyorder=3,
+    )
+    wavelength_out, _, fringe, _ = utils.extract_fabry_fringe(
+        wavelength,
+        intensity,
+        envelope=envelope,
+    )
+    phase_fft, _, _ = utils.estimate_fabry_phase_fft(
+        wavelength_out,
+        fringe,
+        freq_min=10000,
+        freq_max=60000,
+    )
+    phase_est, finesse_est, fit_params, fit_curve = utils.fit_fabry_fringe_u_space(
+        wavelength_out,
+        fringe,
+        phase0=phase_fft,
+        finesse0=finesse_true,
+        phase_bounds=(80000, 120000),
+        finesse_bounds=(0, 0.5),
+    )
+
+    assert phase_est == pytest.approx(phase_true, rel=0.02)
+    assert finesse_est == pytest.approx(finesse_true, abs=0.03)
+    assert fit_params.shape == (4,)
+    assert fit_curve.shape == wavelength.shape
+
+
 @pytest.mark.skip("deprecated on version 0.6.0")
 @pytest.mark.parametrize("x0", [0.1, 0.2])
 @pytest.mark.parametrize("tau", [0.1, 0.2, 0.3, 0.4])
