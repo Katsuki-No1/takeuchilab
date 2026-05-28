@@ -127,6 +127,170 @@ def test_find_scdc(x0: float, y0: float, tau: float, seed: int) -> None:
     assert y_err < eps, f"y_err is too large: {y_err:.6g}"
 
 
+def _make_rising_signal(
+    *,
+    start_index: int,
+    peak_index: int,
+    baseline: float,
+    amplitude: float,
+    background: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    x = np.arange(60, dtype=float)
+    y = np.full(x.size, baseline, dtype=float)
+    if background is not None:
+        y[: len(background)] += background
+
+    rise = np.linspace(
+        amplitude / (peak_index - start_index + 1),
+        amplitude,
+        peak_index - start_index + 1,
+    )
+    y[start_index : peak_index + 1] = baseline + rise
+    if peak_index + 1 < len(y):
+        y[peak_index + 1 :] = baseline + np.linspace(
+            amplitude * 0.9,
+            amplitude * 0.5,
+            len(y) - peak_index - 1,
+        )
+    return x, y
+
+
+def test_find_rise_start_detects_known_start() -> None:
+    rng = np.random.default_rng(0)
+    background = rng.normal(0.0, 0.01, size=20)
+    x, y = _make_rising_signal(
+        start_index=20,
+        peak_index=35,
+        baseline=0.2,
+        amplitude=10.0,
+        background=background,
+    )
+    rise_start = utils.find_rise_start(list(x), list(y))
+
+    assert rise_start.is_fallback is False
+    assert rise_start.x == pytest.approx(x[19])
+    assert rise_start.y == pytest.approx(y[19])
+    assert rise_start.peak_x == pytest.approx(x[35])
+    assert rise_start.peak_y == pytest.approx(y[35])
+
+
+def test_find_rise_start_uses_minimum_before_peak_after_background() -> None:
+    background = np.array([0.0, 1.0, -1.0, 1.0, -1.0] * 4, dtype=float)
+    x, y = _make_rising_signal(
+        start_index=25,
+        peak_index=35,
+        baseline=10.0,
+        amplitude=40.0,
+        background=background,
+    )
+    rise_start = utils.find_rise_start(list(x), list(y))
+
+    assert rise_start.is_fallback is False
+    assert rise_start.x == pytest.approx(x[24])
+    assert rise_start.y == pytest.approx(y[24])
+
+
+def test_find_rise_start_ignores_early_noise_minimum() -> None:
+    rng = np.random.default_rng(1)
+    background = rng.normal(0.0, 0.01, size=20)
+    x, y = _make_rising_signal(
+        start_index=20,
+        peak_index=35,
+        baseline=5.0,
+        amplitude=100.0,
+        background=background,
+    )
+    rise_start = utils.find_rise_start(list(x), list(y))
+
+    assert rise_start.is_fallback is False
+    assert rise_start.x == pytest.approx(x[19])
+    assert rise_start.y == pytest.approx(y[19])
+
+
+def test_find_rise_start_rejects_single_spike() -> None:
+    x = np.arange(60, dtype=float)
+    y = np.zeros_like(x)
+    y[20] = 1.0
+    y[30:41] = np.linspace(2.0, 20.0, 11)
+    y[41:] = np.linspace(18.0, 10.0, len(y) - 41)
+
+    rise_start = utils.find_rise_start(list(x), list(y))
+
+    assert rise_start.is_fallback is False
+    assert rise_start.x == pytest.approx(x[29])
+    assert rise_start.y == pytest.approx(y[29])
+
+
+def test_find_rise_start_uses_minimum_before_single_peak() -> None:
+    x = np.arange(40, dtype=float)
+    y = np.zeros_like(x)
+    y[25] = 10.0
+
+    rise_start = utils.find_rise_start(list(x), list(y))
+
+    assert rise_start.is_fallback is False
+    assert rise_start.x == pytest.approx(x[24])
+    assert rise_start.y == pytest.approx(y[24])
+    assert rise_start.peak_x == pytest.approx(x[25])
+    assert rise_start.peak_y == pytest.approx(y[25])
+
+
+def test_estimate_pl_envelope_handles_unsorted_input() -> None:
+    wavelength = np.array([500.0, 490.0, 510.0, 480.0, 520.0])
+    intensity = np.array([10.0, 8.0, 9.0, 7.0, 6.0])
+
+    envelope = utils.estimate_pl_envelope(
+        wavelength,
+        intensity,
+        window_length=9,
+        polyorder=2,
+    )
+
+    assert len(envelope) == len(wavelength)
+    assert np.all(envelope > 0)
+
+
+def test_fabry_prefit_estimates_synthetic_phase_and_finesse() -> None:
+    rng = np.random.default_rng(42)
+    wavelength = np.linspace(470.0, 560.0, 640)
+    pl_envelope = 10000.0 * np.exp(-0.5 * ((wavelength - 515.0) / 20.0) ** 2) + 200
+    phase_true = 98000.0
+    finesse_true = 0.1
+    denominator = 0.5 + finesse_true * np.sin(phase_true / wavelength) ** 2
+    intensity = pl_envelope / denominator + rng.normal(0.0, 20.0, wavelength.size)
+
+    envelope = utils.estimate_pl_envelope(
+        wavelength,
+        intensity,
+        window_length=151,
+        polyorder=3,
+    )
+    wavelength_out, _, fringe, _ = utils.extract_fabry_fringe(
+        wavelength,
+        intensity,
+        envelope=envelope,
+    )
+    phase_fft, _, _ = utils.estimate_fabry_phase_fft(
+        wavelength_out,
+        fringe,
+        freq_min=10000,
+        freq_max=60000,
+    )
+    phase_est, finesse_est, fit_params, fit_curve = utils.fit_fabry_fringe_u_space(
+        wavelength_out,
+        fringe,
+        phase0=phase_fft,
+        finesse0=finesse_true,
+        phase_bounds=(80000, 120000),
+        finesse_bounds=(0, 0.5),
+    )
+
+    assert phase_est == pytest.approx(phase_true, rel=0.02)
+    assert finesse_est == pytest.approx(finesse_true, abs=0.03)
+    assert fit_params.shape == (4,)
+    assert fit_curve.shape == wavelength.shape
+
+
 @pytest.mark.skip("deprecated on version 0.6.0")
 @pytest.mark.parametrize("x0", [0.1, 0.2])
 @pytest.mark.parametrize("tau", [0.1, 0.2, 0.3, 0.4])
