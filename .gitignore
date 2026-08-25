@@ -81,6 +81,7 @@ target/
 # Local analysis data and generated results
 data/
 results/
+outputs/
 *.img
 .~lock.*#
 =4.2.0
