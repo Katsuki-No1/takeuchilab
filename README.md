@@ -147,6 +147,239 @@ print(params)
 
 ![fitting curve](./resources/images/trpl/v-figure-fit.svg)
 
+#### Integrated emission intensity from raw data
+
+Calculate a comparative integrated-emission metric directly from the raw streak
+image. The default background range is inclusive and uses the time-axis values
+stored in the file.
+
+```python
+result = data.calculate_integrated_emission(
+    background_time_range=(400.0, 490.0),
+    threshold_sigma=3.0,
+    min_consecutive_pixels=3,
+)
+
+print(result.integrated_emission_intensity)
+print(result.peak_time)
+print(result.signal_pixel_count)
+print(result.to_wavelength_integrated_dataframe())
+```
+
+The raw image is first summed over all wavelengths at each time. The mean of
+that wavelength-summed trace in the background range is then subtracted, and
+values at or below zero are replaced with zero. The range may be before the
+peak or in the fully decayed post-peak tail, but must not contain the peak. For
+the `2026-07-27-1541` measurements, 400–490 ns is used so the reference follows
+the final decay while excluding the invalid zero-valued image edge. The
+integrated-emission metric is the simple sum of this clipped time trace from
+the detected peak through the final time pixel.
+
+The per-wavelength background statistics and the 3-sigma/consecutive-pixel mask
+remain available for the time-integrated spectral diagnostic, but they do not
+gate the wavelength-summed time trace or its scalar integral. This prevents
+weak emission distributed over many wavelengths from being discarded before
+the wavelength integration.
+
+`to_wavelength_integrated_dataframe()` returns the time trace from the detected
+peak through the final time pixel. It is computed by summing all wavelengths
+first, subtracting the wavelength-summed background mean, and clipping at zero.
+Its sum equals `integrated_emission_intensity`.
+
+Analyze all `.img` files in one directory and write a comparison table:
+
+```console
+$ python scripts/Integral.py \
+    --input-dir data/2026/1542温度依存性 \
+    --output-csv results/integrated_emission_summary.csv \
+    --trace-output-dir results/wavelength_integrated_traces
+```
+
+Use the same analysis conditions and normalize every result to a reference
+measurement:
+
+```console
+$ python scripts/Integral.py \
+    --input-dir data/2026/1542励起光強度依存性 \
+    --reference data/2026/1542励起光強度依存性/reference.img \
+    --output-csv results/integrated_emission_by_power.csv
+```
+
+The table includes the sample ID, temperature, and excitation power when they
+can be parsed from the measurement filenames, as well as the peak, pixel counts,
+analysis conditions, raw metric, optional normalized metric, and the path of
+each wavelength-integrated trace CSV. If `--trace-output-dir` is omitted, trace
+files are written to `wavelength_integrated_traces/` beside the summary CSV.
+Existing trace files are never overwritten.
+
+#### Gaussian-integrated intensity from h-analysis
+
+The `2026-07-27-1541` h-analysis data are stored in an Excel workbook rather
+than individual CSV files. In each temperature worksheet, column B is
+wavelength, columns E and F are the two Gaussian components, and column G is
+their sum (`E + F`).
+
+Integrate all temperature worksheets and normalize them to the 10 K sheet:
+
+```console
+$ python scripts/Gaussian_integral.py \
+    data/2026/2026-07-27-1541/温度依存性/h-analysis_1541\(温度依存\)_kimura.xlsx \
+    --reference-temperature 10 \
+    --output-csv results/gaussian_integrated_emission_1541.csv
+```
+
+The output reports three related comparisons:
+
+- `gaussian_sum_integral_counts_nm`: trapezoidal integral of column G over the
+  measured wavelength range, with E and F also reported separately.
+- `gaussian_sum_pixel_sum_counts`: discrete sum of G, useful when comparing
+  against the raw-data pixel-sum metric.
+- `gaussian_sum_full_integral_counts_nm`: analytical infinite-range Gaussian
+  area calculated from the fitted amplitudes and standard deviations.
+
+The measured-range fraction is also included because a finite detector
+wavelength range does not capture the complete analytical Gaussian tails.
+These fitted-spectrum values and the raw-data metric use different signal
+selection assumptions, so the normalized temperature dependence should be
+compared in addition to the absolute values.
+
+Create a 10 K-normalized comparison graph and its exact plot-data CSV:
+
+```console
+$ python scripts/Plot_integral_comparison.py
+```
+
+The defaults are configured for `2026-07-27-1541` and write:
+
+- `results/2026/2026-07-27-1541/integrated_intensity_method_comparison.png`
+- `results/2026/2026-07-27-1541/integrated_intensity_method_comparison_plot.csv`
+
+The graph compares the post-peak raw-data metric against the measured-range
+integral of Gaussian column G on a logarithmic intensity axis. For this
+measurement series, the common raw-data background range defaults to the
+fully-decayed tail at 400–490 ns.
+
+Plot one total emission amount per raw TRPL image against temperature:
+
+```console
+$ python scripts/Plot_total_emission_vs_temperature.py
+```
+
+At every time, the raw image is first summed over wavelength. The 400–490 ns
+tail mean is subtracted and the result is clipped at zero. Summing that trace
+from the peak through the final time pixel produces one discrete time ×
+wavelength total per measurement. The graph and its exact values are written
+to:
+
+- `results/2026/2026-07-27-1541/total_emission_vs_temperature.png`
+- `results/2026/2026-07-27-1541/total_emission_vs_temperature_plot.csv`
+
+The same command accepts other temperature-series directories. The July 1537
+and 1542 outputs are generated with:
+
+```console
+$ python scripts/Plot_total_emission_vs_temperature.py \
+    --input-dir "data/2026/2026-07-1537/2026.7.16(1537温度依存)" \
+    --output-csv results/2026/2026-07-1537/total_emission_vs_temperature_plot.csv \
+    --output-png results/2026/2026-07-1537/total_emission_vs_temperature.png
+
+$ python scripts/Plot_total_emission_vs_temperature.py \
+    --input-dir data/2026/2026-07-30-1542 \
+    --output-csv results/2026/2026-07-30-1542/total_emission_vs_temperature_plot.csv \
+    --output-png results/2026/2026-07-30-1542/total_emission_vs_temperature.png
+```
+
+Compare 1537, 1541, and 1542 on the same two-panel graph:
+
+```console
+$ python scripts/Plot_sample_emission_comparison.py
+```
+
+The left panel compares total wavelength-and-time integrated emission. The
+right panel compares the wavelength-integrated intensity at the detected
+emission peak. Both use absolute detector counts and the same 400–490 ns tail
+background:
+
+- `results/2026/sample_emission_comparison.png`
+- `results/2026/sample_emission_comparison_plot.csv`
+
+Export wavelength-resolved peak spectra and post-peak time-integrated spectra:
+
+```console
+$ python scripts/Plot_wavelength_emission_spectra.py
+```
+
+Use `--input-dir`, `--output-csv`, and `--output-png` for the 1537 and 1542
+series. Each long-form CSV contains all 640 wavelength points at all 10
+temperatures for both spectral definitions.
+
+Create a direct wavelength-versus-intensity comparison between samples:
+
+```console
+$ python scripts/Plot_sample_wavelength_comparison.py
+```
+
+The output has one panel for each common temperature. Every panel overlays
+samples 1537, 1541, and 1542 using the raw spectrum at the detected emission
+peak. For each wavelength pixel, the 400–490 ns tail mean is subtracted and
+negative values are set to zero; no smoothing or Gaussian fit is applied.
+The graph and its exact long-form plot data are written to:
+
+- `results/2026/sample_wavelength_vs_intensity_comparison.png`
+- `results/2026/sample_wavelength_vs_intensity_comparison_plot.csv`
+
+Compare raw time × wavelength totals against two-Gaussian wavelength integrals
+for all three samples:
+
+```console
+$ python scripts/Plot_raw_gaussian_sample_comparison.py
+```
+
+The existing h-analysis workbooks supply the 1537 and 1541 Gaussian curves.
+Because no h-analysis workbook is present for the July 1542 series, its raw
+background-corrected peak spectra are fitted directly with the same
+two-Gaussian model. The comparison uses per-sample 10 K normalization and
+writes:
+
+- `results/2026/raw_vs_gaussian_sample_comparison.png`
+- `results/2026/raw_vs_gaussian_sample_comparison_plot.csv`
+
+Create the time-integrated significant-pixel spectrum and the
+background-corrected wavelength-summed time trace:
+
+```console
+$ python scripts/Plot_trpl_marginals.py
+```
+
+This writes a two-panel PNG containing:
+
+- the spectrum obtained by integrating over time after the emission peak;
+- the time trace obtained by integrating over wavelength.
+
+All 10 temperatures are overlaid. The spectrum uses a logarithmic intensity
+axis; the time trace uses a symmetric-log axis so zero-valued points remain
+connected and visible. The stored wavelength coordinate is multiplied by 4 to
+match the calibrated h-analysis wavelength in nm, and time is shown relative
+to each detected peak. The exact long-form data for both panels are written
+beside the graph:
+
+- `results/2026/2026-07-27-1541/trpl_time_and_wavelength_integrated_intensity.png`
+- `results/2026/2026-07-27-1541/trpl_time_and_wavelength_integrated_plot.csv`
+
+Inspect the raw wavelength-summed traces and the exact time points used for
+background estimation:
+
+```console
+$ python scripts/Plot_trpl_background_diagnostics.py
+```
+
+For every temperature, the graph marks the selected background points, their
+mean and three-standard-deviation band, and the detected emission peak. The
+exact raw and background-corrected values are also written to CSV:
+
+- `results/2026/2026-07-27-1541/trpl_background_diagnostics.png`
+- `results/2026/2026-07-27-1541/trpl_background_diagnostics_plot.csv`
+
 ## License
 
 [MIT License](./LICENSE)

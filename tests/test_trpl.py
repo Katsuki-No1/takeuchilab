@@ -3,6 +3,7 @@ import os
 import typing as t
 
 import numpy as np
+import numpy.typing as npt
 import pandas as pd
 import pytest
 import pytest_mock
@@ -177,3 +178,234 @@ def describe_trpl_data() -> None:
         assert actual.attrs["time_offset"] == time_offset
         assert actual.attrs["intensity_offset"] == intensity_offset
         pd.testing.assert_frame_equal(actual, expected)
+
+
+def _trpl_data_from_image(
+    time: npt.NDArray[np.float64],
+    wavelength: npt.NDArray[np.float64],
+    image: npt.NDArray[np.float64],
+) -> trpl.TRPLData:
+    return trpl.TRPLData(
+        pd.DataFrame(
+            {
+                "time": np.repeat(time, len(wavelength)),
+                "wavelength": np.tile(wavelength, len(time)),
+                "intensity": image.reshape(-1),
+            }
+        )
+    )
+
+
+def test_calculate_integrated_emission_uses_per_wavelength_background() -> None:
+    time = np.array([0.0, 0.2, 0.5, 0.6, 0.7, 0.8])
+    wavelength = np.array([500.0, 510.0, 520.0, 530.0])
+    baseline = np.array([10.0, 20.0, 30.0, 40.0])
+    corrected = np.zeros((len(time), len(wavelength)))
+    corrected[0] = -1.0
+    corrected[1] = 1.0
+    corrected[2, :3] = [4.0, 5.0, 6.0]
+    corrected[3:, 3] = [7.0, 8.0, 9.0]
+    data = _trpl_data_from_image(time, wavelength, baseline + corrected)
+
+    actual = data.calculate_integrated_emission(
+        background_time_range=(0.0, 0.2),
+        threshold_sigma=3.0,
+        min_consecutive_pixels=3,
+    )
+
+    expected_mask = np.zeros_like(corrected, dtype=bool)
+    expected_mask[2, :3] = True
+    expected_mask[3:, 3] = True
+    assert actual.integrated_emission_intensity == pytest.approx(39.0)
+    assert actual.peak_time == 0.5
+    assert actual.peak_index == 2
+    assert actual.background_time_pixel_count == 2
+    assert actual.background_pixel_count == 8
+    assert actual.candidate_pixel_count == 6
+    assert actual.signal_pixel_count == 6
+    np.testing.assert_allclose(actual.background_mean, baseline)
+    np.testing.assert_allclose(actual.background_noise_std, 1.0)
+    np.testing.assert_array_equal(actual.signal_mask, expected_mask)
+    np.testing.assert_allclose(
+        actual.wavelength_integrated_time,
+        [0.5, 0.6, 0.7, 0.8],
+    )
+    np.testing.assert_allclose(
+        actual.wavelength_integrated_intensity,
+        [15.0, 7.0, 8.0, 9.0],
+    )
+    assert actual.integrated_emission_intensity == pytest.approx(
+        actual.wavelength_integrated_intensity.sum()
+    )
+    pd.testing.assert_frame_equal(
+        actual.to_wavelength_integrated_dataframe(),
+        pd.DataFrame(
+            {
+                "time": [0.5, 0.6, 0.7, 0.8],
+                "wavelength_integrated_intensity": [15.0, 7.0, 8.0, 9.0],
+            }
+        ),
+    )
+    np.testing.assert_allclose(
+        actual.time_integrated_wavelength,
+        wavelength,
+    )
+    np.testing.assert_allclose(
+        actual.time_integrated_intensity,
+        [4.0, 5.0, 6.0, 24.0],
+    )
+    pd.testing.assert_frame_equal(
+        actual.to_time_integrated_dataframe(),
+        pd.DataFrame(
+            {
+                "wavelength": wavelength,
+                "time_integrated_intensity": [4.0, 5.0, 6.0, 24.0],
+            }
+        ),
+    )
+
+
+def test_calculate_integrated_emission_rejects_pre_peak_and_short_runs() -> None:
+    time = np.array([0.0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8])
+    wavelength = np.arange(6, dtype=float) + 500.0
+    baseline = np.full(len(wavelength), 10.0)
+    corrected = np.zeros((len(time), len(wavelength)))
+    corrected[0] = -1.0
+    corrected[1] = 1.0
+    corrected[2, :3] = 10.0  # Valid run, but before the detected peak.
+    corrected[3, :3] = 20.0  # Peak and accepted wavelength run.
+    corrected[4, 5] = 10.0  # Isolated spike.
+    corrected[5, 3:5] = 10.0  # Two-pixel run.
+    corrected[6, 2] = 3.0  # Equal to, rather than greater than, 3 sigma.
+    data = _trpl_data_from_image(time, wavelength, baseline + corrected)
+
+    actual = data.calculate_integrated_emission(
+        background_time_range=(0.0, 0.2)
+    )
+
+    expected_mask = np.zeros_like(corrected, dtype=bool)
+    expected_mask[3, :3] = True
+    assert actual.peak_time == 0.5
+    assert actual.candidate_pixel_count == 6
+    assert actual.signal_pixel_count == 3
+    assert actual.integrated_emission_intensity == pytest.approx(93.0)
+    np.testing.assert_array_equal(actual.signal_mask, expected_mask)
+    np.testing.assert_allclose(
+        actual.wavelength_integrated_time,
+        [0.5, 0.6, 0.7, 0.8],
+    )
+    np.testing.assert_allclose(
+        actual.wavelength_integrated_intensity,
+        [60.0, 10.0, 20.0, 3.0],
+    )
+    np.testing.assert_allclose(
+        actual.time_integrated_wavelength,
+        wavelength,
+    )
+    np.testing.assert_allclose(
+        actual.time_integrated_intensity,
+        [20.0, 20.0, 20.0, 0.0, 0.0, 0.0],
+    )
+
+
+def test_calculate_integrated_emission_uses_post_peak_tail_background_and_clips_negative_excess(
+) -> None:
+    time = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.5])
+    wavelength = np.array([500.0, 510.0, 520.0])
+    baseline = np.array([10.0, 20.0, 30.0])
+    corrected = np.zeros((len(time), len(wavelength)))
+    corrected[2] = 10.0
+    corrected[3] = -5.0
+    corrected[4] = -1.0
+    corrected[5] = 1.0
+    data = _trpl_data_from_image(time, wavelength, baseline + corrected)
+
+    actual = data.calculate_integrated_emission(
+        background_time_range=(0.4, 0.5),
+        threshold_sigma=3.0,
+        min_consecutive_pixels=3,
+    )
+
+    expected_mask = np.zeros_like(corrected, dtype=bool)
+    expected_mask[2] = True
+    assert actual.peak_time == 0.2
+    np.testing.assert_allclose(actual.background_mean, baseline)
+    np.testing.assert_allclose(actual.background_noise_std, 1.0)
+    np.testing.assert_array_equal(actual.signal_mask, expected_mask)
+    np.testing.assert_allclose(
+        actual.wavelength_integrated_intensity,
+        [30.0, 0.0, 0.0, 3.0],
+    )
+    np.testing.assert_allclose(
+        actual.time_integrated_intensity,
+        [10.0, 10.0, 10.0],
+    )
+    assert actual.integrated_emission_intensity == pytest.approx(33.0)
+    assert actual.integrated_emission_intensity == pytest.approx(
+        actual.wavelength_integrated_intensity.sum()
+    )
+
+
+def test_calculate_integrated_emission_sums_wavelengths_before_pixel_thresholding(
+) -> None:
+    time = np.array([0.0, 0.1, 0.2, 0.3, 0.4])
+    wavelength = np.array([500.0, 510.0, 520.0])
+    baseline = np.array([10.0, 20.0, 30.0])
+    corrected = np.zeros((len(time), len(wavelength)))
+    corrected[2] = 2.0
+    corrected[3] = -1.0
+    corrected[4] = 1.0
+    data = _trpl_data_from_image(time, wavelength, baseline + corrected)
+
+    actual = data.calculate_integrated_emission(
+        background_time_range=(0.3, 0.4),
+        threshold_sigma=3.0,
+        min_consecutive_pixels=3,
+    )
+
+    assert actual.signal_pixel_count == 0
+    np.testing.assert_allclose(
+        actual.wavelength_integrated_intensity,
+        [6.0, 0.0, 3.0],
+    )
+    assert actual.integrated_emission_intensity == pytest.approx(9.0)
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"background_time_range": (0.0, 0.0)}, "at least two time pixels"),
+        ({"background_time_range": (0.0, 0.5)}, "must not contain"),
+        ({"background_time_range": (0.3, 0.2)}, "ascending order"),
+        ({"threshold_sigma": 0.0}, "positive number"),
+        ({"min_consecutive_pixels": 0}, "positive integer"),
+        ({"min_consecutive_pixels": True}, "positive integer"),
+    ],
+)
+def test_calculate_integrated_emission_validates_parameters(
+    kwargs: dict[str, object],
+    message: str,
+) -> None:
+    time = np.array([0.0, 0.2, 0.5, 0.6, 0.7])
+    wavelength = np.array([500.0, 510.0, 520.0])
+    image = np.ones((len(time), len(wavelength)))
+    image[2:] += np.array([[5.0], [4.0], [3.0]])
+    data = _trpl_data_from_image(time, wavelength, image)
+
+    with pytest.raises(ValueError, match=message):
+        data.calculate_integrated_emission(**kwargs)  # type: ignore[arg-type]
+
+
+def test_calculate_integrated_emission_requires_rectangular_data() -> None:
+    data = trpl.TRPLData(
+        pd.DataFrame(
+            {
+                "time": [0.0, 0.0, 0.2],
+                "wavelength": [500.0, 510.0, 500.0],
+                "intensity": [1.0, 1.0, 1.0],
+            }
+        )
+    )
+
+    with pytest.raises(ValueError, match="complete rectangular"):
+        data.calculate_integrated_emission()

@@ -8,6 +8,7 @@ import typing as t
 import numpy as np
 import numpy.typing as npt
 import pandas as pd
+from scipy import ndimage
 
 from tlab_analysis import utils
 
@@ -26,6 +27,68 @@ DEFAULT_METADATA = [
     "Spectrograph:Wavelength=490.000[nm], Grating=2 : 150g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",  # noqa: E501
     "Date:1970/01/01,00:00:00\n",
 ]
+
+
+@dataclasses.dataclass(frozen=True)
+class IntegratedEmissionResult:
+    """Result and diagnostics for raw-data integrated emission analysis."""
+
+    integrated_emission_intensity: float
+    """Sum of the clipped post-peak wavelength-summed time trace."""
+    peak_time: float
+    """Time-axis value of the detected emission peak."""
+    peak_index: int
+    """Zero-based index of the detected emission peak."""
+    background_time_pixel_count: int
+    """Number of time pixels used to estimate the background."""
+    background_pixel_count: int
+    """Total number of image pixels used to estimate the background."""
+    candidate_pixel_count: int
+    """Number of post-peak pixels exceeding the noise threshold."""
+    signal_pixel_count: int
+    """Number of pixels retained after the consecutive-pixel test."""
+    background_mean: npt.NDArray[np.float64] = dataclasses.field(repr=False)
+    """Per-wavelength background mean."""
+    background_noise_std: npt.NDArray[np.float64] = dataclasses.field(repr=False)
+    """Per-wavelength population standard deviation of the background."""
+    signal_mask: npt.NDArray[np.bool_] = dataclasses.field(repr=False)
+    """Mask of pixels included in the integrated emission intensity."""
+    wavelength_integrated_time: npt.NDArray[np.float64] = dataclasses.field(
+        repr=False
+    )
+    """Time-axis values from the emission peak through the final time pixel."""
+    wavelength_integrated_intensity: npt.NDArray[np.float64] = dataclasses.field(
+        repr=False
+    )
+    """Raw wavelength sum minus its background mean, clipped at zero."""
+    time_integrated_wavelength: npt.NDArray[np.float64] = dataclasses.field(
+        repr=False
+    )
+    """Wavelength-axis values for the post-peak time-integrated spectrum."""
+    time_integrated_intensity: npt.NDArray[np.float64] = dataclasses.field(
+        repr=False
+    )
+    """Per-wavelength sum of accepted, background-corrected post-peak pixels."""
+
+    def to_wavelength_integrated_dataframe(self) -> pd.DataFrame:
+        """Return the post-peak wavelength-integrated time trace."""
+        return pd.DataFrame(
+            {
+                "time": self.wavelength_integrated_time,
+                "wavelength_integrated_intensity": (
+                    self.wavelength_integrated_intensity
+                ),
+            }
+        )
+
+    def to_time_integrated_dataframe(self) -> pd.DataFrame:
+        """Return the post-peak time-integrated wavelength spectrum."""
+        return pd.DataFrame(
+            {
+                "wavelength": self.time_integrated_wavelength,
+                "time_integrated_intensity": self.time_integrated_intensity,
+            }
+        )
 
 
 def read_file(
@@ -431,3 +494,171 @@ class TRPLData:
             intensity_offset=intensity_offset,
         )
         return df
+
+    def calculate_integrated_emission(
+        self,
+        background_time_range: tuple[float, float] = (0.0, 0.4),
+        threshold_sigma: float = 3.0,
+        min_consecutive_pixels: int = 3,
+    ) -> IntegratedEmissionResult:
+        """
+        Calculate a comparative integrated-emission metric from raw TRPL data.
+
+        The raw image is first summed over all wavelengths at each time. The
+        mean of that wavelength-summed trace within the background range is
+        subtracted, values at or below zero are replaced with zero, and the
+        first maximum defines the emission peak. The returned time trace begins
+        at that peak, and its sum is the integrated-emission metric.
+
+        Per-wavelength background statistics and the 3-sigma/consecutive-pixel
+        mask are retained as spectral diagnostics. They do not gate the
+        wavelength-summed time trace or its integrated-emission metric.
+
+        No smoothing, interpolation, fitting, or pixel-width weighting is
+        applied.
+
+        Parameters
+        ----------
+        background_time_range : tuple[float, float]
+            Inclusive time-axis range used to estimate the background.
+        threshold_sigma : float
+            Positive multiplier applied to the per-wavelength background noise.
+        min_consecutive_pixels : int
+            Positive minimum run length along either image axis.
+
+        Returns
+        -------
+        IntegratedEmissionResult
+            Integrated intensity and diagnostics for the thresholding process.
+
+        Raises
+        ------
+        ValueError
+            If the parameters are invalid, the data do not form a finite
+            rectangular image, the background has fewer than two time pixels,
+            or the background range contains the detected peak.
+        """
+        background_start, background_end = background_time_range
+        if not (
+            np.isfinite(background_start)
+            and np.isfinite(background_end)
+            and background_start <= background_end
+        ):
+            raise ValueError(
+                "background_time_range must contain finite values in ascending order."
+            )
+        if not np.isfinite(threshold_sigma) or threshold_sigma <= 0:
+            raise ValueError("threshold_sigma must be a finite positive number.")
+        if (
+            isinstance(min_consecutive_pixels, bool)
+            or not isinstance(min_consecutive_pixels, int)
+            or min_consecutive_pixels <= 0
+        ):
+            raise ValueError("min_consecutive_pixels must be a positive integer.")
+
+        required_columns = {"time", "wavelength", "intensity"}
+        if not required_columns.issubset(self.df.columns):
+            raise ValueError(
+                "TRPL data must contain time, wavelength, and intensity columns."
+            )
+
+        times = np.sort(self.time.unique())
+        wavelengths = np.sort(self.wavelength.unique())
+        expected_pixel_count = len(times) * len(wavelengths)
+        has_duplicate_coordinates = self.df.duplicated(
+            subset=["time", "wavelength"]
+        ).any()
+        if (
+            len(times) == 0
+            or len(wavelengths) == 0
+            or len(self.df) != expected_pixel_count
+            or has_duplicate_coordinates
+        ):
+            raise ValueError(
+                "TRPL data must form a complete rectangular time-wavelength image."
+            )
+
+        image = self.to_streak_image()
+        if not (
+            np.all(np.isfinite(times))
+            and np.all(np.isfinite(wavelengths))
+            and np.all(np.isfinite(image))
+        ):
+            raise ValueError("TRPL time, wavelength, and intensity must be finite.")
+
+        background_time_mask = (times >= background_start) & (
+            times <= background_end
+        )
+        background_time_pixel_count = int(background_time_mask.sum())
+        if background_time_pixel_count < 2:
+            raise ValueError(
+                "background_time_range must contain at least two time pixels."
+            )
+
+        background = image[background_time_mask]
+        background_mean = background.mean(axis=0)
+        background_noise_std = background.std(axis=0, ddof=0)
+        corrected_image = image - background_mean
+        raw_wavelength_sum = image.sum(axis=1)
+        background_wavelength_sum_mean = float(background.sum(axis=1).mean())
+        corrected_wavelength_sum = (
+            raw_wavelength_sum - background_wavelength_sum_mean
+        )
+        peak_index = int(np.argmax(corrected_wavelength_sum))
+        peak_time = float(times[peak_index])
+        if background_start <= peak_time <= background_end:
+            raise ValueError(
+                "background_time_range must not contain the detected emission peak."
+            )
+
+        threshold = threshold_sigma * background_noise_std
+        candidate_mask = corrected_image > threshold
+        candidate_mask[:peak_index] = False
+
+        time_structure = np.ones((min_consecutive_pixels, 1), dtype=bool)
+        wavelength_structure = np.ones((1, min_consecutive_pixels), dtype=bool)
+        time_run_mask = ndimage.binary_opening(
+            candidate_mask, structure=time_structure
+        )
+        wavelength_run_mask = ndimage.binary_opening(
+            candidate_mask, structure=wavelength_structure
+        )
+        signal_mask = np.asarray(time_run_mask | wavelength_run_mask, dtype=np.bool_)
+        masked_corrected_image = np.where(
+            signal_mask,
+            np.maximum(corrected_image, 0.0),
+            0.0,
+        )
+        wavelength_integrated_time = np.asarray(
+            times[peak_index:], dtype=np.float64
+        )
+        wavelength_integrated_intensity = np.asarray(
+            np.maximum(corrected_wavelength_sum[peak_index:], 0.0),
+            dtype=np.float64,
+        )
+        time_integrated_wavelength = np.asarray(wavelengths, dtype=np.float64)
+        time_integrated_intensity = np.asarray(
+            masked_corrected_image[peak_index:].sum(axis=0),
+            dtype=np.float64,
+        )
+
+        return IntegratedEmissionResult(
+            integrated_emission_intensity=float(
+                wavelength_integrated_intensity.sum()
+            ),
+            peak_time=peak_time,
+            peak_index=peak_index,
+            background_time_pixel_count=background_time_pixel_count,
+            background_pixel_count=background_time_pixel_count * len(wavelengths),
+            candidate_pixel_count=int(candidate_mask.sum()),
+            signal_pixel_count=int(signal_mask.sum()),
+            background_mean=np.asarray(background_mean, dtype=np.float64),
+            background_noise_std=np.asarray(
+                background_noise_std, dtype=np.float64
+            ),
+            signal_mask=signal_mask,
+            wavelength_integrated_time=wavelength_integrated_time,
+            wavelength_integrated_intensity=wavelength_integrated_intensity,
+            time_integrated_wavelength=time_integrated_wavelength,
+            time_integrated_intensity=time_integrated_intensity,
+        )

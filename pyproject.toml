@@ -17,6 +17,7 @@ maintainers = [
 # keywords = []
 # classifiers = []
 dependencies = [
+  "matplotlib>=3.9,<4",
   "pandas~=2.2.1",
   "pandas-stubs~=2.2.3.241009",
   "scipy~=1.14.0",
