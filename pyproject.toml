@@ -19,7 +19,7 @@ maintainers = [
 dependencies = [
   "matplotlib>=3.9,<4",
   "pandas~=2.2.1",
-  "pandas-stubs~=2.2.3.241009",
+  "pandas-stubs>=2.2.3.241009,<2.3.4.0",
   "scipy~=1.14.0",
 ]
 dynamic = ["version"]
