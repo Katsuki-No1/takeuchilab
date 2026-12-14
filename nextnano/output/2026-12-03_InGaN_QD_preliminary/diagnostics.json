@@ -1,0 +1,2908 @@
+{
+  "calculation_results": {
+    "1537_WL": {
+      "case": "1537_WL",
+      "valence_model": "kp6",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 2.269689183038,
+          "weight_WL": 0.6308889040255273,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 1.0000000000000087
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 2.269689183038,
+          "weight_WL": 0.6308889040255273,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 1.0000000000000087
+        },
+        "most_localized": {
+          "index": 2,
+          "energy_eV": 2.452986156313,
+          "weight_WL": 0.6312161190901973,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999077
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 2.269689183038,
+            "weight_WL": 0.6308889040255273,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000087
+          },
+          {
+            "index": 2,
+            "energy_eV": 2.452986156313,
+            "weight_WL": 0.6312161190901973,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999077
+          },
+          {
+            "index": 3,
+            "energy_eV": 2.50910894175,
+            "weight_WL": 0.07000525549130539,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999879
+          },
+          {
+            "index": 4,
+            "energy_eV": 2.605914138881,
+            "weight_WL": 0.06510509220236255,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999581
+          },
+          {
+            "index": 5,
+            "energy_eV": 2.636411817161,
+            "weight_WL": 0.6310552815970704,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999882
+          },
+          {
+            "index": 6,
+            "energy_eV": 2.684505496273,
+            "weight_WL": 0.07006265207653307,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999875
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.180501348904,
+          "weight_WL": 0.6855859659984538,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999915
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": -0.180501348904,
+          "weight_WL": 0.6855859659984538,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999915
+        },
+        "most_localized": {
+          "index": 3,
+          "energy_eV": -0.19074360378,
+          "weight_WL": 0.6886189007569133,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999932
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.180501348904,
+            "weight_WL": 0.6855859659984538,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999915
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.180501348904,
+            "weight_WL": 0.685585965998454,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999911
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.19074360378,
+            "weight_WL": 0.6886189007569133,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999932
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.19074360378,
+            "weight_WL": 0.6886189007569132,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999933
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.254347539211,
+            "weight_WL": 0.1316117142655903,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000129
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.254347539211,
+            "weight_WL": 0.1316117142655863,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000189
+          },
+          {
+            "index": 7,
+            "energy_eV": -0.264824672389,
+            "weight_WL": 0.1317932406789892,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000155
+          },
+          {
+            "index": 8,
+            "energy_eV": -0.264824672389,
+            "weight_WL": 0.13179324067768713,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000113
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.450190531942,
+      "frontier_envelope_overlap_squared": 2.60294e-32,
+      "region_localized_gap_eV": 2.450190531942,
+      "region_localized_envelope_overlap_squared": 2.60294e-32,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 0.0,
+        "hole": 0.0
+      }
+    },
+    "1541_WL": {
+      "case": "1541_WL",
+      "valence_model": "kp6",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 2.236886701844,
+          "weight_WL": 0.6017649125708702,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999614
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 2.236886701844,
+          "weight_WL": 0.6017649125708702,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999614
+        },
+        "most_localized": {
+          "index": 5,
+          "energy_eV": 2.612420673781,
+          "weight_WL": 0.7443071497803228,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999998
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 2.236886701844,
+            "weight_WL": 0.6017649125708702,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999614
+          },
+          {
+            "index": 2,
+            "energy_eV": 2.424653685162,
+            "weight_WL": 0.601764773024383,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999662
+          },
+          {
+            "index": 3,
+            "energy_eV": 2.432245022405,
+            "weight_WL": 0.06021314248296305,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000382
+          },
+          {
+            "index": 4,
+            "energy_eV": 2.553190288007,
+            "weight_WL": 0.09636900504825788,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999998542
+          },
+          {
+            "index": 5,
+            "energy_eV": 2.612420673781,
+            "weight_WL": 0.7443071497803228,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999998
+          },
+          {
+            "index": 6,
+            "energy_eV": 2.619999566056,
+            "weight_WL": 0.060202271154273415,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.000000000000038
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.221801176083,
+          "weight_WL": 0.583025299481287,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999866
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": -0.221801176083,
+          "weight_WL": 0.583025299481287,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999866
+        },
+        "most_localized": {
+          "index": 8,
+          "energy_eV": -0.41986270002,
+          "weight_WL": 0.9012520319387053,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999998824
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.221801176083,
+            "weight_WL": 0.583025299481287,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999866
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.221801176083,
+            "weight_WL": 0.5830252994812839,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999866
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.232095711708,
+            "weight_WL": 0.5869435437144037,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999842
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.232095711708,
+            "weight_WL": 0.5869435437143317,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999799
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.379626696393,
+            "weight_WL": 0.331348599450887,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.000000000000003
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.390638601476,
+            "weight_WL": 0.33221386864977065,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000009
+          },
+          {
+            "index": 7,
+            "energy_eV": -0.409568164696,
+            "weight_WL": 0.8994679504680656,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999998859
+          },
+          {
+            "index": 8,
+            "energy_eV": -0.41986270002,
+            "weight_WL": 0.9012520319387053,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999998824
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.458687877927,
+      "frontier_envelope_overlap_squared": 5.99908e-30,
+      "region_localized_gap_eV": 2.458687877927,
+      "region_localized_envelope_overlap_squared": 5.99908e-30,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 0.0,
+        "hole": 0.0
+      }
+    },
+    "1542_WL": {
+      "case": "1542_WL",
+      "valence_model": "kp6",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 2.26286212841,
+          "weight_WL": 0.6907756144062076,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999318
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 2.26286212841,
+          "weight_WL": 0.6907756144062076,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999318
+        },
+        "most_localized": {
+          "index": 1,
+          "energy_eV": 2.26286212841,
+          "weight_WL": 0.6907756144062076,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999318
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 2.26286212841,
+            "weight_WL": 0.6907756144062076,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999318
+          },
+          {
+            "index": 2,
+            "energy_eV": 2.388817943738,
+            "weight_WL": 0.063891548878722,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000315
+          },
+          {
+            "index": 3,
+            "energy_eV": 2.419098709234,
+            "weight_WL": 0.5460343871750281,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999711
+          },
+          {
+            "index": 4,
+            "energy_eV": 2.526681821521,
+            "weight_WL": 0.10003369372738373,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 1.0000000000000604
+          },
+          {
+            "index": 5,
+            "energy_eV": 2.545035219733,
+            "weight_WL": 0.05901669674647123,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999999
+          },
+          {
+            "index": 6,
+            "energy_eV": 2.5753350962,
+            "weight_WL": 0.5460343871264444,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999988
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.251820652182,
+          "weight_WL": 0.9597494477636621,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999775
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": -0.251820652182,
+          "weight_WL": 0.9597494477636621,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.9999999999999775
+        },
+        "most_localized": {
+          "index": 7,
+          "energy_eV": -0.418338078231,
+          "weight_WL": 0.960608919069618,
+          "weight_QD": 0.0,
+          "integral_before_weight_normalization": 0.99999999999983
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.251820652182,
+            "weight_WL": 0.9597494477636621,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999775
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.251820652182,
+            "weight_WL": 0.9597494477636621,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999775
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.26210169124,
+            "weight_WL": 0.9606089189394343,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999714
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.26210169124,
+            "weight_WL": 0.9606089189394343,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999999714
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.408057039144,
+            "weight_WL": 0.9597494477629149,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999998437
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.408057039144,
+            "weight_WL": 0.9597494477629149,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999998437
+          },
+          {
+            "index": 7,
+            "energy_eV": -0.418338078231,
+            "weight_WL": 0.960608919069618,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.99999999999983
+          },
+          {
+            "index": 8,
+            "energy_eV": -0.418338078231,
+            "weight_WL": 0.9606089190696134,
+            "weight_QD": 0.0,
+            "integral_before_weight_normalization": 0.9999999999998259
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.514682780592,
+      "frontier_envelope_overlap_squared": 2.39322e-28,
+      "region_localized_gap_eV": 2.514682780592,
+      "region_localized_envelope_overlap_squared": 2.39322e-28,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 0.0,
+        "hole": 0.0
+      }
+    },
+    "1537_QD_center": {
+      "case": "1537_QD_center",
+      "valence_model": "kp6",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 1.754071748499,
+          "weight_WL": 0.0004936355700647574,
+          "weight_QD": 0.8747475611820923,
+          "integral_before_weight_normalization": 1.0000000000000038
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 1.754071748499,
+          "weight_WL": 0.0004936355700647574,
+          "weight_QD": 0.8747475611820923,
+          "integral_before_weight_normalization": 1.0000000000000038
+        },
+        "most_localized": {
+          "index": 3,
+          "energy_eV": 1.812111128598,
+          "weight_WL": 0.0010991153278920164,
+          "weight_QD": 0.8864618175543792,
+          "integral_before_weight_normalization": 0.999999999999998
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 1.754071748499,
+            "weight_WL": 0.0004936355700647574,
+            "weight_QD": 0.8747475611820923,
+            "integral_before_weight_normalization": 1.0000000000000038
+          },
+          {
+            "index": 2,
+            "energy_eV": 1.812111128576,
+            "weight_WL": 0.0010991153279141718,
+            "weight_QD": 0.8864618175518002,
+            "integral_before_weight_normalization": 1.0000000000000022
+          },
+          {
+            "index": 3,
+            "energy_eV": 1.812111128598,
+            "weight_WL": 0.0010991153278920164,
+            "weight_QD": 0.8864618175543792,
+            "integral_before_weight_normalization": 0.999999999999998
+          },
+          {
+            "index": 4,
+            "energy_eV": 1.870425551041,
+            "weight_WL": 0.0020878957231114715,
+            "weight_QD": 0.881709889424463,
+            "integral_before_weight_normalization": 1.0000000000000022
+          },
+          {
+            "index": 5,
+            "energy_eV": 1.870546339852,
+            "weight_WL": 0.0027467003796783503,
+            "weight_QD": 0.8622524603763573,
+            "integral_before_weight_normalization": 1.0000000000000016
+          },
+          {
+            "index": 6,
+            "energy_eV": 1.872049943701,
+            "weight_WL": 0.0021524185161226825,
+            "weight_QD": 0.8815716591200179,
+            "integral_before_weight_normalization": 1.0000000000000016
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.455347496842,
+          "weight_WL": 0.8610397891135038,
+          "weight_QD": 0.0004004067957111578,
+          "integral_before_weight_normalization": 0.9999999999999897
+        },
+        "first_majority_localized": null,
+        "most_localized": {
+          "index": 4,
+          "energy_eV": -0.462657601436,
+          "weight_WL": 0.8626230102775262,
+          "weight_QD": 0.00043264612703044136,
+          "integral_before_weight_normalization": 1.0000000000000075
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.455347496842,
+            "weight_WL": 0.8610397891135038,
+            "weight_QD": 0.0004004067957111578,
+            "integral_before_weight_normalization": 0.9999999999999897
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.455347496842,
+            "weight_WL": 0.8610397891135035,
+            "weight_QD": 0.00040040679571115784,
+            "integral_before_weight_normalization": 1.000000000000003
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.462657601436,
+            "weight_WL": 0.862623010277526,
+            "weight_QD": 0.00043264612703043794,
+            "integral_before_weight_normalization": 0.9999999999999982
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.462657601436,
+            "weight_WL": 0.8626230102775262,
+            "weight_QD": 0.00043264612703044136,
+            "integral_before_weight_normalization": 1.0000000000000075
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.465938843622,
+            "weight_WL": 0.872892613344781,
+            "weight_QD": 0.00042836006671160995,
+            "integral_before_weight_normalization": 1.000000000000001
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.465938843622,
+            "weight_WL": 0.872892613344781,
+            "weight_QD": 0.0004283600667116133,
+            "integral_before_weight_normalization": 1.0000000000000069
+          },
+          {
+            "index": 7,
+            "energy_eV": -0.471267186476,
+            "weight_WL": 0.8461100277897311,
+            "weight_QD": 0.00035481594841973123,
+            "integral_before_weight_normalization": 1.0000000000000098
+          },
+          {
+            "index": 8,
+            "energy_eV": -0.471267186476,
+            "weight_WL": 0.846110027784131,
+            "weight_QD": 0.0003548159484167911,
+            "integral_before_weight_normalization": 1.000000000000012
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.209419245341,
+      "frontier_envelope_overlap_squared": 3.69436e-05,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 9.184484540745625e-303,
+        "hole": 0.35801537924135385
+      },
+      "material_slice_y_nm": -0.3356538461538461
+    },
+    "1541_QD_center": {
+      "case": "1541_QD_center",
+      "valence_model": "kp6",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 1.454818685263,
+          "weight_WL": 2.96150021934013e-05,
+          "weight_QD": 0.8875047034944593,
+          "integral_before_weight_normalization": 0.999999999999999
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 1.454818685263,
+          "weight_WL": 2.96150021934013e-05,
+          "weight_QD": 0.8875047034944593,
+          "integral_before_weight_normalization": 0.999999999999999
+        },
+        "most_localized": {
+          "index": 3,
+          "energy_eV": 1.501565702663,
+          "weight_WL": 6.808967873484282e-05,
+          "weight_QD": 0.9002402616128804,
+          "integral_before_weight_normalization": 1.0000000000000078
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 1.454818685263,
+            "weight_WL": 2.96150021934013e-05,
+            "weight_QD": 0.8875047034944593,
+            "integral_before_weight_normalization": 0.999999999999999
+          },
+          {
+            "index": 2,
+            "energy_eV": 1.501565702645,
+            "weight_WL": 6.808967872560018e-05,
+            "weight_QD": 0.9002402616119192,
+            "integral_before_weight_normalization": 1.000000000000001
+          },
+          {
+            "index": 3,
+            "energy_eV": 1.501565702663,
+            "weight_WL": 6.808967873484282e-05,
+            "weight_QD": 0.9002402616128804,
+            "integral_before_weight_normalization": 1.0000000000000078
+          },
+          {
+            "index": 4,
+            "energy_eV": 1.548922898701,
+            "weight_WL": 0.00013625206430813123,
+            "weight_QD": 0.8952199500367319,
+            "integral_before_weight_normalization": 0.9999999999999989
+          },
+          {
+            "index": 5,
+            "energy_eV": 1.548989398648,
+            "weight_WL": 0.00018041119293260861,
+            "weight_QD": 0.8772595187217042,
+            "integral_before_weight_normalization": 0.9999999999999996
+          },
+          {
+            "index": 6,
+            "energy_eV": 1.549331377808,
+            "weight_WL": 0.0001388466927725446,
+            "weight_QD": 0.8973906133442583,
+            "integral_before_weight_normalization": 1.0000000000000027
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.637862547384,
+          "weight_WL": 0.9662584035077826,
+          "weight_QD": 0.001465729248327721,
+          "integral_before_weight_normalization": 0.9999999999999906
+        },
+        "first_majority_localized": null,
+        "most_localized": {
+          "index": 4,
+          "energy_eV": -0.644803513721,
+          "weight_WL": 0.9675906188783476,
+          "weight_QD": 0.0016430553643614486,
+          "integral_before_weight_normalization": 1.0000000000000073
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.637862547384,
+            "weight_WL": 0.9662584035077826,
+            "weight_QD": 0.001465729248327721,
+            "integral_before_weight_normalization": 0.9999999999999906
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.637862547384,
+            "weight_WL": 0.9662584035077826,
+            "weight_QD": 0.0014657292483277208,
+            "integral_before_weight_normalization": 1.0000000000000144
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.644803513721,
+            "weight_WL": 0.9675906188783449,
+            "weight_QD": 0.0016430553643608477,
+            "integral_before_weight_normalization": 1.0000000000000169
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.644803513721,
+            "weight_WL": 0.9675906188783476,
+            "weight_QD": 0.0016430553643614486,
+            "integral_before_weight_normalization": 1.0000000000000073
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.645148273391,
+            "weight_WL": 0.9684869832238745,
+            "weight_QD": 0.0015018942139877443,
+            "integral_before_weight_normalization": 1.00000000000001
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.645148273391,
+            "weight_WL": 0.968486983223872,
+            "weight_QD": 0.0015018942139871587,
+            "integral_before_weight_normalization": 1.000000000000004
+          },
+          {
+            "index": 7,
+            "energy_eV": -0.647147966961,
+            "weight_WL": 0.9625491039846915,
+            "weight_QD": 0.0012701528885160766,
+            "integral_before_weight_normalization": 1.000000000000017
+          },
+          {
+            "index": 8,
+            "energy_eV": -0.647147966961,
+            "weight_WL": 0.9625491039852151,
+            "weight_QD": 0.0012701528885261865,
+            "integral_before_weight_normalization": 1.0000000000000175
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.092681232647,
+      "frontier_envelope_overlap_squared": 8.80061e-06,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 1.5840047704147634e-222,
+        "hole": 0.24247137583299225
+      },
+      "material_slice_y_nm": -0.33884375
+    },
+    "1542_QD_center": {
+      "case": "1542_QD_center",
+      "valence_model": "kp6",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 1.429538832497,
+          "weight_WL": 2.8408865471575743e-05,
+          "weight_QD": 0.8834865017106776,
+          "integral_before_weight_normalization": 1.0000000000000002
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 1.429538832497,
+          "weight_WL": 2.8408865471575743e-05,
+          "weight_QD": 0.8834865017106776,
+          "integral_before_weight_normalization": 1.0000000000000002
+        },
+        "most_localized": {
+          "index": 2,
+          "energy_eV": 1.496428794063,
+          "weight_WL": 7.410607121797797e-05,
+          "weight_QD": 0.8950533682133452,
+          "integral_before_weight_normalization": 1.0000000000000016
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 1.429538832497,
+            "weight_WL": 2.8408865471575743e-05,
+            "weight_QD": 0.8834865017106776,
+            "integral_before_weight_normalization": 1.0000000000000002
+          },
+          {
+            "index": 2,
+            "energy_eV": 1.496428794063,
+            "weight_WL": 7.410607121797797e-05,
+            "weight_QD": 0.8950533682133452,
+            "integral_before_weight_normalization": 1.0000000000000016
+          },
+          {
+            "index": 3,
+            "energy_eV": 1.496428794063,
+            "weight_WL": 7.410607122088338e-05,
+            "weight_QD": 0.8950533682130674,
+            "integral_before_weight_normalization": 1.0000000000000022
+          },
+          {
+            "index": 4,
+            "energy_eV": 1.561672786534,
+            "weight_WL": 0.00023985027833656316,
+            "weight_QD": 0.8692169338223004,
+            "integral_before_weight_normalization": 1.0000000000000016
+          },
+          {
+            "index": 5,
+            "energy_eV": 1.563221496705,
+            "weight_WL": 0.00016429930083420086,
+            "weight_QD": 0.8872185975274117,
+            "integral_before_weight_normalization": 1.0000000000000018
+          },
+          {
+            "index": 6,
+            "energy_eV": 1.564153056343,
+            "weight_WL": 0.0001679012161895204,
+            "weight_QD": 0.8904591153430342,
+            "integral_before_weight_normalization": 1.0000000000000009
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.578326492397,
+          "weight_WL": 0.9814460993143037,
+          "weight_QD": 0.0009193673799366648,
+          "integral_before_weight_normalization": 0.9999999999999858
+        },
+        "first_majority_localized": null,
+        "most_localized": {
+          "index": 5,
+          "energy_eV": -0.587256550064,
+          "weight_WL": 0.9839211046857448,
+          "weight_QD": 0.0009605722975293688,
+          "integral_before_weight_normalization": 0.9999999999999959
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.578326492397,
+            "weight_WL": 0.9814460993143037,
+            "weight_QD": 0.0009193673799366648,
+            "integral_before_weight_normalization": 0.9999999999999858
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.578326492397,
+            "weight_WL": 0.9814460993143036,
+            "weight_QD": 0.0009193673799366663,
+            "integral_before_weight_normalization": 1.0000000000000178
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.585444622406,
+            "weight_WL": 0.982345588806407,
+            "weight_QD": 0.0009598066083979516,
+            "integral_before_weight_normalization": 1.0000000000000164
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.585444622406,
+            "weight_WL": 0.982345588806407,
+            "weight_QD": 0.0009598066083979416,
+            "integral_before_weight_normalization": 1.0000000000000124
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.587256550064,
+            "weight_WL": 0.9839211046857448,
+            "weight_QD": 0.0009605722975293688,
+            "integral_before_weight_normalization": 0.9999999999999959
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.587256550064,
+            "weight_WL": 0.9839211046857446,
+            "weight_QD": 0.0009605722975293671,
+            "integral_before_weight_normalization": 0.9999999999999979
+          },
+          {
+            "index": 7,
+            "energy_eV": -0.591895511139,
+            "weight_WL": 0.979331654633506,
+            "weight_QD": 0.0008060840012065738,
+            "integral_before_weight_normalization": 1.000000000000007
+          },
+          {
+            "index": 8,
+            "energy_eV": -0.591895511139,
+            "weight_WL": 0.9793316546338231,
+            "weight_QD": 0.0008060840012451858,
+            "integral_before_weight_normalization": 1.0000000000000049
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.007865324894,
+      "frontier_envelope_overlap_squared": 3.29302e-06,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 2.2301976793477395e-230,
+        "hole": 0.4893397228201816
+      },
+      "material_slice_y_nm": -0.33632692307692313
+    },
+    "1537_QD_HH": {
+      "case": "1537_QD_HH",
+      "valence_model": "HH",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 1.756863222323,
+          "weight_WL": 0.0004936355714051639,
+          "weight_QD": 0.8747475612777188,
+          "integral_before_weight_normalization": 1.0000000000000029
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 1.756863222323,
+          "weight_WL": 0.0004936355714051639,
+          "weight_QD": 0.8747475612777188,
+          "integral_before_weight_normalization": 1.0000000000000029
+        },
+        "most_localized": {
+          "index": 3,
+          "energy_eV": 1.814902602469,
+          "weight_WL": 0.001099115329376229,
+          "weight_QD": 0.886461817650718,
+          "integral_before_weight_normalization": 1.0000000000000053
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 1.756863222323,
+            "weight_WL": 0.0004936355714051639,
+            "weight_QD": 0.8747475612777188,
+            "integral_before_weight_normalization": 1.0000000000000029
+          },
+          {
+            "index": 2,
+            "energy_eV": 1.814902602452,
+            "weight_WL": 0.001099115329331498,
+            "weight_QD": 0.8864618176479638,
+            "integral_before_weight_normalization": 0.9999999999999983
+          },
+          {
+            "index": 3,
+            "energy_eV": 1.814902602469,
+            "weight_WL": 0.001099115329376229,
+            "weight_QD": 0.886461817650718,
+            "integral_before_weight_normalization": 1.0000000000000053
+          },
+          {
+            "index": 4,
+            "energy_eV": 1.87321702496,
+            "weight_WL": 0.0020878957243526146,
+            "weight_QD": 0.8817098895267548,
+            "integral_before_weight_normalization": 1.000000000000001
+          },
+          {
+            "index": 5,
+            "energy_eV": 1.873337813763,
+            "weight_WL": 0.0027467003808854104,
+            "weight_QD": 0.8622524604924782,
+            "integral_before_weight_normalization": 1.0000000000000016
+          },
+          {
+            "index": 6,
+            "energy_eV": 1.874841417617,
+            "weight_WL": 0.0021524185174548803,
+            "weight_QD": 0.8815716592276349,
+            "integral_before_weight_normalization": 1.0000000000000018
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.445942478213,
+          "weight_WL": 0.770853041417589,
+          "weight_QD": 0.00017393234904421905,
+          "integral_before_weight_normalization": 0.9999999999999989
+        },
+        "first_majority_localized": null,
+        "most_localized": {
+          "index": 1,
+          "energy_eV": -0.445942478213,
+          "weight_WL": 0.770853041417589,
+          "weight_QD": 0.00017393234904421905,
+          "integral_before_weight_normalization": 0.9999999999999989
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.445942478213,
+            "weight_WL": 0.770853041417589,
+            "weight_QD": 0.00017393234904421905,
+            "integral_before_weight_normalization": 0.9999999999999989
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.479623679752,
+            "weight_WL": 0.762107271002169,
+            "weight_QD": 0.00014731227307814696,
+            "integral_before_weight_normalization": 0.9999999999999967
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.479623679779,
+            "weight_WL": 0.7621072709760172,
+            "weight_QD": 0.000147312273079478,
+            "integral_before_weight_normalization": 1.0000000000000022
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.513410766511,
+            "weight_WL": 0.7530042179427578,
+            "weight_QD": 0.00012290884802989026,
+            "integral_before_weight_normalization": 0.9999999999999982
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.513848225717,
+            "weight_WL": 0.7524669026948995,
+            "weight_QD": 0.00012260593645306006,
+            "integral_before_weight_normalization": 0.9999999999999996
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.514007911178,
+            "weight_WL": 0.7522956661014069,
+            "weight_QD": 0.00012434166736180612,
+            "integral_before_weight_normalization": 0.9999999999999993
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.202805700536,
+      "frontier_envelope_overlap_squared": 3.47103e-05,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 9.184484545586783e-303,
+        "hole": 0.20578401939864266
+      },
+      "material_slice_y_nm": -0.3356538461538461
+    },
+    "1541_QD_HH": {
+      "case": "1541_QD_HH",
+      "valence_model": "HH",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 1.458791833472,
+          "weight_WL": 2.961500277432266e-05,
+          "weight_QD": 0.8875047039145977,
+          "integral_before_weight_normalization": 1.0000000000000004
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 1.458791833472,
+          "weight_WL": 2.961500277432266e-05,
+          "weight_QD": 0.8875047039145977,
+          "integral_before_weight_normalization": 1.0000000000000004
+        },
+        "most_localized": {
+          "index": 3,
+          "energy_eV": 1.505538851269,
+          "weight_WL": 6.808967905112919e-05,
+          "weight_QD": 0.9002402620853543,
+          "integral_before_weight_normalization": 0.999999999999997
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 1.458791833472,
+            "weight_WL": 2.961500277432266e-05,
+            "weight_QD": 0.8875047039145977,
+            "integral_before_weight_normalization": 1.0000000000000004
+          },
+          {
+            "index": 2,
+            "energy_eV": 1.50553885126,
+            "weight_WL": 6.808967904185228e-05,
+            "weight_QD": 0.9002402620841903,
+            "integral_before_weight_normalization": 0.9999999999999991
+          },
+          {
+            "index": 3,
+            "energy_eV": 1.505538851269,
+            "weight_WL": 6.808967905112919e-05,
+            "weight_QD": 0.9002402620853543,
+            "integral_before_weight_normalization": 0.999999999999997
+          },
+          {
+            "index": 4,
+            "energy_eV": 1.552896047654,
+            "weight_WL": 0.0001362520639055401,
+            "weight_QD": 0.8952199505635408,
+            "integral_before_weight_normalization": 1.000000000000001
+          },
+          {
+            "index": 5,
+            "energy_eV": 1.552962547537,
+            "weight_WL": 0.00018041119198401403,
+            "weight_QD": 0.8772595193166479,
+            "integral_before_weight_normalization": 1.0000000000000007
+          },
+          {
+            "index": 6,
+            "energy_eV": 1.553304526758,
+            "weight_WL": 0.00013884669236591076,
+            "weight_QD": 0.8973906138716136,
+            "integral_before_weight_normalization": 0.9999999999999969
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.640849379579,
+          "weight_WL": 0.9686998878682281,
+          "weight_QD": 0.0014011967875038084,
+          "integral_before_weight_normalization": 0.9999999999999993
+        },
+        "first_majority_localized": null,
+        "most_localized": {
+          "index": 1,
+          "energy_eV": -0.640849379579,
+          "weight_WL": 0.9686998878682281,
+          "weight_QD": 0.0014011967875038084,
+          "integral_before_weight_normalization": 0.9999999999999993
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.640849379579,
+            "weight_WL": 0.9686998878682281,
+            "weight_QD": 0.0014011967875038084,
+            "integral_before_weight_normalization": 0.9999999999999993
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.661016697313,
+            "weight_WL": 0.9654430997279294,
+            "weight_QD": 0.0011058055350308814,
+            "integral_before_weight_normalization": 0.9999999999999928
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.661016697332,
+            "weight_WL": 0.9654430997279488,
+            "weight_QD": 0.0011058055350765328,
+            "integral_before_weight_normalization": 0.9999999999999962
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.682895065431,
+            "weight_WL": 0.9621250315545834,
+            "weight_QD": 0.0008877653702008993,
+            "integral_before_weight_normalization": 0.9999999999999979
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.683630190502,
+            "weight_WL": 0.962186683340331,
+            "weight_QD": 0.0008936728676266181,
+            "integral_before_weight_normalization": 0.999999999999997
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.68574910611,
+            "weight_WL": 0.9623241748997292,
+            "weight_QD": 0.0010221999736430539,
+            "integral_before_weight_normalization": 0.9999999999999976
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.099641213051,
+      "frontier_envelope_overlap_squared": 6.46868e-06,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 7.325492184071022e-224,
+        "hole": 0.23508868619554937
+      },
+      "material_slice_y_nm": -0.33884375
+    },
+    "1542_QD_HH": {
+      "case": "1542_QD_HH",
+      "valence_model": "HH",
+      "electron": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": 1.435008808451,
+          "weight_WL": 2.84088672168225e-05,
+          "weight_QD": 0.883486502944687,
+          "integral_before_weight_normalization": 0.9999999999999977
+        },
+        "first_majority_localized": {
+          "index": 1,
+          "energy_eV": 1.435008808451,
+          "weight_WL": 2.84088672168225e-05,
+          "weight_QD": 0.883486502944687,
+          "integral_before_weight_normalization": 0.9999999999999977
+        },
+        "most_localized": {
+          "index": 2,
+          "energy_eV": 1.501898770605,
+          "weight_WL": 7.410607366207447e-05,
+          "weight_QD": 0.8950533694647268,
+          "integral_before_weight_normalization": 0.9999999999999974
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": 1.435008808451,
+            "weight_WL": 2.84088672168225e-05,
+            "weight_QD": 0.883486502944687,
+            "integral_before_weight_normalization": 0.9999999999999977
+          },
+          {
+            "index": 2,
+            "energy_eV": 1.501898770605,
+            "weight_WL": 7.410607366207447e-05,
+            "weight_QD": 0.8950533694647268,
+            "integral_before_weight_normalization": 0.9999999999999974
+          },
+          {
+            "index": 3,
+            "energy_eV": 1.501898770616,
+            "weight_WL": 7.41060736793322e-05,
+            "weight_QD": 0.8950533694635805,
+            "integral_before_weight_normalization": 0.9999999999999976
+          },
+          {
+            "index": 4,
+            "energy_eV": 1.567142763604,
+            "weight_WL": 0.0002398502819310738,
+            "weight_QD": 0.8692169353105764,
+            "integral_before_weight_normalization": 0.9999999999999992
+          },
+          {
+            "index": 5,
+            "energy_eV": 1.568691473827,
+            "weight_WL": 0.0001642993036482433,
+            "weight_QD": 0.8872185989226667,
+            "integral_before_weight_normalization": 0.9999999999999988
+          },
+          {
+            "index": 6,
+            "energy_eV": 1.569623033435,
+            "weight_WL": 0.00016790121898077107,
+            "weight_QD": 0.8904591167321997,
+            "integral_before_weight_normalization": 0.9999999999999996
+          }
+        ],
+        "display_state_index": 1
+      },
+      "valence": {
+        "frontier": {
+          "index": 1,
+          "energy_eV": -0.582728746123,
+          "weight_WL": 0.9839536987445618,
+          "weight_QD": 0.0008601679434040477,
+          "integral_before_weight_normalization": 1.0000000000000018
+        },
+        "first_majority_localized": null,
+        "most_localized": {
+          "index": 1,
+          "energy_eV": -0.582728746123,
+          "weight_WL": 0.9839536987445618,
+          "weight_QD": 0.0008601679434040477,
+          "integral_before_weight_normalization": 1.0000000000000018
+        },
+        "states": [
+          {
+            "index": 1,
+            "energy_eV": -0.582728746123,
+            "weight_WL": 0.9839536987445618,
+            "weight_QD": 0.0008601679434040477,
+            "integral_before_weight_normalization": 1.0000000000000018
+          },
+          {
+            "index": 2,
+            "energy_eV": -0.61096988502,
+            "weight_WL": 0.9823151556587745,
+            "weight_QD": 0.0006884576199282524,
+            "integral_before_weight_normalization": 0.9999999999999932
+          },
+          {
+            "index": 3,
+            "energy_eV": -0.61096988506,
+            "weight_WL": 0.9823151556580112,
+            "weight_QD": 0.0006884576199952637,
+            "integral_before_weight_normalization": 1.0000000000000016
+          },
+          {
+            "index": 4,
+            "energy_eV": -0.64040611567,
+            "weight_WL": 0.9805182281569048,
+            "weight_QD": 0.0005486922788577645,
+            "integral_before_weight_normalization": 0.9999999999999976
+          },
+          {
+            "index": 5,
+            "energy_eV": -0.641141463507,
+            "weight_WL": 0.9805342057212044,
+            "weight_QD": 0.0005512650990479976,
+            "integral_before_weight_normalization": 0.9999999999999987
+          },
+          {
+            "index": 6,
+            "energy_eV": -0.64256051214,
+            "weight_WL": 0.9804722306385456,
+            "weight_QD": 0.0006033245070645419,
+            "integral_before_weight_normalization": 1.0000000000000016
+          }
+        ],
+        "display_state_index": 1
+      },
+      "frontier_gap_eV": 2.017737554574,
+      "frontier_envelope_overlap_squared": 4.85259e-06,
+      "max_carrier_density_1e18_cm3": {
+        "electron": 3.2397429931976e-232,
+        "hole": 0.4655547519125027
+      },
+      "material_slice_y_nm": -0.33632692307692313
+    }
+  },
+  "bulk_check": {
+    "GaN": {
+      "material_center_nm": 3.9998,
+      "calculated_VBM_eV": -2.9999995543317e-12,
+      "expected_VBM_eV": 0.0,
+      "calculated_gap_eV": 3.5097551785713996,
+      "expected_gap_eV": 3.5097551785714285
+    },
+    "WL_In20": {
+      "material_center_nm": 11.9998,
+      "calculated_VBM_eV": 0.095999999997,
+      "expected_VBM_eV": 0.096,
+      "calculated_gap_eV": 2.721760838339,
+      "expected_gap_eV": 2.7217608383389913
+    },
+    "QD_In25": {
+      "material_center_nm": 19.9998,
+      "calculated_VBM_eV": 0.119999999967,
+      "expected_VBM_eV": 0.12,
+      "calculated_gap_eV": 2.542262428906,
+      "expected_gap_eV": 2.542262428905988
+    },
+    "Barrier_Al10": {
+      "material_center_nm": 27.9998,
+      "calculated_VBM_eV": -0.081000000001974,
+      "expected_VBM_eV": -0.08100000000000002,
+      "calculated_gap_eV": 3.6967567619151738,
+      "expected_gap_eV": 3.6967567619151485
+    },
+    "Barrier_Al20": {
+      "material_center_nm": 35.9998,
+      "calculated_VBM_eV": -0.16200000001844,
+      "expected_VBM_eV": -0.16200000000000003,
+      "calculated_gap_eV": 3.8997558694929397,
+      "expected_gap_eV": 3.8997558694928944
+    }
+  },
+  "verified_database_echo": {
+    "material_check": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al10": {
+        "a": 3.1813,
+        "c": 5.1647,
+        "static_a": 9.219,
+        "static_c": 9.866,
+        "e31": -0.354678,
+        "e33": 0.654111,
+        "e15": 0.334215,
+        "p1": -0.03771,
+        "bandoffset": -0.0843932819,
+        "bandgap": 3.697,
+        "bandgap_beta": 810.21,
+        "defpot_absolute_l": -10.26,
+        "defpot_absolute_t": -8.07,
+        "c11": 390.6,
+        "c12": 144.2,
+        "c13": 106.2,
+        "c33": 395.5,
+        "c44": 106.1,
+        "A1": -6.875,
+        "A2": -0.421,
+        "A3": 6.37,
+        "A4": -3.246,
+        "A5": -3.207,
+        "A6": -4.574,
+        "mass_l": 0.221,
+        "mass_t": 0.21,
+        "bandgap_alpha": 0.0008921,
+        "delta": [
+          -0.0137,
+          0.0063,
+          0.0063
+        ],
+        "defpotentials": [
+          -3.53,
+          2.02,
+          5.62,
+          -2.83,
+          -2.85,
+          -4.14
+        ]
+      },
+      "Barrier_Al20": {
+        "a": 3.1736,
+        "c": 5.1444,
+        "static_a": 9.158,
+        "static_c": 9.722,
+        "e31": -0.375572,
+        "e33": 0.762184,
+        "e15": 0.34304,
+        "p1": -0.04184,
+        "bandoffset": -0.1640718014,
+        "bandgap": 3.9,
+        "bandgap_beta": 826.64,
+        "defpot_absolute_l": -9.82,
+        "defpot_absolute_t": -7.94,
+        "c11": 391.2,
+        "c12": 143.4,
+        "c13": 106.4,
+        "c33": 393.0,
+        "c44": 107.2,
+        "A1": -6.54,
+        "A2": -0.402,
+        "A3": 6.06,
+        "A4": -3.032,
+        "A5": -3.014,
+        "A6": -4.248,
+        "mass_l": 0.232,
+        "mass_t": 0.22,
+        "bandgap_alpha": 0.0009132,
+        "delta": [
+          -0.0374,
+          0.006933333333,
+          0.006933333333
+        ],
+        "defpotentials": [
+          -3.46,
+          2.34,
+          6.04,
+          -2.96,
+          -2.9,
+          -3.98
+        ]
+      }
+    },
+    "1537_WL": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      }
+    },
+    "1541_WL": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al10": {
+        "a": 3.1813,
+        "c": 5.1647,
+        "static_a": 9.219,
+        "static_c": 9.866,
+        "e31": -0.354678,
+        "e33": 0.654111,
+        "e15": 0.334215,
+        "p1": -0.03771,
+        "bandoffset": -0.0843932819,
+        "bandgap": 3.697,
+        "bandgap_beta": 810.21,
+        "defpot_absolute_l": -10.26,
+        "defpot_absolute_t": -8.07,
+        "c11": 390.6,
+        "c12": 144.2,
+        "c13": 106.2,
+        "c33": 395.5,
+        "c44": 106.1,
+        "A1": -6.875,
+        "A2": -0.421,
+        "A3": 6.37,
+        "A4": -3.246,
+        "A5": -3.207,
+        "A6": -4.574,
+        "mass_l": 0.221,
+        "mass_t": 0.21,
+        "bandgap_alpha": 0.0008921,
+        "delta": [
+          -0.0137,
+          0.0063,
+          0.0063
+        ],
+        "defpotentials": [
+          -3.53,
+          2.02,
+          5.62,
+          -2.83,
+          -2.85,
+          -4.14
+        ]
+      }
+    },
+    "1542_WL": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al20": {
+        "a": 3.1736,
+        "c": 5.1444,
+        "static_a": 9.158,
+        "static_c": 9.722,
+        "e31": -0.375572,
+        "e33": 0.762184,
+        "e15": 0.34304,
+        "p1": -0.04184,
+        "bandoffset": -0.1640718014,
+        "bandgap": 3.9,
+        "bandgap_beta": 826.64,
+        "defpot_absolute_l": -9.82,
+        "defpot_absolute_t": -7.94,
+        "c11": 391.2,
+        "c12": 143.4,
+        "c13": 106.4,
+        "c33": 393.0,
+        "c44": 107.2,
+        "A1": -6.54,
+        "A2": -0.402,
+        "A3": 6.06,
+        "A4": -3.032,
+        "A5": -3.014,
+        "A6": -4.248,
+        "mass_l": 0.232,
+        "mass_t": 0.22,
+        "bandgap_alpha": 0.0009132,
+        "delta": [
+          -0.0374,
+          0.006933333333,
+          0.006933333333
+        ],
+        "defpotentials": [
+          -3.46,
+          2.34,
+          6.04,
+          -2.96,
+          -2.9,
+          -3.98
+        ]
+      }
+    },
+    "1537_QD_center": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      }
+    },
+    "1541_QD_center": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al10": {
+        "a": 3.1813,
+        "c": 5.1647,
+        "static_a": 9.219,
+        "static_c": 9.866,
+        "e31": -0.354678,
+        "e33": 0.654111,
+        "e15": 0.334215,
+        "p1": -0.03771,
+        "bandoffset": -0.0843932819,
+        "bandgap": 3.697,
+        "bandgap_beta": 810.21,
+        "defpot_absolute_l": -10.26,
+        "defpot_absolute_t": -8.07,
+        "c11": 390.6,
+        "c12": 144.2,
+        "c13": 106.2,
+        "c33": 395.5,
+        "c44": 106.1,
+        "A1": -6.875,
+        "A2": -0.421,
+        "A3": 6.37,
+        "A4": -3.246,
+        "A5": -3.207,
+        "A6": -4.574,
+        "mass_l": 0.221,
+        "mass_t": 0.21,
+        "bandgap_alpha": 0.0008921,
+        "delta": [
+          -0.0137,
+          0.0063,
+          0.0063
+        ],
+        "defpotentials": [
+          -3.53,
+          2.02,
+          5.62,
+          -2.83,
+          -2.85,
+          -4.14
+        ]
+      }
+    },
+    "1542_QD_center": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al20": {
+        "a": 3.1736,
+        "c": 5.1444,
+        "static_a": 9.158,
+        "static_c": 9.722,
+        "e31": -0.375572,
+        "e33": 0.762184,
+        "e15": 0.34304,
+        "p1": -0.04184,
+        "bandoffset": -0.1640718014,
+        "bandgap": 3.9,
+        "bandgap_beta": 826.64,
+        "defpot_absolute_l": -9.82,
+        "defpot_absolute_t": -7.94,
+        "c11": 391.2,
+        "c12": 143.4,
+        "c13": 106.4,
+        "c33": 393.0,
+        "c44": 107.2,
+        "A1": -6.54,
+        "A2": -0.402,
+        "A3": 6.06,
+        "A4": -3.032,
+        "A5": -3.014,
+        "A6": -4.248,
+        "mass_l": 0.232,
+        "mass_t": 0.22,
+        "bandgap_alpha": 0.0009132,
+        "delta": [
+          -0.0374,
+          0.006933333333,
+          0.006933333333
+        ],
+        "defpotentials": [
+          -3.46,
+          2.34,
+          6.04,
+          -2.96,
+          -2.9,
+          -3.98
+        ]
+      }
+    },
+    "1537_QD_HH": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      }
+    },
+    "1541_QD_HH": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al10": {
+        "a": 3.1813,
+        "c": 5.1647,
+        "static_a": 9.219,
+        "static_c": 9.866,
+        "e31": -0.354678,
+        "e33": 0.654111,
+        "e15": 0.334215,
+        "p1": -0.03771,
+        "bandoffset": -0.0843932819,
+        "bandgap": 3.697,
+        "bandgap_beta": 810.21,
+        "defpot_absolute_l": -10.26,
+        "defpot_absolute_t": -8.07,
+        "c11": 390.6,
+        "c12": 144.2,
+        "c13": 106.2,
+        "c33": 395.5,
+        "c44": 106.1,
+        "A1": -6.875,
+        "A2": -0.421,
+        "A3": 6.37,
+        "A4": -3.246,
+        "A5": -3.207,
+        "A6": -4.574,
+        "mass_l": 0.221,
+        "mass_t": 0.21,
+        "bandgap_alpha": 0.0008921,
+        "delta": [
+          -0.0137,
+          0.0063,
+          0.0063
+        ],
+        "defpotentials": [
+          -3.53,
+          2.02,
+          5.62,
+          -2.83,
+          -2.85,
+          -4.14
+        ]
+      }
+    },
+    "1542_QD_HH": {
+      "GaN": {
+        "a": 3.189,
+        "c": 5.185,
+        "static_a": 9.28,
+        "static_c": 10.01,
+        "e31": -0.3336,
+        "e33": 0.5442,
+        "e15": 0.3255,
+        "p1": -0.034,
+        "bandoffset": -0.01566666667,
+        "bandgap": 3.51,
+        "bandgap_beta": 825.0,
+        "defpot_absolute_l": -10.7,
+        "defpot_absolute_t": -8.2,
+        "c11": 390.0,
+        "c12": 145.0,
+        "c13": 106.0,
+        "c33": 398.0,
+        "c44": 105.0,
+        "A1": -7.21,
+        "A2": -0.44,
+        "A3": 6.68,
+        "A4": -3.46,
+        "A5": -3.4,
+        "A6": -4.9,
+        "mass_l": 0.21,
+        "mass_t": 0.2,
+        "bandgap_alpha": 0.000914,
+        "delta": [
+          0.01,
+          0.005666666667,
+          0.005666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "WL_In20": {
+        "a": 3.2602,
+        "c": 5.2886,
+        "static_a": 10.184,
+        "static_c": 10.768,
+        "e31": -0.429672,
+        "e33": 0.794528,
+        "e15": 0.335088,
+        "p1": -0.02968,
+        "bandoffset": 0.07833333333,
+        "bandgap": 2.722,
+        "bandgap_beta": 750.8,
+        "defpot_absolute_l": -10.12,
+        "defpot_absolute_t": -7.06,
+        "c11": 356.6,
+        "c12": 139.0,
+        "c13": 103.2,
+        "c33": 363.2,
+        "c44": 93.6,
+        "A1": -7.41,
+        "A2": -0.488,
+        "A3": 6.858,
+        "A4": -3.814,
+        "A5": -3.742,
+        "A6": -5.112,
+        "mass_l": 0.182,
+        "mass_t": 0.174,
+        "bandgap_alpha": 0.000814,
+        "delta": [
+          0.0128,
+          0.004866666667,
+          0.004866666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "QD_In25": {
+        "a": 3.278,
+        "c": 5.3145,
+        "static_a": 10.41,
+        "static_c": 10.9575,
+        "e31": -0.44853125,
+        "e33": 0.8455875,
+        "e15": 0.335775,
+        "p1": -0.0290625,
+        "bandoffset": 0.1018333333,
+        "bandgap": 2.5425,
+        "bandgap_beta": 732.25,
+        "defpot_absolute_l": -9.975,
+        "defpot_absolute_t": -6.775,
+        "c11": 348.25,
+        "c12": 137.5,
+        "c13": 102.5,
+        "c33": 354.5,
+        "c44": 90.75,
+        "A1": -7.46,
+        "A2": -0.5,
+        "A3": 6.9025,
+        "A4": -3.9025,
+        "A5": -3.8275,
+        "A6": -5.165,
+        "mass_l": 0.175,
+        "mass_t": 0.1675,
+        "bandgap_alpha": 0.000789,
+        "delta": [
+          0.0135,
+          0.004666666667,
+          0.004666666667
+        ],
+        "defpotentials": [
+          -3.6,
+          1.7,
+          5.2,
+          -2.7,
+          -2.8,
+          -4.3
+        ]
+      },
+      "Barrier_Al20": {
+        "a": 3.1736,
+        "c": 5.1444,
+        "static_a": 9.158,
+        "static_c": 9.722,
+        "e31": -0.375572,
+        "e33": 0.762184,
+        "e15": 0.34304,
+        "p1": -0.04184,
+        "bandoffset": -0.1640718014,
+        "bandgap": 3.9,
+        "bandgap_beta": 826.64,
+        "defpot_absolute_l": -9.82,
+        "defpot_absolute_t": -7.94,
+        "c11": 391.2,
+        "c12": 143.4,
+        "c13": 106.4,
+        "c33": 393.0,
+        "c44": 107.2,
+        "A1": -6.54,
+        "A2": -0.402,
+        "A3": 6.06,
+        "A4": -3.032,
+        "A5": -3.014,
+        "A6": -4.248,
+        "mass_l": 0.232,
+        "mass_t": 0.22,
+        "bandgap_alpha": 0.0009132,
+        "delta": [
+          -0.0374,
+          0.006933333333,
+          0.006933333333
+        ],
+        "defpotentials": [
+          -3.46,
+          2.34,
+          6.04,
+          -2.96,
+          -2.9,
+          -3.98
+        ]
+      }
+    }
+  },
+  "methods": "Raw solver outputs without smoothing, fitting, clipping, shifting of energy reference or waveform renormalization. VB top is max(HH,LH,SO). Localization weights are trapezoidal integrals over analytic geometric masks divided by total grid-integrated probability (reported). The majority criterion is 0.5. Lowest electron and highest valence are frontier states. Material map uses solver index at nearest saved y to 0; probability line is the solver's central axis. Plot uses first majority-localized state if available, else frontier. Overlap output is the dimensionless squared envelope-overlap metric, not a bulk dipole or optical rate."
+}

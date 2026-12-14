@@ -1,0 +1,479 @@
+!***************************************************************************!
+!                                                                           !
+! 3DHexQD_GaN_WLonly.in                                                     !
+! ---------------------                                                     !
+!                                                                           !
+! This is an input file for nextnano3 to calculate a hexagonal shaped GaN   !
+! quantum dot embedded in AlN.                                              !
+!                                                                           !
+! It's part of the 3D hexagonal GaN QD (wurtzite) tutorial, which can be    !
+! found at:                                                                 !
+! https://www.nextnano.com/nextnano3/tutorial/3Dtutorial_QD_hex_GaN.htm       !
+!                                                                           !
+! For help on the individual keywords please go to                          !
+! https://www.nextnano.com/nextnano3/input_parser/keywords/keywords.htm       !
+!                                                                           !
+! nextnano3 (c) nextnano GmbH                                               !
+! This input file is (c) Stefan Birner, nextnano GmbH.                      !
+! This file is protected by applicable copyright laws. You may use it       !
+! within your research or work group, but you are not allowed to give       !
+! copies to other people without explicit permission.                       !
+!                                                                           !
+! Documentation: https://www.nextnano.com/nextnano3                           !
+! Support:       support@nextnano.com                                       !
+!***************************************************************************!
+
+!---------------------------------------------------------------------------!
+!
+! This tutorial is based on the following paper:
+!    "Theory of the electronic structure of GaN/AlN hexagonal quantum dots"
+!    A.D. Andreev, E.P. O'Reilly
+!    Physical Review B 62 (23), 15851 (2000)
+!
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+$numeric-control                                                            !
+ simulation-dimension            = 3                                        !
+!zero-potential                  = yes                                      ! do not solve Poisson equation
+ zero-potential                  = no                                       !        solve Poisson equation
+ varshni-parameters-on           = no                                       ! do not use temperature dependent band gaps
+!lattice-constants-temp-coeff-on = yes                                      ! Lattice constants depend on temperature.
+ lattice-constants-temp-coeff-on = no                                       ! Lattice constants independent of temperature. Absolute values from database are taken (usually given at 300 K).
+ strain-iterations               = 2000
+ strain-residual                 = 1d-12
+ newton-method                   = Newton-2
+!nonlinear-poisson-cg-lin-eq-solv = PCG_Kent
+!schroedinger-masses-anisotropic  = no
+!schroedinger-masses-anisotropic  = box
+ schroedinger-masses-anisotropic  = yes
+ schroedinger-kp-ev-solv          = arpack
+ piezo-charge-at-boundaries       = yes
+ pyro-charge-at-boundaries        = yes
+ use-band-gaps                    = yes
+$end_numeric-control                                                        !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+$magnetic-field                                                             !
+ magnetic-field-on         = yes                                            !
+ magnetic-field-strength   = 0.0d0                                          ! 0 Tesla
+ magnetic-field-direction  = 0 0 1                                          ! [001] direction
+$end_magnetic-field                                                         !
+!---------------------------------------------------------------------------!
+
+!****** OVERALL SIMULATION PARAMETERS **************************************!
+
+!---------------------------------------------------------------------------!
+! orientation specifies the axes which are simulated                        !
+! e.g. in 1D, 0 0 1 means along z axis                                      !
+!---------------------------------------------------------------------------!
+$simulation-dimension                                                       !
+ dimension   = 3                                                            !
+ orientation = 1 1 1                                                        !
+$end_simulation-dimension                                                   !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+$global-parameters                                                          !
+ lattice-temperature = 300.0d0                                              ! Kelvin
+$end_global-parameters                                                      !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! Flow control is the possibility to control the actual computation.        !
+!---------------------------------------------------------------------------!
+$simulation-flow-control                                                    !
+!flow-scheme        = 0                                                     !
+ flow-scheme        = 3                                                     !
+ raw-directory-in   = raw_data/
+ raw-potential-in   = no                                                    !
+!raw-potential-in   = yes                                                   !
+!strain-calculation = no-strain                                             !
+!strain-calculation = homogeneous-strain                                    !
+ strain-calculation = strain-minimization                                   !
+!strain-calculation = raw-strain-in                                         !
+$end_simulation-flow-control                                                !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+$strain-minimization-model                                                  ! for "strain-calculation = strain-minimization"
+ substrate-cluster-number    = 2                                            !
+ boundary-condition-x        = periodic                                     !
+ boundary-condition-y        = periodic                                     !
+ boundary-condition-z        = Neumann                                      ! This corresponds to 'no external forces acting on the sample', i.e. the derivative of the stress tensor is zero.
+ grown-on-substrate          = no                                           !
+$end_strain-minimization-model                                              !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! The domain type in 1D usually is 0 0 1 which means that the simulated     !
+! dimension is the 0 0 1 axis.                                              !
+! z-coordinates specify the size of the simulated region in [nm].           !
+! pseudomorphic-on specifies the substrate material and therefore           !
+! determines strain.                                                        !
+!---------------------------------------------------------------------------!
+$domain-coordinates                                                         !
+ domain-type            = 1 1 1                                             !
+ x-coordinates          = 0.0d0 25d0                                     
+ y-coordinates          = 0.0d0 25d0                                     
+ z-coordinates          = 0.0d0 30d0                                     
+ hkil-x-direction       =  1  0 -1  0
+ hkil-y-direction       = -1  2 -1  0
+!hkil-z-direction       =  0  0  0  1
+ growth-coordinate-axis = 0 0 1                                             ! for 'homogeneous-strain' only
+ pseudomorphic-on       = AlN                                               ! for 'homogeneous-strain' only                                           
+!crystal-type           = wurtzite
+$end_domain-coordinates                                                     !
+!---------------------------------------------------------------------------!
+
+!****** END OVERALL SIMULATION PARAMETERS **********************************!
+
+
+!****** REGIONS AND CLUSTERS ***********************************************!
+
+!---------------------------------------------------------------------------!
+! You specified n regions in the simulation area. If they do not            !
+! completely fill the simulation area, the resulting rest area is           !
+! automatically assigned as region number n+1.                              !
+! So you ALWAYS have one region more than you actually specified (even if   !
+! they completely fill the simulation area).                                !
+! We could also set any region to a higher priority which means that it     !
+! would be on top of the lower priority region.                             !
+!---------------------------------------------------------------------------!
+! Two hexagonal-obelisk shapes are possible:
+!  a) 'hexagonal-cylinder' with 6-fold rotational symmetry axis oriented along the z direction (i.e. zmin=zmax).
+!     Requirements: xmin(base) = xmin(top)
+!                   xmax(base) = xmax(top)
+!                   ymin(base) = ymin(top)
+!                   ymax(base) = ymax(top)
+!  b) 'hexagonal-pyramid'  with 6-fold rotational symmetry axis oriented along the z direction (i.e. zmin=zmax).
+!     Requirements: xmin(top),xmax(top),ymin(top),ymax(top) arbitrary
+!
+! For both shapes it holds:
+!  -> height of pyramid/cylinder:                                   zmax(top)  - zmax(base)         (zmin=zmax)
+!  -> width in x direction (distance between two parallel planes):  xmax(base) - xmin(base)
+!  -> width in y direction (distance between two corners):         [xmax(base) - xmin(base)]/0.866  [Note: 0.866 = cos(30 degrees)]
+!  -> width along y > width along x
+!  -> center of hexagonal base plane on x axis: 0.5*(xmin(base) + xmax(base))
+!  -> center of hexagonal base plane on y axis: 0.5*(ymin(base) + ymax(base)): ymin(base) and ymax(base) can be used to shift the hexagon along the y axis.
+!
+! Two sides of the hexagonal base plane are aligned parallel to the y axis.
+! To rotate the hexagonal base plane by 30 degrees, the user has to specify 
+! arbitrary values for xmin(top), xmax(top), ymin(top), ymax(top) so that
+! it holds: xmax(top) - xmin(top) > ymax(top) - ymin(top)
+! In this case: 
+!  -> width in x direction (distance between two corners):         [ymax(base) - ymin(base)]/0.866  [Note: 0.866 = cos(30 degrees)]
+!  -> width in y direction (distance between two parallel planes):  ymax(base) - ymin(base)
+!  -> width along y < width along x
+!  -> center of hexagonal base plane on x axis: 0.5*(xmin(base) + xmax(base)): xmin(base) and xmax(base) can be used to shift the hexagon along the x axis.
+!
+! If the 6-fold rotational axis is oriented along the x (i.e. xmin=xmax) or y directions (i.e. ymin=ymax),
+! CYCLIC permutations hold for the above statements.
+!---------------------------------------------------------------------------!
+$regions                                                                    !
+ region-number = 1   base-geometry = cuboid   region-priority = 1           ! AlN matrix
+ x-coordinates = 0d0    25d0                                                  
+ y-coordinates = 0d0    25d0                                                  
+ z-coordinates = 0d0    30d0                                                  
+
+ region-number = 2   base-geometry = cuboid   region-priority = 2           ! AlN substrate
+ x-coordinates = 0d0    25d0                                                  
+ y-coordinates = 0d0    25d0                                                  
+ z-coordinates = 0d0     1d0                                                  
+
+ region-number = 3   base-geometry = cuboid   region-priority = 2           ! GaN wetting layer, w = 1 nm
+ x-coordinates = 0d0    25d0                                                  
+ y-coordinates = 0d0    25d0                                                  
+ z-coordinates = 10d0   11d0                                                  
+
+$end_regions                                                                !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! For every boundary between regions, there has to exist a grid line. And   !
+! between these grid lines there are a certain number of nodes which        !
+! determine the resolution of the simulated region. In order to specify     !
+! inhomogeneous grids you can use a grid factor different from one. This    !
+! means that the distance between each node is increased by this factor     !
+! from i to i+1.                                                            !
+!---------------------------------------------------------------------------!
+$grid-specification                                                         !
+ grid-type        =    1 1 1                                                !
+ x-grid-lines     =    0d0 4d0 5d0 9d0 16d0 20d0 21d0 25d0
+!x-nodes          =       7   1   7   13   7    1    7                      ! 0.50 nm grid
+ x-nodes          =       3   0   3   6    3    0    3                      ! 1.00 nm grid
+ x-grid-factors   =       1d0 1d0 1d0 1d0  1d0  1d0  1d0
+ y-grid-lines     =    0d0 4d0 5d0 9d0 16d0 20d0 21d0 25d0
+!y-nodes          =       7   1   7   13   7    1    7                      ! 0.50 nm grid
+ y-nodes          =       3   0   3   6    3    0    3                      ! 1.00 nm grid
+ y-grid-factors   =       1d0 1d0 1d0 1d0  1d0  1d0  1d0
+ z-grid-lines     =    0d0 1d0 9d0 10d0 11d0 14d0 15.1d0 16.1d0 20.1d0 30d0 
+!z-nodes          =       0   7   3    3    11   3      3      3      9
+!z-nodes          =       0   4   1    1    5    1      1      2      4
+ z-nodes          =       1   15  3    3    11   3      3      3      9
+ z-grid-factors   =       1d0 1d0 1d0  1d0  1d0  1d0    1d0    1d0    1d0
+$end_grid-specification                                                     !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! A cluster is a group of regions. Every region has to belong to a cluster  !
+! but a cluster can contain several regions. This is useful if you want to  !
+! construct more complicated objects of more regions which have the same    !
+! material.                                                                 !
+!---------------------------------------------------------------------------!
+$region-cluster                                                             !
+ cluster-number = 1    region-numbers = 1                                   ! AlN matrix
+ cluster-number = 2    region-numbers = 2                                   ! AlN substrate
+ cluster-number = 3    region-numbers = 3 4                                 ! GaN wetting layer
+$end_region-cluster                                                         !
+!---------------------------------------------------------------------------!
+
+!****** END REGIONS AND CLUSTER ********************************************!
+
+
+!****** MATERIALS AND ALLOY PROFILES ****************************************
+
+!---------------------------------------------------------------------------!
+! All materials used in the simulation region are listed here. A material   !
+! has to be assigned to each cluster.                                       !
+! In the case of alloys an alloy function has to be specified.              !
+!---------------------------------------------------------------------------!
+$material                                                                   !
+ 
+ material-number = 1                                                        !
+ material-name   = AlN                                                      ! AlN matrix
+ cluster-numbers = 1                                                        !
+ 
+ material-number = 2                                                        !
+ material-name   = AlN                                                      ! AlN substrate
+ cluster-numbers = 2                                                        !
+
+ material-number = 3                                                        !
+ material-name   = GaN                                                      ! GaN wetting layer
+ cluster-numbers = 3                                                        !
+ 
+$end_material                                                               !
+!---------------------------------------------------------------------------!
+
+
+!---------------------------------------------------------------------------!
+! Andreev/O'Reilly's valence band offset AlN/GaN: 0.5 eV
+! Ref.: S.W. King et al., JAP 84, 2086 (1998)
+! GaN: E_v,av =  0   eV
+! AlN: E_v,av = -0.5 eV
+!
+! Andreev/O'Reilly: band gap AlN = 6.3 eV (nextnano: 6.25  eV at 0 K)
+! Andreev/O'Reilly: band gap GaN = 3.5 eV (nextnano: 3.510 eV at 0 K)
+!
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! Here we are overwriting the database entries for GaN.                     !
+!---------------------------------------------------------------------------!
+! E_cb   =  3.527   eV  =>  shift by -0.027  =>   3.5     eV
+! E_hh   =  0.027   eV  =>  shift by -0.027  =>   0       eV
+! E_lh   =  0.01956 eV  =>  shift by -0.027  =>  -0.00744 eV
+! E_so   = -0.00256 eV  =>  shift by -0.027  =>  -0.02956 eV
+! E_v,av =  0       eV  =>  shift by -0.027  =>  -0.027   eV
+!
+! => E_gap = 3.5 (Vurgaftman2: E_gap = 3.510 eV; Andreev/O'Reilly = 3.5 eV)
+!---------------------------------------------------------------------------!
+$binary-wz-default                                                          !
+ binary-type                 = GaN-wz-default                               !
+ apply-to-material-numbers   = 3 4                                          !
+!conduction-band-masses              = 0.202d0  0.202d0  0.206d0 ! DEFAULT          ! Gamma m_perp=0.202, m_perp=0.202, m_par=0.206 (with respect to c-axis) - http://www.ioffe.rssi.ru/SVA/NSM/Semicond/GaN/bandstr.html
+ conduction-band-masses              = 0.20d0   0.20d0   0.18d0  ! Andreev/O'Reilly ! Gamma m_perp=0.20 , m_perp=0.20 , m_par=0.18  (with respect to c-axis)
+                                       1.430d0  0.330d0  0.330d0      ! ?? U-point
+                                       2.170d0  0.280d0  0.280d0      ! ??
+ valence-band-masses                 = 1.6d0    1.6d0    1.1d0  ! DEFAULT ! hh m_perp=1.6 , m_perp=1.6 , m_par=1.1  (with respect to c-axis) - http://www.ioffe.rssi.ru/SVA/NSM/Semicond/GaN/bandstr.html
+                                       0.15d0   0.15d0   1.1d0  ! DEFAULT ! lh m_perp=0.15, m_perp=0.15, m_par=1.1  (with respect to c-axis) - http://www.ioffe.rssi.ru/SVA/NSM/Semicond/GaN/bandstr.html
+                                       1.1d0    1.1d0    0.15d0 ! DEFAULT ! so m_perp=1.1 , m_perp=1.1 , m_par=0.15 (with respect to c-axis) - http://www.ioffe.rssi.ru/SVA/NSM/Semicond/GaN/bandstr.html
+
+! E_gap + (E_hh - E_v,av) ) = 3.510 + 0.027 = 3.537 eV
+! E_gap + (E_hh - E_v,av) ) = 3.5   + 0.027 = 3.527 eV
+!conduction-band-energies            = 3.537d0  8d0      8d0 ! DEFAULT          ! 0 Kelvin Vurgaftman2, Gamma okay, L guess, X guess conduction band edge energies relative to valence band number 1 (number corresponds
+ conduction-band-energies            = 3.527d0  8d0      8d0 ! Andreev/O'Reilly ! 0 Kelvin Vurgaftman2, Gamma okay, L guess, X guess conduction band edge energies relative to valence band number 1 (number corresponds
+ band-gaps                           = 3.5d0  8d0      8d0 ! Andreev/O'Reilly ! 0 Kelvin Vurgaftman2, Gamma
+ valence-band-energies               = 0d0                            ! Andreev/O'Reilly, average valence band energy E_v,av [eV]
+ band-shift                          = -0.027d0 ! => E_hh = 0.0 eV    !
+ varshni-parameters                  = 0.909d-3 0.00d0   0.00d0       ! alpha [eV/K](Gamma, indirect, indirect) Vurgaftman1, Vurgaftman2
+                                       830d0    0.00d0   0.00d0       ! beta  [K]   (Gamma, indirect, indirect) Vurgaftman1, Vurgaftman2
+
+!uniax-vb-deformation-potentials     = -3.7d0   4.5d0    8.2d0      ! DEFAULT          ! D1,D2,D3 [eV] Vurgaftman2
+!                                      -4.1d0  -4.0d0   -5.5d0      ! DEFAULT          ! D4,D5,D6 [eV] Vurgaftman2
+ uniax-vb-deformation-potentials     =  0.7d0   2.1d0    1.4d0      ! Andreev/O'Reilly ! D1,D2,D3 [eV]
+                                       -0.7d0  -0.7d0    1.4d0      ! Andreev/O'Reilly ! D4,D5,D6 [eV]
+
+ !-----------------------------------------------------------------------------------------------
+ ! Note that I. Vurgaftman et al., JAP 94, 3675 (2003) lists a_1 and a_2 parameters.
+ ! They refer to the interband deformation potentials, i.e. to the deformation of the band gaps.
+ ! Thus we have to add the deformation potentials of the valence bands
+ ! to get the deformation potentials for the conduction band edge.
+ ! a_c,a = a_2 + D2 = -11.3 +   4.5  = -6.8    [Vurgaftman2]
+ ! a_c,c = a_1 + D1 =  -4.9 + (-3.7) = -8.6    [Vurgaftman2]
+ !-----------------------------------------------------------------------------------------------
+!absolute-deformation-potentials-cbs = -6.8d0   -6.8d0   -8.6d0       ! [Vurgaftman2]    ! [eV] absolute deformation potentials of Gamma conduction band minimum a_c (a axis), a_c (a axis), a_c (c axis)
+ absolute-deformation-potentials-cbs = -4.08d0  -4.08d0  -4.08d0      ! Andreev/O'Reilly ! [eV] absolute deformation potentials of Gamma conduction band minimum a_c (a axis), a_c (a axis), a_c (c axis)
+
+ lattice-constants            = 0.3189d0  0.3189d0  0.5185d0 ! Andreev/O'Reilly + DEFAULT ! [nm]   a,a,c  Vurgaftman1 and Vurgaftman2 and Ambacher, Review  300 K
+!elastic-constants            = 390d0     145d0     106d0    ! DEFAULT                    ! [GPa] C11,C12,C13 - Vurgaftman1 and Vurgaftman2
+!                               398d0     105d0              ! DEFAULT                    ! [GPa] C33,C44     - Vurgaftman1 and Vurgaftman2
+ elastic-constants            = 367d0     135d0     103d0    ! Andreev/O'Reilly           ! [GPa] C11,C12,C13
+                                405d0      95d0              ! Andreev/O'Reilly           ! [GPa] C33,C44
+
+!piezo-electric-constants     = 1.27d0   -0.35d0   -0.30d0   ! DEFAULT                    ! [C/m^2]  e33, e31 Vurgaftman1, e15 Ambacher
+ piezo-electric-constants     = 0.73d0   -0.49d0   -0.49d0   ! Andreev/O'Reilly           ! [C/m^2]  e33, e31, e15
+                                       0d0 0d0 0d0 0d0 0d0 0d0 0d0 0d0      !
+!pyro-polarization            = 0.000d0   0.000d0  -0.034d0  ! DEFAULT                    ! [C/m^2] O. Ambacher and Vurgaftman2
+ pyro-polarization            = 0.000d0   0.000d0  -0.029d0  ! Andreev/O'Reilly           ! [C/m^2] Vurgaftman1 - Ref. in Ambacher, J. Phys. D 31, 2653 (1998)
+
+!static-dielectric-constants  = 9.28d0   9.28d0   10.01d0    ! DEFAULT                    ! eps_a, eps_a, eps_c - S.M. Komirenko et al., PRB 59, 5013 (1999) (values taken from paper of V.A. Fonoberov et al., JAP 94, 7178 (2003)
+ static-dielectric-constants  = 9.6d0    9.6d0    9.6d0      ! Andreev/O'Reilly           ! eps_a, eps_a, eps_c
+
+! Note: The GaN values A1,A2,A3,A4,A5,A6 are taken from Vurgaftman2. He took the values of Ren et al.
+!       To be consistent with Ren's values one should use Ren's values for the delta splittings.
+!       Delta_1(cr)=0.0108d0 and Delta_2=Delta_3=0.0211/3=Delta_so/3=0.00703d0
+!6x6kp-parameters                    =  -7.21d0   -0.44d0    6.68d0   ! DEFAULT           ! A1,A2,A3                     ! Vurgaftman2
+!                                       -3.46d0   -3.40d0   -4.90d0   ! DEFAULT           ! A4,A5,A6                     ! Vurgaftman2
+!                                       0.010d0  0.00567d0 0.00567d0  ! DEFAULT           ! Delta_1(cr),Delta_2,Delta_3  ! Vurgaftman2  Delta_2=Delta_3=0.017/3 =Delta_so/3
+!!                                      0.0108d0 0.00703d0 0.00703d0  !                   ! Delta_1(cr),Delta_2,Delta_3  ! Ren et al.   Delta_2=Delta_3=0.0211/3=Delta_so/3
+ 6x6kp-parameters                    =  -7.24d0   -0.51d0    6.73d0   ! Andreev/O'Reilly  ! A1,A2,A3
+                                        -3.36d0   -3.35d0   -4.72d0   ! Andreev/O'Reilly  ! A4,A5,A6
+                                        0.022d0   0.005d0   0.005d0   ! Andreev/O'Reilly  ! Delta_1(cr),Delta_2,Delta_3   Delta_2=Delta_3=0.015/3=Delta_so/3
+$end_binary-wz-default                                                      !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! Here we are overwriting the database entries for AlN.                     !
+!---------------------------------------------------------------------------!
+! E_cb   =  6.300295488 eV  =>  shift by -0.000295488  =>   6.3         eV
+! E_hh   = -0.1         eV  =>  shift by -0.000295488  =>  -0.1003      eV
+! E_lh   =  0.000295488 eV  =>  shift by -0.000295488  =>   0           eV
+! E_so   = -0.1083      eV  =>  shift by -0.000295488  =>  -0.10859     eV
+! E_v,av =  0           eV  =>  shift by -0.000295488  =>  -0.000295488 eV
+!
+! => E_gap = 6.3 (Vurgaftman2: E_gap = 6.25 eV; Andreev/O'Reilly = 6.3 eV)
+!
+! Band offset E_lh(AlN) - E_hh(GaN) = -0.5 eV (Andreev/O'Reilly).
+!---------------------------------------------------------------------------!
+$binary-wz-default                                                          !
+ binary-type                  = AlN-wz-default                              !
+ apply-to-material-numbers    = 1 2                                         !
+
+!conduction-band-masses              = 0.30d0   0.30d0   0.32d0  ! DEFAULT          ! Gamma Vurgaftman2  m_perp=0.30, m_perp=0.30, m_par=0.32 (with respect to c-axis)
+ conduction-band-masses              = 0.33d0   0.33d0   0.25d0  ! Andreev/O'Reilly ! Gamma              m_perp=0.33, m_perp=0.33, m_par=0.25 (with respect to c-axis)
+                                       0.222d0  0.222d0  0.738d0 ! DEFAULT          ! 
+                                       0.33d0   0.33d0   0.52d0  ! DEFAULT          ! K. Kim, W.R.l. Lambrecht, B. Segall, M. van Schilfgaarde
+
+!conduction-band-energies            = 6.250295488d0 8d0 8d0 ! DEFAULT          ! 0 Kelvin Vurgaftman2, Gamma okay, L guess, X guess conduction band edge energies relative to valence band number 1 (number corresponds
+ conduction-band-energies            = 6.300295488d0 8d0 8d0 ! Andreev/O'Reilly ! 0 Kelvin Vurgaftman2, Gamma okay, L guess, X guess conduction band edge energies relative to valence band number 1 (number corresponds
+ band-gaps                           = 6.300295488d0 8d0 8d0 ! Andreev/O'Reilly ! 0 Kelvin Vurgaftman2, Gamma okay, L guess, X guess conduction band edge energies relative to valence band number 1 (number corresponds
+ valence-band-energies               =  0d0                  ! Andreev/O'Reilly           ! average valence band energy E_v,av [eV]
+!band-shift                          = -0.000295488d0        ! Andreev/O'Reilly           ! Shift bands so that offset  E_lh(AlN) - E_hh(GaN) =  0   eV.
+ band-shift                          = -0.500295488d0        ! Andreev/O'Reilly           ! Shift bands so that offset  E_lh(AlN) - E_hh(GaN) = -0.5 eV.
+
+ lattice-constants            = 0.3112d0  0.3112d0  0.4982d0 ! Andreev/O'Reilly + DEFAULT ! [nm]   a,a,c  Vurgaftman1 and Vurgaftman2 (and Review, Ambacher)  300 K
+ elastic-constants            = 396d0     137d0     108d0    ! Andreev/O'Reilly + DEFAULT ! [GPa] C11,C12,C13 - Vurgaftman1 and Vurgaftman2
+                                373d0     116d0              ! Andreev/O'Reilly + DEFAULT ! [GPa] C33,C44     - Vurgaftman1 and Vurgaftman2
+
+!piezo-electric-constants     = 1.79d0   -0.50d0   -0.48d0   ! DEFAULT                    ! [C/m^2]  e33, e31 Vurgaftman1, e15 Ambacher
+ piezo-electric-constants     = 1.46d0   -0.6d0    -0.6d0    ! Andreev/O'Reilly           ! [C/m^2]  e33, e31, e15
+                                       0d0 0d0 0d0 0d0 0d0 0d0 0d0 0d0      !
+!pyro-polarization            = 0.000d0   0.000d0  -0.090d0  ! DEFAULT                    ! [C/m^2] O. Ambacher Review and Vurgaftman2
+ pyro-polarization            = 0.000d0   0.000d0  -0.081d0  ! Andreev/O'Reilly           ! [C/m^2] Vurgaftman1
+
+!static-dielectric-constants  = 8.67d0   8.67d0   8.57d0     ! DEFAULT                    ! eps_a, eps_a, eps_c - S.M. Komirenko et al., PRB 59, 5013 (1999) (values taken from paper of V.A. Fonoberov et al., JAP 94, 7178 (2003)
+ static-dielectric-constants  = 9.6d0    9.6d0    9.6d0      ! Andreev/O'Reilly           ! eps_a, eps_a, eps_c
+
+!uniax-vb-deformation-potentials     = -17.1d0   7.9d0    8.8d0     ! DEFAULT          ! D1,D2,D3 [eV] Vurgaftman2
+!                                       -3.9d0  -3.4d0   -3.4d0     ! DEFAULT          ! D4,D5,D6 [eV] Vurgaftman2
+ uniax-vb-deformation-potentials     =  0.7d0    2.1d0    1.4d0     ! Andreev/O'Reilly ! D1,D2,D3 [eV]
+                                       -0.7d0   -0.7d0    1.4d0     ! Andreev/O'Reilly ! D4,D5,D6 [eV]
+
+ !-----------------------------------------------------------------------------------------------
+ ! Note that I. Vurgaftman et al., JAP 94, 3675 (2003) lists a_1 and a_2 parameters.
+ ! They refer to the interband deformation potentials, i.e. to the deformation of the band gaps.
+ ! Thus we have to add the deformation potentials of the valence bands
+ ! to get the deformation potentials for the conduction band edge.
+ ! a_c,a = a_2 + D2 = -11.8 +    7.9  =  -3.9    [Vurgaftman2]
+ ! a_c,c = a_1 + D1 =  -3.4 + (-17.1) = -20.5    [Vurgaftman2]
+ !-----------------------------------------------------------------------------------------------
+!absolute-deformation-potentials-cbs = -3.9d0   -3.9d0   -20.5d0    ! [Vurgaftman2]    ! [eV] absolute deformation potentials of Gamma conduction band minimum a_c (a axis), a_c (a axis), a_c (c axis)
+ absolute-deformation-potentials-cbs = -4.08d0  -4.08d0  -4.08d0    ! Andreev/O'Reilly ! [eV] absolute deformation potentials of Gamma conduction band minimum a_c (a axis), a_c (a axis), a_c (c axis)
+
+!6x6kp-parameters                    = -3.86d0  -0.25d0   3.58d0    ! DEFAULT          ! A1,A2,A3  Vurgaftman2
+!                                      -1.32d0  -1.47d0  -1.64d0    ! DEFAULT          ! A4,A5,A6  Vurgaftman2
+!                                      -0.169d0 0.00633d0 0.00633d0 ! DEFAULT          ! Delta_1(cr),Delta_2,Delta_3  ! Vurgaftman2  Delta_2=Delta_3=0.019/3=Delta_so/3
+ 6x6kp-parameters                    = -4.17d0  -0.58d0   3.68d0    ! Andreev/O'Reilly ! A1,A2,A3  Vurgaftman2
+                                       -2.17d0  -2.27d0  -2.21d0    ! Andreev/O'Reilly ! A4,A5,A6  Vurgaftman2
+                                       -0.104d0 0.004d0   0.004d0   ! Andreev/O'Reilly ! Delta_1(cr),Delta_2,Delta_3                 Delta_2=Delta_3=0.012/3=Delta_so/3
+$end_binary-wz-default                                                      !
+!---------------------------------------------------------------------------!
+
+!****** END MATERIALS AND ALLOY PROFILES ***********************************!
+
+!****** OUTPUT *************************************************************!
+
+!---------------------------------------------------------------------------!
+! For the output the destination directories are free to choose whereas the !
+! filenames are fixed and incorporate all information about the files.      !
+! The directory names have to be present and also have to be written with   !
+! trailing slash.   -> PC: 'dir\'   UNIX: 'dir/'                            !
+! Most input specifiers are flags and have to be either 'yes' or 'no'.      !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! Output for unformated data which can be read in again with flow-scheme 3. !
+! filenames: 'fermi_store.dat', 'potentials_store.dat'                      !
+!---------------------------------------------------------------------------!
+$output-raw-data                                                            !
+ destination-directory                   = raw_data/
+ strain                                  = yes                              !
+ potential                               = yes                              !
+ fermi-levels                            = no                               !
+ kp-eigenstates                          = no                               !
+$end_output-raw-data                                                        !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! This is the output for the band structure and the potential.              !
+!---------------------------------------------------------------------------!
+$output-bandstructure                                                       !
+ destination-directory                   = band_structure/                      
+ conduction-band-numbers                 = 1                                ! Gamma, L, X
+ valence-band-numbers                    = 1 2 3                            ! heavy hole, light hole, split-off hole
+ potential                               = yes                              !
+!potential                               = no                               !
+$end_output-bandstructure                                                   !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! This is the output for the densities.                                     !
+!---------------------------------------------------------------------------!
+$output-densities                                                           !
+ destination-directory                   = densities/                      
+ electrons                               = no                               !
+ holes                                   = no                               !
+ charge-density                          = no                               !
+ piezo-electricity                       = yes                              !
+ pyro-electricity                        = yes                              !
+!piezo-electricity                       = no                               !
+!pyro-electricity                        = no                               !
+ interface-density                       = yes                              !
+$end_output-densities                                                       !
+!---------------------------------------------------------------------------!
+
+!---------------------------------------------------------------------------!
+! This is the output for the strain.                                        !
+!---------------------------------------------------------------------------!
+$output-strain                                                              !
+ destination-directory                   = strain/                        
+ strain                                  = yes                              !
+ hydrostatic-strain                      = yes                              !
+!displacement-tensor-crystal-system      = no                               ! due to a bug, was fixed meanwhile
+$end_output-strain                                                          !
+!---------------------------------------------------------------------------!
+
+!****** END OUTPUT *********************************************************!
+

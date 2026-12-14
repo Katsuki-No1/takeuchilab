@@ -1,0 +1,204 @@
+# 2026-12-03 research model. See parameters.json for assumptions.
+global {
+    simulate3D {}
+    crystal_wz { x_hkl = [1, 0, 0] y_hkl = [-1, 2, 0] }
+    substrate { name = "GaN" }
+    temperature = 15.0
+    temperature_dependent_bandgap = yes
+    temperature_dependent_lattice = no
+    periodic { x = yes y = yes z = yes }
+}
+
+run { strain {} poisson {} quantum {} }
+output { section1D { name = "axis" x = 0 y = 0 } }
+
+contacts { fermi { name = fermi bias = 0 } }
+structure {
+    output_material_index {}
+    output_region_index {}
+    region { everywhere {} binary { name = "GaN" } contact { name = fermi } }
+    region { cuboid { x = [-16.727,16.727] y = [-16.727,16.727] z = [0,1.9] } binary { name = "WL_In20" } }
+    region {
+        semiellipsoid { base_x = [-8.727,8.727] base_y = [-8.727,8.727] base_z = [1.9,1.9] top = [0,0,5.789] }
+        binary { name = "QD_In25" }
+    }
+    region { cuboid { x = [-16.727,16.727] y = [-16.727,16.727] z = [13.9,15.8] } binary { name = "WL_In20" } }
+    region {
+        semiellipsoid { base_x = [-8.727,8.727] base_y = [-8.727,8.727] base_z = [15.8,15.8] top = [0,0,19.689] }
+        binary { name = "QD_In25" }
+    }
+    region { cuboid { x = [-16.727,16.727] y = [-16.727,16.727] z = [27.8,29.7] } binary { name = "WL_In20" } }
+    region {
+        semiellipsoid { base_x = [-8.727,8.727] base_y = [-8.727,8.727] base_z = [29.7,29.7] top = [0,0,33.589] }
+        binary { name = "QD_In25" }
+    }
+}
+grid {
+    xgrid {
+        line { pos = -16.727 spacing = 0.9 }
+        line { pos = -8.727 spacing = 0.68 }
+        line { pos = 0 spacing = 0.68 }
+        line { pos = 8.727 spacing = 0.68 }
+        line { pos = 16.727 spacing = 0.9 }
+    }
+    ygrid {
+        line { pos = -16.727 spacing = 0.9 }
+        line { pos = -8.727 spacing = 0.68 }
+        line { pos = 0 spacing = 0.68 }
+        line { pos = 8.727 spacing = 0.68 }
+        line { pos = 16.727 spacing = 0.9 }
+    }
+    zgrid {
+        line { pos = -8 spacing = 0.9 }
+        line { pos = 0 spacing = 0.32 }
+        line { pos = 1.9 spacing = 0.32 }
+        line { pos = 5.789 spacing = 0.42 }
+        line { pos = 13.9 spacing = 0.32 }
+        line { pos = 15.8 spacing = 0.32 }
+        line { pos = 19.689 spacing = 0.42 }
+        line { pos = 27.8 spacing = 0.32 }
+        line { pos = 29.7 spacing = 0.32 }
+        line { pos = 33.589 spacing = 0.42 }
+        line { pos = 49.7 spacing = 0.9 }
+    }
+}
+classical {
+    Gamma {} HH {} LH {} SO {}
+    output_carrier_densities {}
+    output_bandedges { averaged = no profiles = "Gamma HH LH SO" }
+    output_bandgap {}
+}
+
+strain { minimized_strain {} pyro_density = yes piezo_density = yes output_strain_tensor {} output_polarization_charge_components {} }
+poisson { between_fermi_levels {} output_potential {} }
+quantum {
+    region {
+        name = "active"
+        x = [-16.727,16.727] y = [-16.727,16.727] z = [-8,49.7]
+        Gamma { num_ev = 6 }
+        kp_6band { num_ev = 8 }
+        overlap_integrals { Gamma_KP6 {} }
+        transition_energies { Gamma_KP6 {} }
+        output_wavefunctions { max_num = 8 amplitudes = yes probabilities = yes }
+    }
+}
+
+database {
+    binary_wz {
+        name = "GaN"
+        valence = III_V
+        mass_density { rho = 5316 }
+        mobility_constant {
+            electrons { mumax = 100 exponent = 1 }
+            holes { mumax = 100 exponent = 1 }
+        }
+        lattice_consts { a = 3.189 c = 5.185 a_expansion = 0 c_expansion = 0 }
+        dielectric_consts { static_a = 9.28 static_c = 10.01 optical_a = 5.29 optical_c = 5.29 }
+        elastic_consts { c11 = 390 c12 = 145 c13 = 106 c33 = 398 c44 = 105 }
+        piezoelectric_consts { e31 = -0.3336 e33 = 0.5442 e15 = 0.3255 }
+        pyroelectric_consts { p1 = -0.034 }
+        valence_bands {
+            bandoffset = -0.01566666667
+            HH { mass_l = 1.1 mass_t = 1.6 }
+            LH { mass_l = 1.1 mass_t = 0.15 }
+            SO { mass_l = 0.15 mass_t = 1.1 }
+            delta = [0.01, 0.005666666667, 0.005666666667]
+            defpotentials = [-3.6, 1.7, 5.2, -2.7, -2.8, -4.3]
+        }
+        conduction_bands {
+            Gamma {
+                bandgap = 3.51
+                bandgap_alpha = 0.000914
+                bandgap_beta = 825
+                mass_l = 0.21
+                mass_t = 0.2
+                defpot_absolute_l = -10.7
+                defpot_absolute_t = -8.2
+            }
+        }
+        recombination {
+            SRH { tau_n = 1e-9 nref_n = 1e19 tau_p = 1e-9 nref_p = 1e18 }
+            Auger { c_n = 1e-30 c_p = 1e-30 }
+            radiative { c = 2e-10 }
+        }
+        kp_6_bands { A1 = -7.21 A2 = -0.44 A3 = 6.68 A4 = -3.46 A5 = -3.4 A6 = -4.9 }
+    }
+    binary_wz {
+        name = "WL_In20"
+        valence = III_V
+        mass_density { rho = 5316 }
+        mobility_constant {
+            electrons { mumax = 100 exponent = 1 }
+            holes { mumax = 100 exponent = 1 }
+        }
+        lattice_consts { a = 3.2602 c = 5.2886 a_expansion = 0 c_expansion = 0 }
+        dielectric_consts { static_a = 10.184 static_c = 10.768 optical_a = 5.29 optical_c = 5.29 }
+        elastic_consts { c11 = 356.6 c12 = 139 c13 = 103.2 c33 = 363.2 c44 = 93.6 }
+        piezoelectric_consts { e31 = -0.429672 e33 = 0.794528 e15 = 0.335088 }
+        pyroelectric_consts { p1 = -0.02968 }
+        valence_bands {
+            bandoffset = 0.07833333333
+            HH { mass_l = 1.1 mass_t = 1.6 }
+            LH { mass_l = 1.1 mass_t = 0.15 }
+            SO { mass_l = 0.15 mass_t = 1.1 }
+            delta = [0.0128, 0.004866666667, 0.004866666667]
+            defpotentials = [-3.6, 1.7, 5.2, -2.7, -2.8, -4.3]
+        }
+        conduction_bands {
+            Gamma {
+                bandgap = 2.722
+                bandgap_alpha = 0.000814
+                bandgap_beta = 750.8
+                mass_l = 0.182
+                mass_t = 0.174
+                defpot_absolute_l = -10.12
+                defpot_absolute_t = -7.06
+            }
+        }
+        recombination {
+            SRH { tau_n = 1e-9 nref_n = 1e19 tau_p = 1e-9 nref_p = 1e18 }
+            Auger { c_n = 1e-30 c_p = 1e-30 }
+            radiative { c = 2e-10 }
+        }
+        kp_6_bands { A1 = -7.41 A2 = -0.488 A3 = 6.858 A4 = -3.814 A5 = -3.742 A6 = -5.112 }
+    }
+    binary_wz {
+        name = "QD_In25"
+        valence = III_V
+        mass_density { rho = 5316 }
+        mobility_constant {
+            electrons { mumax = 100 exponent = 1 }
+            holes { mumax = 100 exponent = 1 }
+        }
+        lattice_consts { a = 3.278 c = 5.3145 a_expansion = 0 c_expansion = 0 }
+        dielectric_consts { static_a = 10.41 static_c = 10.9575 optical_a = 5.29 optical_c = 5.29 }
+        elastic_consts { c11 = 348.25 c12 = 137.5 c13 = 102.5 c33 = 354.5 c44 = 90.75 }
+        piezoelectric_consts { e31 = -0.44853125 e33 = 0.8455875 e15 = 0.335775 }
+        pyroelectric_consts { p1 = -0.0290625 }
+        valence_bands {
+            bandoffset = 0.1018333333
+            HH { mass_l = 1.1 mass_t = 1.6 }
+            LH { mass_l = 1.1 mass_t = 0.15 }
+            SO { mass_l = 0.15 mass_t = 1.1 }
+            delta = [0.0135, 0.004666666667, 0.004666666667]
+            defpotentials = [-3.6, 1.7, 5.2, -2.7, -2.8, -4.3]
+        }
+        conduction_bands {
+            Gamma {
+                bandgap = 2.5425
+                bandgap_alpha = 0.000789
+                bandgap_beta = 732.25
+                mass_l = 0.175
+                mass_t = 0.1675
+                defpot_absolute_l = -9.975
+                defpot_absolute_t = -6.775
+            }
+        }
+        recombination {
+            SRH { tau_n = 1e-9 nref_n = 1e19 tau_p = 1e-9 nref_p = 1e18 }
+            Auger { c_n = 1e-30 c_p = 1e-30 }
+            radiative { c = 2e-10 }
+        }
+        kp_6_bands { A1 = -7.46 A2 = -0.5 A3 = 6.9025 A4 = -3.9025 A5 = -3.8275 A6 = -5.165 }
+    }
+}

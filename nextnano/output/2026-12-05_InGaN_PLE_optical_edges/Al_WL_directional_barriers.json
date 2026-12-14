@@ -1,0 +1,167 @@
+{
+  "method": "1D band-edge maximum minus starting eigenenergy. Start at the maximum of each selected WL probability density. Target the adjacent GaN segment 0.5 nm past the near cap or the insert. All samples retain the nominal insert interval, filled with GaN in the Al-free control. This measures fixed 1D path barriers, no rates.",
+  "data": {
+    "1541_al0": {
+      "electron": {
+        "state_energy_eV": 2.428265131122,
+        "peak_nm": 16.20534071,
+        "routes": {
+          "minus": {
+            "endpoint_nm": 10.315143480896332,
+            "path_limits_nm": [
+              10.315143480896332,
+              16.20534071
+            ],
+            "signed_max_above_WL_state_eV": 0.6840064745009999,
+            "saddle_nm": 14.68514071,
+            "endpoint_above_WL_state_eV": 0.5048238936540873
+          },
+          "plus": {
+            "endpoint_nm": 17.085340705326246,
+            "path_limits_nm": [
+              16.20534071,
+              17.085340705326246
+            ],
+            "signed_max_above_WL_state_eV": 0.11573471202569996,
+            "saddle_nm": 16.973213498462,
+            "endpoint_above_WL_state_eV": 0.12032969742389667
+          }
+        }
+      },
+      "hole": {
+        "state_energy_eV": 0.400622915099,
+        "peak_nm": 14.812007376667,
+        "routes": {
+          "minus": {
+            "endpoint_nm": 10.315143480896332,
+            "path_limits_nm": [
+              10.315143480896332,
+              14.812007376667
+            ],
+            "signed_max_above_WL_state_eV": 0.17144825316176,
+            "saddle_nm": 10.426870691077,
+            "endpoint_above_WL_state_eV": 0.17604323869631208
+          },
+          "plus": {
+            "endpoint_nm": 17.085340705326246,
+            "path_limits_nm": [
+              14.812007376667,
+              17.085340705326246
+            ],
+            "signed_max_above_WL_state_eV": 0.58104327018687,
+            "saddle_nm": 16.58554071,
+            "endpoint_above_WL_state_eV": 0.5605374349265145
+          }
+        }
+      }
+    },
+    "1541_base": {
+      "electron": {
+        "state_energy_eV": 2.4252623742,
+        "peak_nm": 16.20534071,
+        "routes": {
+          "minus": {
+            "endpoint_nm": 10.315143480896332,
+            "path_limits_nm": [
+              10.315143480896332,
+              16.20534071
+            ],
+            "signed_max_above_WL_state_eV": 0.7978726111601002,
+            "saddle_nm": 14.68514071,
+            "endpoint_above_WL_state_eV": 0.36086594125818555
+          },
+          "plus": {
+            "endpoint_nm": 17.085340705326246,
+            "path_limits_nm": [
+              16.20534071,
+              17.085340705326246
+            ],
+            "signed_max_above_WL_state_eV": 0.099266721537,
+            "saddle_nm": 16.973213498462,
+            "endpoint_above_WL_state_eV": 0.1012573877629922
+          }
+        }
+      },
+      "hole": {
+        "state_energy_eV": 0.408878846678,
+        "peak_nm": 14.938674043333,
+        "routes": {
+          "minus": {
+            "endpoint_nm": 10.315143480896332,
+            "path_limits_nm": [
+              10.315143480896332,
+              14.938674043333
+            ],
+            "signed_max_above_WL_state_eV": 0.37403855495459004,
+            "saddle_nm": 10.81534348,
+            "endpoint_above_WL_state_eV": 0.31474801643522987
+          },
+          "plus": {
+            "endpoint_nm": 17.085340705326246,
+            "path_limits_nm": [
+              14.938674043333,
+              17.085340705326246
+            ],
+            "signed_max_above_WL_state_eV": 0.5832402268196399,
+            "saddle_nm": 16.58554071,
+            "endpoint_above_WL_state_eV": 0.5743565699303907
+          }
+        }
+      }
+    },
+    "1541_al20": {
+      "electron": {
+        "state_energy_eV": 2.418648711173,
+        "peak_nm": 16.332007376667,
+        "routes": {
+          "minus": {
+            "endpoint_nm": 10.315143480896332,
+            "path_limits_nm": [
+              10.315143480896332,
+              16.332007376667
+            ],
+            "signed_max_above_WL_state_eV": 0.9369675817677998,
+            "saddle_nm": 14.68514071,
+            "endpoint_above_WL_state_eV": 0.19596643585114706
+          },
+          "plus": {
+            "endpoint_nm": 17.085340705326246,
+            "path_limits_nm": [
+              16.332007376667,
+              17.085340705326246
+            ],
+            "signed_max_above_WL_state_eV": 0.0870251559438997,
+            "saddle_nm": 16.58554071,
+            "endpoint_above_WL_state_eV": 0.08232476059166396
+          }
+        }
+      },
+      "hole": {
+        "state_energy_eV": 0.400088793038,
+        "peak_nm": 14.938674043333,
+        "routes": {
+          "minus": {
+            "endpoint_nm": 10.315143480896332,
+            "path_limits_nm": [
+              10.315143480896332,
+              14.938674043333
+            ],
+            "signed_max_above_WL_state_eV": 0.6309540664564002,
+            "saddle_nm": 10.81534348,
+            "endpoint_above_WL_state_eV": 0.49505123850923544
+          },
+          "plus": {
+            "endpoint_nm": 17.085340705326246,
+            "path_limits_nm": [
+              14.938674043333,
+              17.085340705326246
+            ],
+            "signed_max_above_WL_state_eV": 0.6076396405061,
+            "saddle_nm": 16.973213498462,
+            "endpoint_above_WL_state_eV": 0.6086929137687491
+          }
+        }
+      }
+    }
+  }
+}

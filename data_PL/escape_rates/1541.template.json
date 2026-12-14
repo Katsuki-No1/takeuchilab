@@ -1,0 +1,66 @@
+{
+  "sample_id": "1541",
+  "notes": "候補データの場所を登録した二状態モデルの設定ひな形。null は確認待ち。観測データを集計する前に使用系列と校正を確認する。",
+  "shared_rates_reason": null,
+  "measurements": [
+    {
+      "id": "trpl_20260727_10K_candidate",
+      "sample_id": "1541",
+      "cohort": "TRPL_2026-07-27",
+      "temperature_K": 10,
+      "al_fraction": 0.1,
+      "kind": "trpl",
+      "source": {
+        "format": "img",
+        "path": "../2026/2026-07-27-1541/温度依存性/1541_10K_Trigger0.5mW_1mW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+        "time_scale_to_ns": null,
+        "wavelength_scale_to_nm": null
+      },
+      "analysis_time_ns": null,
+      "wavelength_window_nm": null,
+      "time_bin_signal": null,
+      "excitation": {
+        "time_zero_ns": null,
+        "pulse_width_ns": null,
+        "injection": null
+      },
+      "irf": {"mode": null},
+      "optics": null,
+      "background": {"mode": null},
+      "sigma": null,
+      "gain": null
+    },
+    {
+      "id": "cwpl_20261015_25K_candidate",
+      "sample_id": "1541",
+      "cohort": "CWPL_2026-10-15",
+      "temperature_K": 25,
+      "al_fraction": 0.1,
+      "kind": "cwpl",
+      "source": {
+        "format": "xlsx_cell",
+        "path": "../2026/CWPL/AlGaN_temperature/1541_CWPL_Arrhenius_Summary_2026.xlsx",
+        "sheet": "1541_CWPL_Arrhenius_Summary_202",
+        "temperature_cell": "B17",
+        "intensity_cell": null,
+        "representative_wavelength_nm": null
+      },
+      "generation": null,
+      "optics": null,
+      "background": {"mode": null},
+      "sigma": null,
+      "gain": null
+    }
+  ],
+  "models": {
+    "two_state": {
+      "topology": "two_state",
+      "removal_ns_inv": {"B": null, "W": null},
+      "radiative_ns_inv": {"B": null},
+      "rates_ns_inv": {
+        "B:W": {"prefactor_ns_inv": null, "activation_eV": null},
+        "W:B": null
+      }
+    }
+  }
+}

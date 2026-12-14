@@ -1,0 +1,24 @@
+{
+  "reference": "data_PL/output/2026-12-05_1541_PLE_PL_reference/spectra.json",
+  "data": {
+    "15": {
+      "peak_eV": 2.338823525429571,
+      "WL_opt_minus_PL_uncorrected_eV": 0.4953176954484291,
+      "WL_opt_minus_PL_with_estimated_binding_eV": 0.4684344375994116,
+      "GaN_gap_minus_PL_eV": 1.1709316531418574
+    },
+    "150": {
+      "peak_eV": 2.329794992440162,
+      "WL_opt_minus_PL_uncorrected_eV": 0.48401569996883786,
+      "WL_opt_minus_PL_with_estimated_binding_eV": 0.4571433160750571,
+      "GaN_gap_minus_PL_eV": 1.15911269986753
+    },
+    "300": {
+      "peak_eV": 2.421099103909285,
+      "WL_opt_minus_PL_uncorrected_eV": 0.34248860645871515,
+      "WL_opt_minus_PL_with_estimated_binding_eV": 0.31565454027855955,
+      "GaN_gap_minus_PL_eV": 1.0157808960907149
+    }
+  },
+  "note": "GaN reference is the simulated band gap. PL peak is the maximum of original bins in pre-existing post-peak integrated TRPL without an additional fit or normalization."
+}

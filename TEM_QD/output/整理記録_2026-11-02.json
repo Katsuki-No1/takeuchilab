@@ -1,0 +1,152 @@
+{
+  "記録日": "2026-11-02",
+  "分野": "TEM",
+  "方式": "同一内容を複製して検証。旧ファイルは履歴リンク用に保持。1537比較コードの入力パスはこの後にWSL側へ変更。",
+  "ファイル数": 21,
+  "ファイル": [
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1542_scatter/1542_量子ドット_直径高さ_散布図.pdf",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1542_scatter/1542_量子ドット_直径高さ_散布図.pdf",
+      "複製時SHA256": "2449e371f0e36163e54e8125ed415d747fa4ce7025209eeee5f65cd3fecf5b02",
+      "現在SHA256": "2449e371f0e36163e54e8125ed415d747fa4ce7025209eeee5f65cd3fecf5b02"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1542_scatter/1542_量子ドット_直径高さ_散布図.png",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1542_scatter/1542_量子ドット_直径高さ_散布図.png",
+      "複製時SHA256": "6e26255e82e0a5a3d4dcc29c37a5d8fddee41aad8e7d4db7948a4b783b905a7b",
+      "現在SHA256": "6e26255e82e0a5a3d4dcc29c37a5d8fddee41aad8e7d4db7948a4b783b905a7b"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1542_scatter/1542_量子ドット_直径高さ_散布図.xlsx",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1542_scatter/1542_量子ドット_直径高さ_散布図.xlsx",
+      "複製時SHA256": "eb43ef0eb2863f7736e7e86b255bc9e2864119134b153a300812b7a9f05c54f7",
+      "現在SHA256": "eb43ef0eb2863f7736e7e86b255bc9e2864119134b153a300812b7a9f05c54f7"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1541_scatter/1541_統計量.csv",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1541_scatter/1541_統計量.csv",
+      "複製時SHA256": "263f3cee770ce17144e8f4902cb42eabbc4471c8b4dfd79891c7703c14755f5a",
+      "現在SHA256": "263f3cee770ce17144e8f4902cb42eabbc4471c8b4dfd79891c7703c14755f5a"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1541_scatter/1541_量子ドット_散布図と統計量.xlsx",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1541_scatter/1541_量子ドット_散布図と統計量.xlsx",
+      "複製時SHA256": "4a2e3a9a1d2cc367af10e1686e5c4ba1dbf9898d35417460d600bf69a4e2a936",
+      "現在SHA256": "4a2e3a9a1d2cc367af10e1686e5c4ba1dbf9898d35417460d600bf69a4e2a936"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1541_scatter/1541_量子ドット_直径高さ_散布図.pdf",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1541_scatter/1541_量子ドット_直径高さ_散布図.pdf",
+      "複製時SHA256": "78bfb6410a7b9e76aa265b53861c754aa6aeb56331ee30ba8efa67d0eef3b2e2",
+      "現在SHA256": "78bfb6410a7b9e76aa265b53861c754aa6aeb56331ee30ba8efa67d0eef3b2e2"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1541_scatter/1541_量子ドット_直径高さ_散布図.png",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1541_scatter/1541_量子ドット_直径高さ_散布図.png",
+      "複製時SHA256": "e932100de0337b340fc6e0c8830b55dd3027fe1c0fa450d78ed3bae86f336d18",
+      "現在SHA256": "e932100de0337b340fc6e0c8830b55dd3027fe1c0fa450d78ed3bae86f336d18"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/sample_comparison/1542_1541_サンプル別統計量.csv",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/sample_comparison/1542_1541_サンプル別統計量.csv",
+      "複製時SHA256": "70f45ed7d72a6a10a1a82f3c590be17a5faa0184bb3bd1520f52762e8c9abae8",
+      "現在SHA256": "70f45ed7d72a6a10a1a82f3c590be17a5faa0184bb3bd1520f52762e8c9abae8"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/sample_comparison/1542_1541_サンプル別統計量.xlsx",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/sample_comparison/1542_1541_サンプル別統計量.xlsx",
+      "複製時SHA256": "b299b1bf524ff9fd3877bb64cddbe96bcfb37d3bbb83996ad1afb78a5166aab9",
+      "現在SHA256": "b299b1bf524ff9fd3877bb64cddbe96bcfb37d3bbb83996ad1afb78a5166aab9"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_サンプル別散布図.pdf",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_サンプル別散布図.pdf",
+      "複製時SHA256": "1784a89c60ab657e9d433aa885596e980b7eb9ed3bbcd88526bae2ba20adab93",
+      "現在SHA256": "1784a89c60ab657e9d433aa885596e980b7eb9ed3bbcd88526bae2ba20adab93"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_サンプル別散布図.png",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_サンプル別散布図.png",
+      "複製時SHA256": "7e6306319c7e3629fbfd3d754676a6430c052d0f29ca3456fab40ae517aa937a",
+      "現在SHA256": "7e6306319c7e3629fbfd3d754676a6430c052d0f29ca3456fab40ae517aa937a"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_形状比較.xlsx",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_形状比較.xlsx",
+      "複製時SHA256": "d5c1433520eedadc11ba25f85d217f00554e1cb021eedaeedd8edab2d459d12d",
+      "現在SHA256": "d5c1433520eedadc11ba25f85d217f00554e1cb021eedaeedd8edab2d459d12d"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_比較散布図.pdf",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_比較散布図.pdf",
+      "複製時SHA256": "37e0b2e7260dad6944d67316e87d6e4dca4889007d5173cf7e78872d5f83fb33",
+      "現在SHA256": "37e0b2e7260dad6944d67316e87d6e4dca4889007d5173cf7e78872d5f83fb33"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_比較散布図.png",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_比較散布図.png",
+      "複製時SHA256": "1c9862ce33e3d050141f618d355776bbe2eaeb9c907dd1dd6df39f2cf4ca828a",
+      "現在SHA256": "1c9862ce33e3d050141f618d355776bbe2eaeb9c907dd1dd6df39f2cf4ca828a"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_比較統計.csv",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_比較統計.csv",
+      "複製時SHA256": "45cbdbb89a29837a120cdee053a898c790e3c068b9d7300c17c68972b9795c29",
+      "現在SHA256": "45cbdbb89a29837a120cdee053a898c790e3c068b9d7300c17c68972b9795c29"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_1541_1542_測定データ.csv",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_1541_1542_測定データ.csv",
+      "複製時SHA256": "4185ab2b9ee4ca3d2cc804bea5e93376ae42fe1189dcb3d1977904bd6638c488",
+      "現在SHA256": "4185ab2b9ee4ca3d2cc804bea5e93376ae42fe1189dcb3d1977904bd6638c488"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_直径高さ_散布図.pdf",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_直径高さ_散布図.pdf",
+      "複製時SHA256": "6a985377ee735dc628726a0ab0883971ef13b67dbb56ca4cbb40be97fe980725",
+      "現在SHA256": "6a985377ee735dc628726a0ab0883971ef13b67dbb56ca4cbb40be97fe980725"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1537_直径高さ_散布図.png",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1537_直径高さ_散布図.png",
+      "複製時SHA256": "6141aee771e2b650e4d93997bef2518e3879b6192563c14471c7daa04b0ed267",
+      "現在SHA256": "6141aee771e2b650e4d93997bef2518e3879b6192563c14471c7daa04b0ed267"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/1541_区分別統計.csv",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/1541_区分別統計.csv",
+      "複製時SHA256": "2274c7e43b10b4c2ec03391a1606717d9a736bfea8e7bdf186af42c415e236d1",
+      "現在SHA256": "2274c7e43b10b4c2ec03391a1606717d9a736bfea8e7bdf186af42c415e236d1"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/analyze_qd_samples.py",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/analyze_qd_samples.py",
+      "複製時SHA256": "cd91f49e4b7b58cf1650d3aa16e890a1ca2c667f6a4eb9730e5060b3488ad457",
+      "現在SHA256": "4df5549638b7f39c85433f30911788cba314462f29d1192fa7425263df6428d5",
+      "整理時変更": "入力元をWSL側のTEM_QD/量子ドットのTEM解析へ変更。数値処理と解析条件は変更なし。"
+    },
+    {
+      "旧保存先": "/mnt/c/Users/clann/takeuchilab/outputs/1537_comparison/集計方法.txt",
+      "新保存先": "/home/clann/takeuchilab/TEM_QD/output/1537_comparison/集計方法.txt",
+      "複製時SHA256": "abb88c14fb4a1b09133658a6a2fd9d7c9447162023c950198c7eaa66e743ebb9",
+      "現在SHA256": "abb88c14fb4a1b09133658a6a2fd9d7c9447162023c950198c7eaa66e743ebb9"
+    }
+  ],
+  "元測定表の一致確認": [
+    {
+      "元資料": "/mnt/c/Users/clann/OneDrive/takeuchi_lab/量子ドットのTEM解析/1541_10nm_5nm_Jun.csv",
+      "WSL側": "/home/clann/takeuchilab/TEM_QD/量子ドットのTEM解析/1541_10nm_5nm_Jun.csv",
+      "SHA256": "b0b9c0a4d705436bfdb25fc1bd64f95db5230c0275909396e4f380de77872c72"
+    },
+    {
+      "元資料": "/mnt/c/Users/clann/OneDrive/takeuchi_lab/量子ドットのTEM解析/1542.xlsx",
+      "WSL側": "/home/clann/takeuchilab/TEM_QD/量子ドットのTEM解析/1542.xlsx",
+      "SHA256": "63451b097dd12d5c8383bd4398ab826fe4db879211e975f805742ae0cb49d083"
+    },
+    {
+      "元資料": "/mnt/c/Users/clann/OneDrive/takeuchi_lab/量子ドットのTEM解析/Kimura_QD_results_merged.csv",
+      "WSL側": "/home/clann/takeuchilab/TEM_QD/量子ドットのTEM解析/Kimura_QD_results_merged.csv",
+      "SHA256": "fff4dd61a2dc80db001b55fbb8e55137e1b9dc963a72ba70b13e30e68b422796"
+    }
+  ]
+}

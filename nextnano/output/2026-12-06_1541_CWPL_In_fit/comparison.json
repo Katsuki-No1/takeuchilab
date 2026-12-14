@@ -1,0 +1,317 @@
+{
+  "sample": "1541",
+  "measurement_source": {
+    "file": "data_PL/2026/CWPL/AlGaN_temperature/1541_CWPL_Arrhenius_Summary_2026.xlsx",
+    "sha256": "569b3376bae1e5cf52e6093f966a5ee723ee22e59658e2aec181ed0e0a6e9b30",
+    "sheet": "1541_CWPL_Arrhenius_Summary_202",
+    "peak_cells": "B17:E28",
+    "measurement": "He-Cd laser (325 nm) / 5 mW / チョッパー周波数 1.9 kHz / スリット幅 0.25 mm",
+    "measurement_date_text": "2026年10月15日 (今年の卒論用本番データ)",
+    "Arrhenius_fit_reported_meV": [
+      10,
+      61.5
+    ]
+  },
+  "CWPL_peak_series": [
+    {
+      "row": 17,
+      "temperature_K": 25,
+      "peak_nm": 514.8,
+      "peak_eV": 2.408
+    },
+    {
+      "row": 18,
+      "temperature_K": 50,
+      "peak_nm": 515.95,
+      "peak_eV": 2.403
+    },
+    {
+      "row": 19,
+      "temperature_K": 75,
+      "peak_nm": 517.75,
+      "peak_eV": 2.395
+    },
+    {
+      "row": 20,
+      "temperature_K": 100,
+      "peak_nm": 521.4,
+      "peak_eV": 2.378
+    },
+    {
+      "row": 21,
+      "temperature_K": 125,
+      "peak_nm": 524.25,
+      "peak_eV": 2.365
+    },
+    {
+      "row": 22,
+      "temperature_K": 150,
+      "peak_nm": 528.8,
+      "peak_eV": 2.345
+    },
+    {
+      "row": 23,
+      "temperature_K": 175,
+      "peak_nm": 532.65,
+      "peak_eV": 2.328
+    },
+    {
+      "row": 24,
+      "temperature_K": 200,
+      "peak_nm": 535.55,
+      "peak_eV": 2.315
+    },
+    {
+      "row": 25,
+      "temperature_K": 225,
+      "peak_nm": 541.45,
+      "peak_eV": 2.29
+    },
+    {
+      "row": 26,
+      "temperature_K": 250,
+      "peak_nm": 541.45,
+      "peak_eV": 2.29
+    },
+    {
+      "row": 27,
+      "temperature_K": 275,
+      "peak_nm": 547.9,
+      "peak_eV": 2.263
+    },
+    {
+      "row": 28,
+      "temperature_K": 300,
+      "peak_nm": 546.5,
+      "peak_eV": 2.269
+    }
+  ],
+  "target": {
+    "row": 17,
+    "temperature_K": 25,
+    "peak_nm": 514.8,
+    "peak_eV": 2.408
+  },
+  "trial_selection": "Smallest absolute energy residual among the executed 25 K cases.",
+  "selected_case": "1541_qd_in16p59_25K",
+  "trials": [
+    {
+      "case": "1541_qd_in16p59_25K",
+      "QD_In_percent": 16.59,
+      "temperature_K": 25.0,
+      "E_e1_eV": 1.869163599904,
+      "E_v1_eV": -0.559992908144,
+      "single_particle_eV": 2.429156508048,
+      "uniform_static_relative_permittivity": 10.375059819179556,
+      "direct_coulomb_eV": {
+        "0.30_nm": 0.021151240508473775,
+        "0.22_nm": 0.021145270272153634
+      },
+      "corrected_eV": 2.4080112377758462,
+      "residual_meV": 0.011237775846328901,
+      "electron_ground_state": {
+        "index": 1,
+        "norm": 1.0000000000000029,
+        "weight_GaN": 0.10028938532521565,
+        "weight_AlGaN": 0.01251056723711563,
+        "weight_WL": 0.00028829752303697866,
+        "weight_QD": 0.886911749914632,
+        "peak_xyz_nm": [
+          0.0,
+          0.0,
+          20.55279434790887
+        ]
+      },
+      "hole_ground_state": {
+        "index": 1,
+        "norm": 0.9999999999999796,
+        "weight_GaN": 4.360749418722155e-07,
+        "weight_AlGaN": 0.04805547987501492,
+        "weight_WL": 0.9515583007767836,
+        "weight_QD": 0.00038578327325943353,
+        "peak_xyz_nm": [
+          0.0,
+          0.0,
+          15.002007376666667
+        ]
+      },
+      "inplane_matrix_element_squared_eV2_nm2": 1.0664669089607736e-05,
+      "material_database_comparison": {
+        "GaN": {
+          "lattice_a": 3.189,
+          "lattice_c": 5.185,
+          "epsilon_perpendicular": 9.28,
+          "epsilon_parallel": 10.01,
+          "C11": 390.0,
+          "C12": 145.0,
+          "C13": 106.0,
+          "C33": 398.0,
+          "C44": 105.0,
+          "e31": -0.3336,
+          "e33": 0.5442,
+          "e15": 0.3255,
+          "Psp": -0.034,
+          "bandoffset": -0.01566666667,
+          "Eg_0K": 3.51,
+          "varshni_alpha_eV_per_K": 0.000914,
+          "varshni_beta": 825.0,
+          "ac_l": -10.7,
+          "ac_t": -8.2,
+          "A1": -7.21,
+          "A2": -0.44,
+          "A3": 6.68,
+          "A4": -3.46,
+          "A5": -3.4,
+          "A6": -4.9,
+          "me_parallel": 0.21,
+          "me_perpendicular": 0.2,
+          "delta": [
+            0.01,
+            0.005666666667,
+            0.005666666667
+          ],
+          "defpotentials": [
+            -3.6,
+            1.7,
+            5.2,
+            -2.7,
+            -2.8,
+            -4.3
+          ],
+          "gap_at_25K": 3.5093279411764704
+        },
+        "WL_In20": {
+          "lattice_a": 3.2602,
+          "lattice_c": 5.2886,
+          "epsilon_perpendicular": 10.184,
+          "epsilon_parallel": 10.768,
+          "C11": 356.6,
+          "C12": 139.0,
+          "C13": 103.2,
+          "C33": 363.2,
+          "C44": 93.6,
+          "e31": -0.429672,
+          "e33": 0.794528,
+          "e15": 0.335088,
+          "Psp": -0.02968,
+          "bandoffset": 0.07833333333,
+          "Eg_0K": 2.722,
+          "varshni_alpha_eV_per_K": 0.000814,
+          "varshni_beta": 750.8,
+          "ac_l": -10.12,
+          "ac_t": -7.06,
+          "A1": -7.41,
+          "A2": -0.488,
+          "A3": 6.858,
+          "A4": -3.814,
+          "A5": -3.742,
+          "A6": -5.112,
+          "me_parallel": 0.182,
+          "me_perpendicular": 0.174,
+          "delta": [
+            0.0128,
+            0.004866666667,
+            0.004866666667
+          ],
+          "defpotentials": [
+            -3.6,
+            1.7,
+            5.2,
+            -2.7,
+            -2.8,
+            -4.3
+          ],
+          "gap_at_25K": 2.721344225315803
+        },
+        "Barrier_Al10": {
+          "lattice_a": 3.1813,
+          "lattice_c": 5.1647,
+          "epsilon_perpendicular": 9.219,
+          "epsilon_parallel": 9.866,
+          "C11": 390.6,
+          "C12": 144.2,
+          "C13": 106.2,
+          "C33": 395.5,
+          "C44": 106.1,
+          "e31": -0.354678,
+          "e33": 0.654111,
+          "e15": 0.334215,
+          "Psp": -0.03771,
+          "bandoffset": -0.0843932819,
+          "Eg_0K": 3.697,
+          "varshni_alpha_eV_per_K": 0.0008921,
+          "varshni_beta": 810.21,
+          "ac_l": -10.26,
+          "ac_t": -8.07,
+          "A1": -6.875,
+          "A2": -0.421,
+          "A3": 6.37,
+          "A4": -3.246,
+          "A5": -3.207,
+          "A6": -4.574,
+          "me_parallel": 0.221,
+          "me_perpendicular": 0.21,
+          "delta": [
+            -0.0137,
+            0.0063,
+            0.0063
+          ],
+          "defpotentials": [
+            -3.53,
+            2.02,
+            5.62,
+            -2.83,
+            -2.85,
+            -4.14
+          ],
+          "gap_at_25K": 3.6963324283713077
+        },
+        "QD_In16p59": {
+          "lattice_a": 3.2480604,
+          "lattice_c": 5.2709362,
+          "epsilon_perpendicular": 10.029868,
+          "epsilon_parallel": 10.638761,
+          "C11": 362.2947,
+          "C12": 140.023,
+          "C13": 103.6774,
+          "C33": 369.1334,
+          "C44": 95.5437,
+          "e31": -0.4156264463,
+          "e33": 0.7570618737,
+          "e15": 0.3342271496,
+          "Psp": -0.03020724397,
+          "bandoffset": 0.06230633333,
+          "Eg_0K": 2.848433934,
+          "varshni_alpha_eV_per_K": 0.00083105,
+          "varshni_beta": 763.4511,
+          "ac_l": -10.21889,
+          "ac_t": -7.25437,
+          "A1": -7.3759,
+          "A2": -0.479816,
+          "A3": 6.827651,
+          "A4": -3.753643,
+          "A5": -3.683689,
+          "A6": -5.075854,
+          "me_parallel": 0.186774,
+          "me_perpendicular": 0.178433,
+          "delta": [
+            0.0123226,
+            0.005003066667,
+            0.005003066667
+          ],
+          "defpotentials": [
+            -3.6,
+            1.7,
+            5.2,
+            -2.7,
+            -2.8,
+            -4.3
+          ],
+          "gap_at_25K": 2.8477751661322146
+        }
+      }
+    }
+  ],
+  "residual_definition": "Corrected transition minus the CWPL peak energy in the worksheet.",
+  "correction": "Frozen single-particle densities, screened direct Coulomb attraction, no state mixing."
+}

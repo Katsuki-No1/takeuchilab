@@ -1,0 +1,110 @@
+{
+  "sample": "1541",
+  "CWPL_source": {
+    "file": "data_PL/2026/CWPL/AlGaN_temperature/1541_CWPL_Arrhenius_Summary_2026.xlsx",
+    "sha256": "569b3376bae1e5cf52e6093f966a5ee723ee22e59658e2aec181ed0e0a6e9b30",
+    "sheet": "1541_CWPL_Arrhenius_Summary_202",
+    "peak_cells": "B17:E28",
+    "measurement": "He-Cd laser (325 nm) / 5 mW / チョッパー周波数 1.9 kHz / スリット幅 0.25 mm",
+    "measurement_date_text": "2026年10月15日 (今年の卒論用本番データ)",
+    "Arrhenius_fit_reported_meV": [
+      10,
+      61.5
+    ]
+  },
+  "CWPL_peak_series": [
+    {
+      "row": 17,
+      "temperature_K": 25,
+      "peak_nm": 514.8,
+      "peak_eV": 2.408
+    },
+    {
+      "row": 18,
+      "temperature_K": 50,
+      "peak_nm": 515.95,
+      "peak_eV": 2.403
+    },
+    {
+      "row": 19,
+      "temperature_K": 75,
+      "peak_nm": 517.75,
+      "peak_eV": 2.395
+    },
+    {
+      "row": 20,
+      "temperature_K": 100,
+      "peak_nm": 521.4,
+      "peak_eV": 2.378
+    },
+    {
+      "row": 21,
+      "temperature_K": 125,
+      "peak_nm": 524.25,
+      "peak_eV": 2.365
+    },
+    {
+      "row": 22,
+      "temperature_K": 150,
+      "peak_nm": 528.8,
+      "peak_eV": 2.345
+    },
+    {
+      "row": 23,
+      "temperature_K": 175,
+      "peak_nm": 532.65,
+      "peak_eV": 2.328
+    },
+    {
+      "row": 24,
+      "temperature_K": 200,
+      "peak_nm": 535.55,
+      "peak_eV": 2.315
+    },
+    {
+      "row": 25,
+      "temperature_K": 225,
+      "peak_nm": 541.45,
+      "peak_eV": 2.29
+    },
+    {
+      "row": 26,
+      "temperature_K": 250,
+      "peak_nm": 541.45,
+      "peak_eV": 2.29
+    },
+    {
+      "row": 27,
+      "temperature_K": 275,
+      "peak_nm": 547.9,
+      "peak_eV": 2.263
+    },
+    {
+      "row": 28,
+      "temperature_K": 300,
+      "peak_nm": 546.5,
+      "peak_eV": 2.269
+    }
+  ],
+  "lowest_CWPL_point": {
+    "row": 17,
+    "temperature_K": 25,
+    "peak_nm": 514.8,
+    "peak_eV": 2.408
+  },
+  "TRPL": {
+    "temperature_K": 15,
+    "peak_eV": 2.338823525429571,
+    "source": "data_PL/output/2026-12-05_1541_PLE_PL_reference/README.md"
+  },
+  "nextnano": {
+    "source": "nextnano/output/2026-12-06_1541_QD_In_sensitivity/comparison.json",
+    "temperature_K": 15,
+    "case": "1541_qd_in18p3",
+    "corrected_eV": 2.3397593154239047
+  },
+  "selection": "All 12 stored CWPL peak energies; lowest recorded temperature for cross-comparison.",
+  "processing": "No peak extraction, smoothing, normalization, wavelength conversion, fitting, or temperature adjustment.",
+  "nextnano_minus_CWPL_meV": -68.24068457609522,
+  "TRPL_minus_CWPL_meV": -69.17647457042887
+}

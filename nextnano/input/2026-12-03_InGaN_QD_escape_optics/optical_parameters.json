@@ -1,0 +1,48 @@
+{
+  "source": {
+    "authors": "Rinke et al.",
+    "citation": "Phys. Rev. B 77, 075202 (2008), Table V and Appendix A, Eq. A2",
+    "doi": "10.1103/PhysRevB.77.075202",
+    "url": "https://arxiv.org/pdf/0801.0421"
+  },
+  "purpose": "Run-only postprocessing of near-Gamma optical strengths. No changes to the original k·p Hamiltonian or physical materials CSV.",
+  "records": [
+    {
+      "record_id": "AlN_EP_parallel_Rinke2008",
+      "material": "AlN",
+      "direction": "parallel to c",
+      "value_eV": 16.972
+    },
+    {
+      "record_id": "AlN_EP_perpendicular_Rinke2008",
+      "material": "AlN",
+      "direction": "perpendicular to c",
+      "value_eV": 18.165
+    },
+    {
+      "record_id": "GaN_EP_parallel_Rinke2008",
+      "material": "GaN",
+      "direction": "parallel to c",
+      "value_eV": 17.292
+    },
+    {
+      "record_id": "GaN_EP_perpendicular_Rinke2008",
+      "material": "GaN",
+      "direction": "perpendicular to c",
+      "value_eV": 16.265
+    },
+    {
+      "record_id": "InN_EP_parallel_Rinke2008",
+      "material": "InN",
+      "direction": "parallel to c",
+      "value_eV": 8.742
+    },
+    {
+      "record_id": "InN_EP_perpendicular_Rinke2008",
+      "material": "InN",
+      "direction": "perpendicular to c",
+      "value_eV": 8.809
+    }
+  ],
+  "interpolation": "Linear interpolation of E_P with III-group composition. P=sqrt(E_P*0.0380998212 eV nm²). Evaluate at native wavefunction sample positions using the analytic material assignment in parameters.json."
+}

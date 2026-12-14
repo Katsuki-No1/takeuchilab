@@ -1,0 +1,5 @@
+# Preserve bytes for input and measurement files referred to by SHA-256.
+*.nnp -text
+*.nn3 -text
+*.csv -text
+*.json -text

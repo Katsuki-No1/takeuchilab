@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>TEM 層厚計測</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182c39;--muted:#506472;--line:#d8e1e6;--accent:#00796e;--mint:#e5f5f2;--bg:#f3f6f8;--navy:#10222e;--light:#9cb0be}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;letter-spacing:.012em}
+body,button,input,select{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;line-height:1.35;color:inherit;border-radius:7px;border:1px solid #cad5dc;background:white;min-height:34px;padding:6px 10px;min-width:0}
+button,select{cursor:pointer}button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+button:hover:not(:disabled){background:#edf3f6;border-color:#9eafb9}
+button:disabled{opacity:.43;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#005f57}
+button.ghost{border-color:transparent;background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00b5a8;outline-offset:2px}
+button.small{font-size:12px;padding:4px 8px;min-height:29px}
+input[type=number]{width:74px}input[type=range]{padding:0;border:none;accent-color:#42cbbc;min-height:26px;width:110px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:18px;letter-spacing:.04em}h2{font-size:15px}h3{font-size:14px}small,.note{font-size:12px;color:var(--muted)}
+header{height:62px;background:white;border-bottom:1px solid var(--line);padding:0 19px;display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;display:block}.fill{flex:1;min-width:0}
+.row{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}.full{width:100%}
+#local{font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding-left:16px;margin-left:4px}
+.blank{min-height:calc(100dvh - 62px);display:grid;place-items:center;padding:22px;background:radial-gradient(circle,#e0e9ee 1px,transparent 1.5px) 0 0/19px 19px}
+.welcome{max-width:690px;width:100%;text-align:center;padding:35px 38px 27px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 35px #1f47620d;border-radius:19px}
+.welcome h2{font-size:24px;letter-spacing:.035em;margin:8px auto}
+.welcome p{color:var(--muted)}.welcome .row{justify-content:center;margin:22px 0}
+.welcome .primary{padding:10px 21px;font-size:15px}.welcome select{height:42px;font-size:16px}
+.guide{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-top:21px;margin-top:26px;text-align:left;gap:16px}
+.guide b{display:block;margin-bottom:5px}.guide b span{color:var(--accent);margin-right:6px}
+#work{height:calc(100dvh - 62px);min-height:610px;display:grid;grid-template-columns:203px 1fr 311px}
+aside{background:white;min-width:0;display:flex;flex-direction:column;overflow:auto}
+section{padding:14px;border-bottom:1px solid var(--line)}
+#shelf{flex:1;overflow-y:auto;min-height:145px;padding:6px 8px}
+.file{width:100%;text-align:left;justify-content:flex-start;border:1px solid transparent;padding:8px 6px;display:flex;gap:8px;margin:3px 0;font-size:12px}
+.file.on{background:var(--mint);border-color:#95d0c8;color:#00655d}
+.file img{width:42px;height:47px;object-fit:contain;background:#1e2f39;border-radius:5px}
+.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.file small{display:block;font-size:11px;font-weight:500;letter-spacing:0;margin-top:3px}
+.viewer{min-width:0;background:#0c1822;display:flex;flex-direction:column;color:white;position:relative}
+.tools,.status{display:flex;align-items:center;gap:5px;background:#152835;padding:8px 10px;font-size:12px;flex-wrap:wrap}
+.tools button,.tools select,.status button{background:#213946;color:#eef6fa;border:1px solid #3b505e;min-height:29px;padding:4px 8px;font-size:12px}
+.tools button:hover:not(:disabled),.status button:hover:not(:disabled){background:#324f61;color:#fff}
+.tools #mag{min-width:46px;text-align:center}
+#stage{position:relative;overflow:hidden;flex:1;min-height:335px}
+canvas#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#guide{color:#b8fff6;font-size:13px;line-height:1.55;text-align:center;padding:9px 12px;background:#153941}
+#device{background:#213645;display:flex;align-items:center;justify-content:space-around;padding:6px 12px;gap:12px;flex-wrap:wrap;font-size:12px}
+#device label{display:flex;align-items:center;gap:5px}
+#device output{min-width:36px}
+.status{color:#cee0e9;gap:10px}
+#barInfo{font-size:13px;margin-top:10px;background:var(--bg);border-radius:6px;padding:9px}
+#barInfo.good{background:var(--mint);color:#005d53}
+#calEdit{margin-top:10px}
+#layers{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:9px 0 8px}
+.chip{background:white;position:relative;gap:7px;font-size:13px;justify-content:flex-start}
+.chip.active{background:#163342;border-color:#163342;color:white}.chip.active:hover:not(:disabled){background:#284a59}
+.dot{display:inline-block;width:10px;height:10px;background:var(--c);border-radius:50%;border:1px solid #152e4b30;flex:none}
+#side h2 span{color:var(--accent);margin-right:5px}
+#side section{padding:13px 15px}
+#records{overflow:auto;flex:1;min-height:85px}
+.rec{display:flex;align-items:center;gap:4px;border-bottom:1px solid #ecf1f4;padding:5px 10px}
+.rec.on{background:#eef7f6}
+.rec button.pick{justify-content:flex-start;text-align:left;flex:1;min-width:0;font-size:12px;padding:4px;line-height:1.35;white-space:normal}
+.rec b{margin-left:auto;font-size:14px;white-space:nowrap}
+.rec button.remove{color:#9e3642;padding:3px 7px}
+#photoStats{background:#f5f8fa;padding:9px 14px;font-size:12px}
+#photoStats b{display:inline-block;margin:0 9px 2px 0}
+#photoStats .num{color:var(--accent)}
+.pad{padding:16px}
+label.inline{display:flex;gap:7px;align-items:center}
+.mt{margin-top:9px}
+dialog{border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:0;width:min(820px,95vw);max-height:90vh;box-shadow:0 20px 65px #0b253535}
+dialog::backdrop{background:#1027358c}
+.dtop{position:sticky;top:0;display:flex;align-items:center;background:white;z-index:2;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.dtop h2{font-size:17px}
+#detail{padding:15px 22px 22px}
+#detail p{margin:7px 0 12px}#detail h3{color:#006c62;margin:14px 0 4px}
+table{font-size:13px;width:100%;border-collapse:collapse;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:8px 7px}th{background:var(--bg);color:var(--muted)}
+th:first-child,td:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);color:white;background:#193747;padding:11px 20px;border-radius:10px;z-index:12;box-shadow:0 8px 32px #00182735;max-width:85vw;overflow-wrap:anywhere}
+#drag{position:fixed;inset:10px;display:grid;place-items:center;background:#e7fffaeb;color:#006559;font-size:20px;font-weight:700;z-index:15;pointer-events:none;border-radius:14px;border:2px dashed var(--accent)}
+@media(max-width:1120px){#work{grid-template-columns:165px 1fr 283px}#local{display:none}#side section{padding:10px}.file img{width:30px}.tools{gap:3px}}
+@media(max-width:890px){#work{grid-template-columns:minmax(0,1fr) 261px;grid-template-rows:auto 1fr;height:auto;min-height:calc(100dvh - 62px)}
+#left{grid-column:1/3;display:flex;flex-direction:row;align-items:center;max-height:95px}#left>section{display:flex;gap:8px;padding:6px;align-items:center}
+#left .mt{margin:0}#shelf{display:flex;min-height:0;padding:2px 5px;gap:6px}.file{width:145px;flex:none}.file img{height:30px}
+#left .note,#left h2{display:none}#side{max-height:calc(100dvh - 132px);min-height:595px}header{gap:6px;padding:0 9px}.viewer{min-height:595px}}
+@media(max-width:630px){header{flex-wrap:wrap;height:auto;padding:8px}h1{font-size:16px}.logo{width:26px}#work{display:flex;flex-direction:column}
+#left{max-height:140px;align-items:flex-start;flex-direction:column}#shelf{width:100%}.viewer{height:63dvh;min-height:458px}#side{max-height:none;min-height:0}.guide{grid-template-columns:1fr}.welcome{padding:21px 12px}.welcome h2{font-size:18px}#records{max-height:300px}}
+</style>
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#123747"/><path d="M6 23H29M6 13H13Q18 6 23 13H29" fill="none" stroke="#67e5d3" stroke-width="2.3"/><path d="M7 17H29M6 27H29" stroke="white" stroke-width="1.6"/></svg>
+<h1>TEM 層厚計測</h1><span id="local">ローカル処理・画像の送信なし</span><div class="fill"></div>
+<button id="help" class="ghost">使い方</button><button id="summary" disabled>試料別の集計</button>
+<button id="csv" class="primary" disabled>CSV 保存</button>
+</header>
+<input id="files" type="file" accept=".tif,.tiff,.png,.jpg,.jpeg,.bmp,.webp" multiple hidden>
+<div class="blank" id="empty">
+ <div class="welcome">
+ <svg width="144" height="91" viewBox="0 0 144 91" aria-hidden="true"><rect x="8" y="6" width="128" height="78" rx="10" fill="#173746"/><path d="M15 60H129M15 30H49Q62 12 75 30H129" stroke="#56cebe" stroke-width="4" fill="none"/><path d="M15 38H129M15 68H129" stroke="#7296a7" stroke-width="3"/><path d="M21 75H45" stroke="white" stroke-width="2.5"/><path d="M102 30V60M97 36L102 30L107 36M97 54L102 60L107 54" fill="none" stroke="#ffce62" stroke-width="2"/></svg>
+ <h2>TEM画像をドロップ</h2>
+ <p>試料を選んで、同じ試料の画像をまとめて追加できます。</p>
+ <div class="row wrap"><label for="startSample">試料</label><select id="startSample"></select><button id="open" class="primary">画像を開く</button></div>
+ <small id="loading">TIFF・PNG・JPEG・BMP・WebP　／　複数選択可</small>
+ <div class="guide">
+ <div><b><span>01</span>縮尺を設定</b><small>各画像のスケールバーの両端を指定</small></div>
+ <div><b><span>02</span>層厚を測定</b><small>層の種類を選び、界面に垂直に2点を指定</small></div>
+ <div><b><span>03</span>試料別に集計</b><small>画像ごとの平均と視野間のばらつきを保存</small></div>
+ </div>
+ </div>
+</div>
+<main id="work" hidden>
+ <aside id="left">
+  <section><div class="row"><h2 class="fill">画像 <span id="count"></span></h2></div>
+  <div class="row mt"><label for="importSample" class="note">追加先</label><select id="importSample" class="fill"></select></div>
+  <button class="primary full mt" id="add">＋ 画像を追加</button></section>
+  <div id="shelf"></div>
+  <section><button id="closePhoto" class="full small">この画像を外す</button><div class="note mt" id="storeState"></div></section>
+ </aside>
+ <div class="viewer">
+  <div class="tools">
+   <button id="fit" title="画像全体を表示 (F)">全体</button><button id="out" aria-label="縮小">−</button><span id="mag"></span><button id="in" aria-label="拡大">＋</button>
+   <button id="native" title="等倍">1:1</button><div class="fill"></div>
+   <button id="tune">表示調整</button><button id="mark">線を隠す</button><button id="png">注釈PNG</button>
+  </div>
+  <div id="device" hidden>
+   <label>明るさ<input id="brightness" type="range" min="25" max="500" step="5" value="100"><output id="bv"></output></label>
+   <label>コントラスト<input id="contrast" type="range" min="25" max="400" step="5" value="100"><output id="cv"></output></label>
+   <button class="small" id="resetDisplay">リセット</button>
+  </div>
+  <div id="stage"><canvas id="view" aria-label="計測画像。クリック2回、またはドラッグで線を引きます"></canvas></div>
+  <div id="guide" role="status"></div>
+  <div class="status"><span class="fill ellipsis" id="filename"></span><span id="pixel"></span><button id="cancel">取消 Esc</button></div>
+ </div>
+ <aside id="side">
+  <section>
+   <div class="row"><label for="sample">この画像の試料</label><select class="fill" id="sample"></select></div>
+   <div class="row mt"><h2 class="fill"><span>1</span>縮尺</h2><button class="small" id="recal">再設定</button></div>
+   <div id="barInfo"></div>
+   <div id="calEdit">
+    <div class="row"><label for="known" class="fill">バーの表示値</label><input type="number" id="known" min="0" step="any" placeholder="長さ"><span>nm</span></div>
+    <div class="row mt" id="presets"><button class="small fill">2</button><button class="small fill">5</button><button class="small fill">10</button><button class="small fill">20</button><button class="small fill">50</button></div>
+    <div class="row mt"><button id="calBack" hidden>戻る</button><button id="apply" class="primary fill" disabled>縮尺を確定</button></div>
+   </div>
+  </section>
+  <section>
+   <h2><span>2</span>層を選んで計測</h2><div id="layers"></div>
+   <div class="row"><label class="note" for="extra">他の寸法</label><select class="fill" id="extra"></select></div>
+   <div class="row mt"><label class="note" for="stack">画像内の段</label><select id="stack" class="fill"><option>未指定</option><option>上段</option><option>中段</option><option>下段</option></select></div>
+   <div id="layerNote" class="note mt"></div>
+  </section>
+  <section class="row"><h2 class="fill"><span>3</span>計測値 <small id="nlines"></small></h2><button id="undo" class="small">元に戻す</button></section>
+  <div id="records"></div><div id="photoStats"></div>
+ </aside>
+</main>
+<div id="toast" hidden role="status"></div><div id="drag" hidden>ここに画像をドロップ</div>
+<dialog id="modal"><div class="dtop"><h2 class="fill" id="mtitle"></h2><button id="done">閉じる</button></div><div id="detail"></div></dialog>
+<script>
+"use strict";
+
+// Classic, stripped, 8-bit TIFF. The first image is used. TIFF uses MSB-first LZW.
+function unpackLZW(src, out) {
+  const prev=new Uint16Array(4096), tail=new Uint8Array(4096), stack=new Uint8Array(4097);
+  let n=258, width=9, last=-1, first=0, ip=0, op=0, bits=0, acc=0;
+  while(op<out.length) {
+    while(bits<width) {
+      if(ip===src.length) throw Error('TIFFの圧縮データが不足しています');
+      acc=acc<<8|src[ip++]; bits+=8;
+    }
+    bits-=width;
+    const code=(acc>>>bits)&((1<<width)-1);
+    if(code===256){n=258;width=9;last=-1;continue}
+    if(code===257)break;
+    if(code>n||(last<0&&code>=256))throw Error('不正なLZWデータです');
+    let k=code, sp=0;
+    if(k===n){stack[sp++]=first;k=last}
+    while(k>=258){stack[sp++]=tail[k];k=prev[k]}
+    first=k; stack[sp++]=first;
+    if(op+sp>out.length)throw Error('TIFFストリップ長が一致しません');
+    while(sp)out[op++]=stack[--sp];
+    if(last>=0&&n<4096) {
+      prev[n]=last;tail[n++]=first;
+      if(width<12&&n===(1<<width)-1)width++;
+    }
+    last=code;
+  }
+  if(op!==out.length)throw Error('TIFFデータの途中で終了しました');
+}
+function readTIFF(buf){
+  const dv=new DataView(buf), le=dv.getUint8(0)===73;
+  const u16=i=>dv.getUint16(i,le), u32=i=>dv.getUint32(i,le);
+  const reject=()=>{throw Error('未対応のTIFFです。等倍のPNGまたは8ビットTIFFで開いてください')};
+  if(u16(2)!==42)reject();
+  const dir=u32(4), tags={};
+  for(let i=0;i<u16(dir);i++){
+    const pos=dir+2+12*i, tag=u16(pos), unit=({1:1,3:2,4:4})[u16(pos+2)], count=u32(pos+4);
+    if(!unit||![256,257,258,259,262,273,274,277,278,279,284,317,320,339].includes(tag))continue;
+    if(count>100000)reject();
+    const base=count*unit>4?u32(pos+8):pos+8;
+    const get=unit===1?x=>dv.getUint8(x):unit===2?u16:u32;
+    tags[tag]=Array.from({length:count},(_,j)=>get(base+unit*j));
+  }
+  const val=(t,d=1)=>tags[t]?.[0]??d;
+  const w=val(256,0), h=val(257,0), channels=val(277), mode=val(262,-1), comp=val(259);
+  const rows=val(278,h), offsets=tags[273], sizes=tags[279], table=tags[320], stride=w*channels;
+  if(!w||!h||w*h>50000000||!rows||val(274)!==1||val(284)!==1||val(339)!==1||
+    !tags[258]?.every(b=>b===8)||![0,1,2,3].includes(mode)||channels!==(mode===2?3:1)||
+    (mode===3&&table?.length!==768)||![1,5].includes(comp)||![1,2].includes(val(317))||
+    offsets?.length!==Math.ceil(h/rows)||sizes?.length!==offsets.length)reject();
+  const pixels=new Uint8Array(stride*h);
+  offsets.forEach((off,j)=>{
+    const src=new Uint8Array(buf,off,sizes[j]), dest=pixels.subarray(j*rows*stride,(j+1)*rows*stride);
+    if(comp===5)unpackLZW(src,dest);
+    else {if(src.length<dest.length)reject();dest.set(src.subarray(0,dest.length))}
+  });
+  if(val(317)===2)for(let y=0;y<h;y++)for(let x=channels;x<stride;x++)pixels[y*stride+x]+=pixels[y*stride+x-channels];
+  const rgba=new Uint8ClampedArray(w*h*4);
+  for(let i=0,j=0;i<w*h;i++,j+=4){
+    const p=pixels[i*channels];
+    if(mode===3){rgba[j]=table[p]>>8;rgba[j+1]=table[p+256]>>8;rgba[j+2]=table[p+512]>>8}
+    else if(mode===2){rgba[j]=p;rgba[j+1]=pixels[3*i+1];rgba[j+2]=pixels[3*i+2]}
+    else rgba[j]=rgba[j+1]=rgba[j+2]=mode===0?255-p:p;
+    rgba[j+3]=255;
+  }
+  return {w,h,rgba};
+}
+const $=id=>document.getElementById(id);
+function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+async function decode(file,buf){
+  if(!buf)buf=await file.arrayBuffer();
+  const magic=new DataView(buf).getUint16(0);
+  if(magic===0x4949||magic===0x4d4d){
+    const {w,h,rgba}=readTIFF(buf), c=canvas(w,h);
+    c.getContext('2d').putImageData(new ImageData(rgba,w,h),0,0);
+    return c;
+  }
+  if(!/\.(jpe?g|png|bmp|webp)$/i.test(file.name))throw Error('画像形式を確認してください');
+  const bitmap=await createImageBitmap(file), c=canvas(bitmap.width,bitmap.height);
+  c.getContext('2d').drawImage(bitmap,0,0);bitmap.close();return c;
+}
+const kinds={
+  'WL':['#3ee5c7','ドットを避け、平坦部のWL下面から上面まで。'],
+  'AlGaN':['#ffb952','AlGaNの下面から上面まで。境界が読める場合のみ。'],
+  'GaN':['#68bdff','平坦部のWL上面から次の挿入層の下面まで。Alなしでは次のWL下面まで。'],
+  '周期':['#e5a4ff','隣接する周期で同じ種類の界面間を測ります。例はWL下面同士。'],
+  'GaN＋AlGaN':['#fa89aa','平坦部のWL上面から次のWL下面まで。分離できないときの合計厚。'],
+  'QD全高':['#f2ed78','WL下面からQD頂点まで。WLを含めた高さ。'],
+  'QD突出高':['#ffa283','近くの平坦なWL上面を延長した位置からQD頂点まで。']
+};
+const photos=[], view=$('view'), ctx=view.getContext('2d');
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), px=l=>dist(l.a,l.b), scale=p=>p.bar.nm/px(p.bar);
+const nm=(p,l)=>px(l)*scale(p), fmt=(x,n=2)=>x==null?'—':x.toFixed(n);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const dot=k=>'<i class="dot" style="--c:'+kinds[k][0]+'"></i>';
+let photo=null, source=null, kind='WL', edit=true, draft=null, start=null, hover=null, drag=null;
+let factor=1, ox=0, oy=0, fitted=true, visible=true, space=false, focusId=null, busy=false, timer;
+function toast(t){clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,5000)}
+function dialog(title,body){$('mtitle').textContent=title;$('detail').innerHTML=body;$('modal').showModal();$('modal').scrollTop=0}
+$('done').onclick=()=>$('modal').close();
+const samples=['1541','1542','1537'];
+for(const s of ['sample','startSample','importSample'])for(const name of samples)$(s).add(new Option(name,name));
+const keys=Object.keys(kinds);
+$('layers').innerHTML=keys.slice(0,4).map(k=>'<button class="chip" data-kind="'+k+'">'+dot(k)+k+'</button>').join('');
+$('extra').add(new Option('選択…',''));
+for(const name of keys.slice(4))$('extra').add(new Option(name,name));
+function choose(k){
+  if(!k)return;
+  kind=k;start=hover=drag=null;focusId=null;
+  for(const b of $('layers').children)b.classList.toggle('active',b.dataset.kind===k);
+  $('extra').value=keys.slice(4).includes(k)?k:'';
+  $('layerNote').textContent=kinds[k][1];
+  update();
+}
+for(const b of $('layers').children)b.onclick=()=>choose(b.dataset.kind);
+$('extra').onchange=e=>choose(e.target.value||'WL');
+const storeKey=p=>'tem.layers.1.'+p.hash;
+function save(p){
+  try{
+    if(!p.hash)throw Error();
+    const {sample,bar,lines,brightness,contrast}=p;
+    localStorage.setItem(storeKey(p),JSON.stringify({sample,bar,lines,brightness,contrast}));
+    p.saved=true;
+  }catch{p.saved=false}
+}
+function restore(p){
+  try{
+    if(!p.hash)return;
+    const s=JSON.parse(localStorage.getItem(storeKey(p)));
+    if(!s||!samples.includes(s.sample)||!Array.isArray(s.lines))return;
+    const good=l=>[l.a,l.b].every(a=>a&&a.x>=0&&a.x<=p.w&&a.y>=0&&a.y<=p.h)&&px(l)>0;
+    if(s.bar&&(!good(s.bar)||!(s.bar.nm>0)))return;
+    if(s.lines.length&&(!s.bar||!s.lines.every(l=>good(l)&&keys.includes(l.kind)&&Number.isInteger(l.id))))return;
+    for(const k of ['sample','bar','lines','brightness','contrast'])p[k]=s[k];
+    return true;
+  }catch{}
+}
+async function addImages(list){
+  if(busy||!list.length)return;
+  busy=true;
+  const sample=$(photos.length?'importSample':'startSample').value;
+  $('importSample').value=sample;
+  let first=null, duplicate=0, restored=0, errors=[];
+  for(const [i,file] of list.entries()){
+    const status='読み込み中 '+(i+1)+' / '+list.length;
+    $('loading').textContent=$('add').textContent=status;
+    try{
+      const buf=await file.arrayBuffer();
+      const hash=crypto.subtle?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),v=>v.toString(16).padStart(2,'0')).join(''):'';
+      if(hash&&photos.some(p=>p.hash===hash)){duplicate++;continue}
+      const im=await decode(file,buf),w=im.width,h=im.height,thumb=canvas(86,Math.max(1,Math.round(86*h/w)));
+      thumb.getContext('2d').drawImage(im,0,0,thumb.width,thumb.height);
+      const p={file,name:file.name,hash,w,h,sample,thumb:thumb.toDataURL(),bar:null,lines:[],brightness:100,contrast:100};
+      if(restore(p))restored++;
+      save(p);photos.push(p);first??=p;
+    }catch(e){errors.push(esc(file.name)+'　'+esc(e.message))}
+  }
+  busy=false;$('loading').textContent='TIFF・PNG・JPEG・BMP・WebP　／　複数選択可';$('add').textContent='＋ 画像を追加';
+  if(first)await selectPhoto(first);
+  if(duplicate||restored)toast('同じ画像の重複 '+duplicate+' 枚を除外　前回の設定を '+restored+' 枚復元');
+  if(errors.length)dialog('開けなかった画像',errors.join('<br>'));
+}
+$('open').onclick=$('add').onclick=()=>$('files').click();
+$('files').onchange=e=>{addImages([...e.target.files]);e.target.value=''};
+window.ondragover=e=>{e.preventDefault();$('drag').hidden=false};
+window.ondragleave=e=>{if(!e.relatedTarget)$('drag').hidden=true};
+window.ondrop=e=>{e.preventDefault();$('drag').hidden=true;addImages([...e.dataTransfer.files])};
+async function selectPhoto(p){
+  if(photo===p&&source)return;
+  photo=p;source=null;visible=true;start=drag=hover=draft=focusId=null;edit=!p?.bar;
+  $('work').hidden=!p;$('empty').hidden=!!p;
+  $('stack').value='未指定';$('known').value='';
+  if(!p){$('csv').disabled=$('summary').disabled=true;return}
+  $('sample').value=p.sample;$('filename').textContent=p.name;
+  $('filename').title=p.name+'　'+p.w+' × '+p.h+' px';
+  $('brightness').value=p.brightness;$('contrast').value=p.contrast;
+  choose('WL');fit();
+  try{
+    const result=await decode(p.file);
+    if(photo!==p)return;
+    source=result;fit();update();
+  }catch(e){toast('元画像を読み直せません。再度開いてください')}
+}
+$('sample').onchange=e=>{photo.sample=e.target.value;save(photo);update()};
+$('closePhoto').onclick=()=>{
+  if(busy||!confirm('今回の集計からこの画像を外します。'+(photo.saved?'再度同じ画像を開くと記録を復元できます。':'未保存の計測は失われます。')))return;
+  const i=photos.indexOf(photo);photos.splice(i,1);selectPhoto(photos[i]||photos[i-1]||null);
+};
+// Geometry is always stored in original image pixels.
+const screenPt=p=>({x:ox+p.x*factor,y:oy+p.y*factor});
+const rawPt=p=>({x:(p.x-ox)/factor,y:(p.y-oy)/factor});
+const inImage=p=>p.x>=0&&p.x<=photo.w&&p.y>=0&&p.y<=photo.h;
+function fit(){
+  if(!photo)return;
+  const {width:w,height:h}=view.getBoundingClientRect();
+  factor=Math.max(.001,Math.min((w-16)/photo.w,(h-16)/photo.h));
+  ox=(w-photo.w*factor)/2;oy=(h-photo.h*factor)/2;
+  fitted=true;paint();
+}
+function zoom(to,x=view.clientWidth/2,y=view.clientHeight/2){
+  if(!photo)return;
+  const a=rawPt({x,y});
+  factor=Math.max(.01,Math.min(64,to));fitted=false;
+  ox=x-a.x*factor;oy=y-a.y*factor;paint();
+}
+new ResizeObserver(()=>{if(fitted)fit();else paint()}).observe(view);
+$('fit').onclick=fit;$('in').onclick=()=>zoom(factor*1.5);$('out').onclick=()=>zoom(factor/1.5);$('native').onclick=()=>zoom(1);
+function getPos(e){const r=view.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+view.onwheel=e=>{
+  e.preventDefault();if(!source||drag)return;
+  const m=getPos(e);zoom(factor*(e.deltaY<0?1.25:.8),m.x,m.y);
+  if(start){hover=pointer(e);paint()}
+};
+function pointer(e){
+  const p=rawPt(getPos(e));
+  if(e.shiftKey&&start){
+    if(Math.abs(start.x-p.x)>Math.abs(start.y-p.y))p.y=start.y;else p.x=start.x;
+  }
+  return p;
+}
+function label(c,text,x,y,color,unit,w,h){
+  c.save();c.font='bold '+(12*unit)+'px "Yu Gothic UI", sans-serif';c.textBaseline='middle';
+  const tw=c.measureText(text).width+10*unit,th=20*unit;
+  x=Math.max(0,Math.min(x,w-tw));y=Math.max(0,Math.min(y-th/2,h-th));
+  c.fillStyle='#091927ec';c.fillRect(x,y,tw,th);c.fillStyle=color;c.fillText(text,x+5*unit,y+th/2);c.restore();
+}
+function drawLine(c,l,color,title,map,w,h,u=1,highlight=false){
+  const a=map(l.a),b=map(l.b);
+  c.save();c.lineCap='round';
+  c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);
+  const length=dist(a,b)||1,dx=-(b.y-a.y)*4*u/length,dy=(b.x-a.x)*4*u/length;
+  for(const p of [a,b]){c.moveTo(p.x-dx,p.y-dy);c.lineTo(p.x+dx,p.y+dy)}
+  c.strokeStyle='#09131ee8';c.lineWidth=(highlight?5:4)*u;c.stroke();
+  c.strokeStyle=color;c.lineWidth=(highlight?3:1.8)*u;c.stroke();c.restore();
+  if(title&&Math.max(a.x,b.x)>=0&&Math.min(a.x,b.x)<=w&&Math.max(a.y,b.y)>=0&&Math.min(a.y,b.y)<=h)
+    label(c,title,Math.max(a.x,b.x)+7*u,(a.y+b.y)/2,color,u,w,h);
+}
+function drawImage(c,p,img,x,y,w,h){
+  c.save();c.imageSmoothingEnabled=w<img.width*3;
+  if(p.brightness!==100||p.contrast!==100)c.filter='brightness('+p.brightness+'%) contrast('+p.contrast+'%)';
+  c.drawImage(img,x,y,w,h);c.restore();
+}
+function paint(){
+  if(!photo)return;
+  const {width:w,height:h}=view.getBoundingClientRect(),d=window.devicePixelRatio||1;
+  if(view.width!==Math.round(w*d)||view.height!==Math.round(h*d)){view.width=Math.round(w*d);view.height=Math.round(h*d)}
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+  $('mag').textContent=Math.round(factor*100)+'%';
+  if(!source)return;
+  drawImage(ctx,photo,source,ox,oy,photo.w*factor,photo.h*factor);
+  if(visible){
+    const b=edit?draft:photo.bar;
+    if(b)drawLine(ctx,b,'#fff',edit?fmt(px(b),1)+' px':b.nm+' nm',screenPt,w,h);
+    if(!edit)for(const l of photo.lines){
+      const active=l.id===focusId;
+      drawLine(ctx,l,kinds[l.kind][0],'#'+l.id+(active?'  '+fmt(nm(photo,l))+' nm':''),screenPt,w,h,1,active);
+    }
+  }
+  if(start){
+    const p=screenPt(start), color=edit?'white':kinds[kind][0];
+    if(hover&&inImage(hover)&&dist(start,hover)>0){
+      const l={a:start,b:hover};
+      drawLine(ctx,l,color,edit?fmt(px(l),1)+' px':fmt(nm(photo,l))+' nm',screenPt,w,h);
+    }
+    ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
+  }
+}
+function completePoint(p){
+  if(!start||!inImage(p))return;
+  const l={a:start,b:p};
+  if(px(l)<.01){toast('離れた2点を指定してください');return}
+  start=hover=null;
+  if(edit)draft=l;
+  else{
+    l.kind=kind;l.stack=$('stack').value;l.id=(photo.lines.at(-1)?.id||0)+1;
+    photo.lines.push(l);focusId=l.id;save(photo);
+  }
+  update();$('records').scrollTop=0;
+}
+view.oncontextmenu=e=>e.preventDefault();
+view.onpointerdown=e=>{
+  if(!source||drag||!e.isPrimary)return;
+  e.preventDefault();
+  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+  const pos=getPos(e),pt=pointer(e),pan=space||e.button===1||e.button===2;
+  if(!pan&&!inImage(pt))return;
+  view.setPointerCapture(e.pointerId);
+  drag={pos,pan,ox,oy,second:!!start,id:e.pointerId};
+  if(pan){view.style.cursor='grabbing';return}
+  if(!visible){visible=true;$('mark').textContent='線を隠す'}
+  if(!start)start=pt;
+  hover=pt;guide();paint();
+};
+view.onpointermove=e=>{
+  if(!source)return;
+  if(drag?.pan){
+    const p=getPos(e);ox=drag.ox+p.x-drag.pos.x;oy=drag.oy+p.y-drag.pos.y;fitted=false;paint();
+  }else if(start){hover=pointer(e);paint()}
+};
+view.onpointerup=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;drag=null;view.style.cursor=space?'grab':'crosshair';
+  if(d.pan)return;
+  if(d.second||dist(getPos(e),d.pos)>4)completePoint(pointer(e));
+};
+view.onpointercancel=()=>{drag=null;cancel()};
+function cancel(){
+  start=hover=drag=null;view.style.cursor='crosshair';update();
+}
+$('cancel').onclick=cancel;
+window.addEventListener('keydown',e=>{
+  if(!photo||$('modal').open)return;
+  if(e.key==='Escape'){cancel();return}
+  if(['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.code==='Space'){space=true;view.style.cursor='grab';e.preventDefault()}
+  if(e.ctrlKey&&e.code==='KeyZ'){e.preventDefault();if(start)cancel();else $('undo').click()}
+  if(!e.ctrlKey&&e.code==='KeyF')fit();
+});
+window.onkeyup=e=>{if(e.code==='Space'){space=false;view.style.cursor='crosshair'}};
+window.onblur=()=>{space=false;view.style.cursor='crosshair';drag=null};
+$('mark').onclick=()=>{visible=!visible;$('mark').textContent=visible?'線を隠す':'線を表示';paint()};
+$('tune').onclick=()=>$('device').hidden=!$('device').hidden;
+function display(){
+  for(const [name,id] of [['brightness','bv'],['contrast','cv']]){
+    photo[name]=+$(name).value;$(id).textContent=photo[name]+'%';
+  }
+  save(photo);paint();
+}
+$('brightness').oninput=$('contrast').oninput=display;
+$('resetDisplay').onclick=()=>{$('brightness').value=$('contrast').value=100;display()};
+function guide(){
+  if(!photo)return;
+  $('guide').textContent=edit?(start?'スケールバーのもう一端を指定':draft?'バーの長さを nm で入力して確定。2点を指定し直すと引き直せます。':'スケールバーの両端をクリック、またはドラッグ　／　ホイールで拡大・右ドラッグで移動'):
+    (start?kind+' のもう一端を指定　／　Shift で縦横に固定':kind+' の両端を指定　／　ホイールで拡大・右ドラッグで移動');
+  $('cancel').disabled=!start;
+  $('apply').disabled=!draft||!!start||!($('known').valueAsNumber>0);
+}
+$('presets').onclick=e=>{if(e.target.tagName==='BUTTON'){$('known').value=e.target.textContent;guide()}};
+$('known').oninput=guide;$('known').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+$('recal').onclick=()=>{draft=photo.bar;edit=visible=true;$('known').value=photo.bar.nm;cancel()};
+$('calBack').onclick=()=>{draft=null;edit=false;cancel()};
+$('apply').onclick=()=>{
+  if(!draft||!($('known').valueAsNumber>0))return;
+  photo.bar={a:draft.a,b:draft.b,nm:$('known').valueAsNumber};
+  edit=false;draft=null;visible=true;save(photo);cancel();
+};
+function removeLine(id){photo.lines=photo.lines.filter(l=>l.id!==id);focusId=null;save(photo);cancel()}
+$('undo').onclick=()=>{if(photo.lines.length)removeLine(photo.lines.at(-1).id)};
+function update(){
+  if(!photo)return;
+  const p=photo,b=p.bar;
+  $('count').textContent=photos.length+' 枚';
+  $('csv').disabled=$('summary').disabled=!photos.some(q=>q.lines.length);
+  $('shelf').innerHTML=photos.map(q=>'<button class="file '+(q===p?'on':'')+'" title="'+esc(q.name)+'"><img src="'+q.thumb+'" alt=""><span class="fill"><span class="ellipsis">'+esc(q.name)+'</span><small>'+q.sample+' ・ '+(q.bar?q.lines.length+' 点':'縮尺未設定')+'</small></span></button>').join('');
+  Array.from($('shelf').children).forEach((btn,i)=>btn.onclick=()=>selectPhoto(photos[i]));
+  $('storeState').textContent=p.saved?'同じブラウザで同じ画像を開くと記録を復元します。終了前にCSV保存を推奨。':'自動保存を利用できません。終了前にCSVを保存してください。';
+  $('bv').textContent=p.brightness+'%';$('cv').textContent=p.contrast+'%';
+  $('pixel').textContent=p.w+' × '+p.h+' px';
+  $('mark').textContent=visible?'線を隠す':'線を表示';
+  $('calEdit').hidden=!edit;$('recal').hidden=edit;$('calBack').hidden=!b;
+  $('barInfo').className=edit?'':'good';
+  $('barInfo').textContent=edit?(draft?fmt(px(draft),2)+' px　'+(b?'確定後に全点を再計算':'バーの長さを入力'):'まずスケールバーの両端を指定'):(b.nm+' nm ＝ '+fmt(px(b),2)+' px　／　'+Number(scale(p).toPrecision(5))+' nm/px');
+  $('undo').disabled=edit||!p.lines.length;$('png').disabled=edit||!source;
+  $('nlines').textContent=p.lines.length+' 点';
+  $('records').innerHTML=p.lines.length?p.lines.slice().reverse().map(l=>
+    '<div class="rec '+(focusId===l.id?'on':'')+'"><button class="pick ghost" title="この位置を拡大">'+dot(l.kind)+'<span>#'+l.id+' '+l.kind+(l.stack==='未指定'?'':'<br>'+esc(l.stack))+'</span><b>'+fmt(nm(p,l))+' nm</b></button><button class="remove ghost" title="この線を削除">×</button></div>').join(''):'<div class="pad note">計測した長さがここに並びます。</div>';
+  Array.from($('records').children).forEach((row,i)=>{
+    if(!row.classList.contains('rec'))return;
+    const l=p.lines.at(-i-1),[pick,remove]=row.children;
+    pick.disabled=remove.disabled=edit;remove.onclick=()=>removeLine(l.id);
+    pick.onclick=()=>{
+      focusId=l.id;visible=true;start=hover=null;fitted=false;
+      factor=Math.min(48,Math.min(view.clientHeight,view.clientWidth)*.32/px(l));
+      ox=view.clientWidth/2-factor*(l.a.x+l.b.x)/2;oy=view.clientHeight/2-factor*(l.a.y+l.b.y)/2;
+      update();
+    };
+  });
+  $('photoStats').hidden=!p.lines.length;
+  $('photoStats').innerHTML='画像平均（nm）<br>'+imageStats(p).map(g=>'<b>'+g.kind+' <span class="num">'+fmt(g.mean)+'</span></b>').join('');
+  guide();paint();
+}
+// Two-stage descriptive summaries by layer and sample.
+const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+const sd=xs=>{const m=mean(xs);return xs.length>1?Math.sqrt(xs.reduce((a,b)=>a+(b-m)**2,0)/(xs.length-1)):null};
+function imageStats(p){
+  const groups=[];
+  for(const k of keys){
+    const xs=p.lines.filter(l=>l.kind===k).map(l=>nm(p,l));
+    if(xs.length)groups.push({p,kind:k,n:xs.length,mean:mean(xs),sd:sd(xs)});
+  }
+  return groups;
+}
+function stats(){
+  const images=photos.flatMap(imageStats), totals=[];
+  for(const sample of samples)for(const k of keys){
+    const gs=images.filter(g=>g.p.sample===sample&&g.kind===k),xs=gs.map(g=>g.mean);
+    if(gs.length)totals.push({sample,kind:k,count:gs.length,n:gs.reduce((v,g)=>v+g.n,0),mean:mean(xs),sd:sd(xs)});
+  }
+  return {images,totals};
+}
+$('summary').onclick=()=>{
+  const {images,totals}=stats();
+  dialog('試料別の集計','<p>各画像の平均を1票として集計します。SDは画像平均の標本標準偏差です。1枚のみでは表示しません。段は合算します。</p>'+
+    '<table><tr><th>試料</th><th>寸法</th><th>画像数</th><th>点数</th><th>平均 nm</th><th>SD nm</th></tr>'+
+    totals.map(g=>'<tr><td>'+g.sample+'</td><td>'+g.kind+'</td><td>'+g.count+'</td><td>'+g.n+'</td><td><b>'+fmt(g.mean)+'</b></td><td>'+fmt(g.sd)+'</td></tr>').join('')+
+    '</table><h3>画像別の内訳</h3><table><tr><th>試料・ファイル</th><th>寸法</th><th>点数</th><th>平均 nm</th><th>画像内SD nm</th></tr>'+
+    images.map(g=>'<tr><td>'+g.p.sample+'　'+esc(g.p.name)+'</td><td>'+g.kind+'</td><td>'+g.n+'</td><td>'+fmt(g.mean)+'</td><td>'+fmt(g.sd)+'</td></tr>').join('')+
+    '</table><p class="note">現在開いている画像のうち、該当する計測があるものだけを使用します。同じ視野の別倍率や別信号は重複に注意してください。画像数が少ない場合は予備値です。</p>');
+};
+function download(blob,name){
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function csvText(){
+  const header=['記録種別','試料','ファイル名','SHA256','幅_px','高さ_px','バー始点x_px','バー始点y_px','バー終点x_px','バー終点y_px','バー_px','バー_nm','nm_per_px','表示明るさ_pct','表示コントラスト_pct','寸法','段','番号','始点x_px','始点y_px','終点x_px','終点y_px','長さ_px','長さ_nm','画像数','点数','平均_nm','標本SD_nm'];
+  const rows=[header], {images,totals}=stats();
+  const pos=l=>l?[l.a.x,l.a.y,l.b.x,l.b.y,px(l)]:Array(5).fill('');
+  const meta=p=>[p.sample,p.name,p.hash,p.w,p.h,...pos(p.bar),p.bar?.nm,p.bar?scale(p):'',p.brightness,p.contrast];
+  for(const p of photos){
+    if(!p.lines.length)rows.push(['未測定',...meta(p)]);
+    for(const l of p.lines)rows.push(['計測点',...meta(p),l.kind,l.stack,l.id,...pos(l),nm(p,l)]);
+  }
+  for(const g of images)rows.push(['画像平均',...meta(g.p),g.kind,...Array(8).fill(''),1,g.n,g.mean,g.sd]);
+  for(const g of totals)rows.push(['試料平均',g.sample,...Array(13).fill(''),g.kind,...Array(8).fill(''),g.count,g.n,g.mean,g.sd]);
+  const quote=v=>{
+    let text=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(text))text="'"+text;
+    return '"'+text.replaceAll('"','""')+'"';
+  };
+  return '\uFEFF'+rows.map(r=>header.map((_,j)=>quote(r[j])).join(',')).join('\r\n')+'\r\n';
+}
+$('csv').onclick=()=>download(new Blob([csvText()],{type:'text/csv;charset=utf-8'}),'TEM層厚_計測と集計.csv');
+$('png').onclick=()=>{
+  const p=photo, u=Math.max(.8,p.w/1450),cols=Math.max(1,Math.floor(p.w/(300*u)));
+  const footer=Math.ceil((73+27*Math.ceil(p.lines.length/cols))*u);
+  const c=canvas(p.w,p.h+footer),g=c.getContext('2d');
+  drawImage(g,p,source,0,0,p.w,p.h);
+  drawLine(g,p.bar,'white',p.bar.nm+' nm',a=>a,p.w,p.h,u);
+  for(const l of p.lines)drawLine(g,l,kinds[l.kind][0],'#'+l.id,a=>a,p.w,p.h,u);
+  g.fillStyle='#10222e';g.fillRect(0,p.h,p.w,footer);
+  g.font='bold '+16*u+'px "Yu Gothic UI",sans-serif';g.fillStyle='white';
+  g.fillText(p.sample+'    '+p.name,14*u,p.h+24*u,p.w-28*u);
+  g.fillStyle='#c2d3e0';g.font=15*u+'px "Yu Gothic UI",sans-serif';
+  g.fillText(p.bar.nm+' nm = '+fmt(px(p.bar),3)+' px     '+Number(scale(p).toPrecision(6))+' nm/px     明るさ '+p.brightness+'%   コントラスト '+p.contrast+'%',14*u,p.h+49*u,p.w-28*u);
+  p.lines.forEach((l,i)=>{
+    g.fillStyle=kinds[l.kind][0];
+    g.fillText('#'+l.id+'   '+l.kind+'   '+l.stack+'   '+fmt(nm(p,l))+' nm',(14+(i%cols)*300)*u,p.h+(76+27*Math.floor(i/cols))*u);
+  });
+  c.toBlob(blob=>blob?download(blob,p.sample+'_'+p.name+'_注釈.png'):toast('PNG保存に失敗しました'),'image/png');
+};
+$('help').onclick=()=>dialog('使い方と測定位置',
+  '<h3>1　画像ごとに縮尺を決める</h3><p>同じ試料の画像をまとめて選びます。スケールバーを拡大し、両端をクリック、またはドラッグします。印字された値を nm で入力して「縮尺を確定」を押します。再設定すると、その画像の全測定値を換算し直します。</p>'+
+  '<h3>2　界面に垂直に線を引く</h3><p>層と必要に応じて画像内の段を選び、両界面を指定します。ホイールで拡大、右ドラッグか空白キー＋ドラッグで移動、F で全体表示。Shift で縦横に固定、Esc で途中の線を取消。線を引き直すときは一覧の × で削除します。点の行を押すと位置を拡大します。</p>'+
+  '<p>正方画素を前提に、元画像の2点間距離 × バーの印字値 ÷ バーの画素長で計算します。投影や試料傾斜の補正はありません。表示調整は元画像と座標を変えません。</p>'+
+  '<h3>3　試料別の集計と保存</h3><p>まずは各試料で重ならない3視野を選び、ドットのない平坦部で視野ごとに複数点を測ります。段ごとの点数はそろえます。1537はAlなし。1541・1542で境界が読めなければ「GaN＋AlGaN」で記録し、分離値は空けます。</p>'+
+  '<p>「CSV 保存」は開いている全画像の縮尺・元座標・計測点・画像平均・試料平均をまとめて保存します。「注釈PNG」は現在の画像に全計測位置と凡例を付けます。ブラウザの記録が消える場合に備えて保存してください。</p>'+
+  '<p class="note">画像は外部に送信しません。TIFFは8ビットの非圧縮・LZWのストリップ形式に対応し、先頭画像のみ使用します。DM3は非対応です。</p>');
+</script>
+</body>
+</html>

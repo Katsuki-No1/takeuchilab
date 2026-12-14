@@ -1,0 +1,291 @@
+{
+  "experimental_TRPL_eV": 2.338823525429571,
+  "runs": [
+    {
+      "case": "1541_xyp95",
+      "valence_span_eV": [
+        -0.741676326891,
+        -0.63769923133
+      ],
+      "e1_for_measured_eV": -0.8840158673155711,
+      "number_electrons": 6,
+      "number_valence": 192,
+      "ground_gap_eV": 2.092506889444,
+      "max_transition_eV": 2.290893353192,
+      "electron_ground_change_eV": -1.1027149000142344e-05,
+      "valence_ground_change_eV": 0.0001633160539999956,
+      "baseline_ground_change_eV": -0.00017434320300013795,
+      "potential_max_change_V": 0.0,
+      "bandedges_max_change_eV": 0.0,
+      "strongest_QD_localization": {
+        "eV": -0.724894058054,
+        "near_QD_prob": 0.8912470089540787,
+        "average_z_nm": 15.002607336435187,
+        "index": 143,
+        "norm": 0.9999999999999956,
+        "weight_GaN": 4.185995434042669e-06,
+        "weight_AlGaN": 0.09817002087593732,
+        "weight_WL": 0.898403886142701,
+        "weight_QD": 0.003421906985927806,
+        "peak_xyz_nm": [
+          -5.421500000000002,
+          3.3884375,
+          15.002007376666667
+        ]
+      },
+      "selected": {
+        "e1_largest_QD_hole": {
+          "e": 1,
+          "h": 143,
+          "E_eV": 2.179701716168,
+          "delta_from_TRPL_eV": -0.15912180926157093,
+          "mx2": 1.1613664027998753e-10,
+          "my2": 1.1613664131025494e-10,
+          "mz2": 3.4062562119340645e-11,
+          "inplane_M2": 1.1613664079512124e-10,
+          "e_above_ground_eV": 0.0,
+          "h_above_hole_ground_eV": 0.08719482672400003,
+          "e_core": 0.985849212060463,
+          "h_core": 0.45740276029665167,
+          "h_boundary_strip": 0.13268917277763811,
+          "h_QD_and_underlying_WL": 0.8912470089540787,
+          "h_eV": -0.724894058054,
+          "h_QD_fraction": 0.003421906985927806,
+          "h_WL_fraction": 0.898403886142701,
+          "Coulomb_direct_eV": [
+            0.016327238843108605,
+            0.016339744350154745
+          ],
+          "estimated_optical_eV": 2.1633619718178454
+        }
+      },
+      "windows": {
+        "10meV": {
+          "tested_pairs": 0,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        },
+        "25meV": {
+          "tested_pairs": 0,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        },
+        "50meV": {
+          "tested_pairs": 32,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        }
+      }
+    },
+    {
+      "case": "1541_xyp75",
+      "valence_span_eV": [
+        -0.724349922651,
+        -0.635846875358
+      ],
+      "e1_for_measured_eV": -0.8848417517175711,
+      "number_electrons": 6,
+      "number_valence": 144,
+      "ground_gap_eV": 2.08982864907,
+      "max_transition_eV": 2.2674248563740003,
+      "electron_ground_change_eV": -0.0008369115510000746,
+      "valence_ground_change_eV": 0.0020156720259999483,
+      "baseline_ground_change_eV": -0.002852583576999912,
+      "potential_max_change_V": 0.0,
+      "bandedges_max_change_eV": 0.0,
+      "strongest_QD_localization": {
+        "eV": -0.705960294105,
+        "near_QD_prob": 0.8927707302853952,
+        "average_z_nm": 15.01161083559502,
+        "index": 109,
+        "norm": 1.0000000000000002,
+        "weight_GaN": 1.8289564734916805e-08,
+        "weight_AlGaN": 0.10722925142504007,
+        "weight_WL": 0.8872470250360021,
+        "weight_QD": 0.005523705249393046,
+        "peak_xyz_nm": [
+          -1.355375,
+          -2.0330625,
+          15.002007376666667
+        ]
+      },
+      "selected": {
+        "e1_largest_QD_hole": {
+          "e": 1,
+          "h": 109,
+          "E_eV": 2.159942067817,
+          "delta_from_TRPL_eV": -0.17888145761257102,
+          "mx2": 1.6055457238314099e-09,
+          "my2": 1.6055457224588246e-09,
+          "mz2": 1.0578916546533815e-09,
+          "inplane_M2": 1.6055457231451174e-09,
+          "e_above_ground_eV": 0.0,
+          "h_above_hole_ground_eV": 0.07011341874700006,
+          "e_core": 0.9751658363829513,
+          "h_core": 0.6390249490454086,
+          "h_boundary_strip": 0.25401148490369435,
+          "h_QD_and_underlying_WL": 0.8927707302853952,
+          "h_eV": -0.705960294105,
+          "h_QD_fraction": 0.005523705249393046,
+          "h_WL_fraction": 0.8872470250360021,
+          "Coulomb_direct_eV": [
+            0.01857188684561536,
+            0.018620776033362013
+          ],
+          "estimated_optical_eV": 2.141321291783638
+        }
+      },
+      "windows": {
+        "10meV": {
+          "tested_pairs": 0,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        },
+        "25meV": {
+          "tested_pairs": 0,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        },
+        "50meV": {
+          "tested_pairs": 0,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        }
+      }
+    },
+    {
+      "case": "1541_xyp45",
+      "valence_span_eV": [
+        -0.81411521583,
+        -0.616916793707
+      ],
+      "e1_for_measured_eV": -0.9054117349645712,
+      "number_electrons": 6,
+      "number_valence": 240,
+      "ground_gap_eV": 2.050328584172,
+      "max_transition_eV": 2.3845104727799997,
+      "electron_ground_change_eV": -0.021406894798000176,
+      "valence_ground_change_eV": 0.020945753676999912,
+      "baseline_ground_change_eV": -0.04235264847500009,
+      "potential_max_change_V": 0.0,
+      "bandedges_max_change_eV": 0.0,
+      "strongest_QD_localization": {
+        "eV": -0.801886430174,
+        "near_QD_prob": 0.9177168744949896,
+        "average_z_nm": 15.497949700203252,
+        "index": 207,
+        "norm": 1.0000000000000024,
+        "weight_GaN": 1.6779614637498837e-11,
+        "weight_AlGaN": 0.08228312548823302,
+        "weight_WL": 0.8495625414558444,
+        "weight_QD": 0.06815433303914306,
+        "peak_xyz_nm": [
+          -4.066125000000001,
+          -4.066125000000001,
+          15.63534071
+        ]
+      },
+      "selected": {
+        "all_5meV_peak_max": {
+          "e": 5,
+          "h": 166,
+          "E_eV": 2.342680073625,
+          "delta_from_TRPL_eV": 0.0038565481954289105,
+          "mx2": 5.665920408079014e-06,
+          "my2": 5.665920405083806e-06,
+          "mz2": 5.848714980643455e-06,
+          "inplane_M2": 5.66592040658141e-06,
+          "e_above_ground_eV": 0.12864433574300005,
+          "h_above_hole_ground_eV": 0.16370715371,
+          "e_core": 1.000000000000001,
+          "h_core": 0.9999999999999991,
+          "h_boundary_strip": 0.527159963327416,
+          "h_QD_and_underlying_WL": 0.8326064600226313,
+          "h_eV": -0.780623947417,
+          "h_QD_fraction": 0.03593130720195477,
+          "h_WL_fraction": 0.7966751528206772,
+          "Coulomb_direct_eV": [
+            0.02066764928361182,
+            0.020787730669640576
+          ],
+          "estimated_optical_eV": 2.3218923429553593
+        },
+        "all_peak_max": {
+          "e": 6,
+          "h": 107,
+          "E_eV": 2.321809877108,
+          "delta_from_TRPL_eV": -0.01701364832157104,
+          "mx2": 7.995113949899174e-06,
+          "my2": 7.99511395065634e-06,
+          "mz2": 1.0317134807502814e-22,
+          "inplane_M2": 7.995113950277757e-06,
+          "e_above_ground_eV": 0.13698346648500004,
+          "h_above_hole_ground_eV": 0.13449782645099995,
+          "e_core": 0.9999999999999991,
+          "h_core": 0.9999999999999991,
+          "h_boundary_strip": 0.39638166899993466,
+          "h_QD_and_underlying_WL": 0.8395502590287267,
+          "h_eV": -0.751414620158,
+          "h_QD_fraction": 0.04147897996665964,
+          "h_WL_fraction": 0.7980712790620679,
+          "Coulomb_direct_eV": [
+            0.021342153792782034,
+            0.021401854524487406
+          ],
+          "estimated_optical_eV": 2.3004080225835124
+        },
+        "e1_largest_QD_hole": {
+          "e": 1,
+          "h": 207,
+          "E_eV": 2.2352982206389997,
+          "delta_from_TRPL_eV": -0.10352530479057132,
+          "mx2": 3.984569011523355e-09,
+          "my2": 3.984569014055246e-09,
+          "mz2": 3.529185414884562e-07,
+          "inplane_M2": 3.9845690127893005e-09,
+          "e_above_ground_eV": 0.0,
+          "h_above_hole_ground_eV": 0.18496963646699993,
+          "e_core": 1.0000000000000009,
+          "h_core": 1.0000000000000024,
+          "h_boundary_strip": 0.3658398200149656,
+          "h_QD_and_underlying_WL": 0.9177168744949896,
+          "h_eV": -0.801886430174,
+          "h_QD_fraction": 0.06815433303914306,
+          "h_WL_fraction": 0.8495625414558444,
+          "Coulomb_direct_eV": [
+            0.02256786971766647,
+            0.022676866235882345
+          ],
+          "estimated_optical_eV": 2.2126213544031175
+        }
+      },
+      "windows": {
+        "10meV": {
+          "tested_pairs": 82,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        },
+        "25meV": {
+          "tested_pairs": 230,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        },
+        "50meV": {
+          "tested_pairs": 432,
+          "e1_pairs": 0,
+          "sum_M2_inplane_e1": 0.0,
+          "max_M2_inplane_e1": null
+        }
+      }
+    }
+  ],
+  "notes": "Square walls at the displayed numerical quantum domain only, with unchanged physical structure, same z limits and same device grid. Optical matrix elements from the reused spinor/Kane model. Positions and transition strengths may depend on artificial confinement. Comparison windows are inspection ranges, not error bars. For Coulomb magnitude use frozen nextnano electron and hole densities, static effective permittivity and two interpolation meshes. No alignment, spectral smoothing, probability clipping, normalization of spectra, or fit. The logarithmic plot floors visual intensity at 1e-23 only; original numerical values are preserved."
+}

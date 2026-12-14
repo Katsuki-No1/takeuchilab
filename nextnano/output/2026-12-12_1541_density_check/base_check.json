@@ -1,0 +1,55 @@
+{
+  "case": "1541_Al10_zFine.25K",
+  "source": "25 K, kp6 state 1",
+  "source_sha256": {
+    "nextnano/output/2026-12-12_1541_density_check/1541_Al10_zFine.25K/Structure/materials.fld": "e55b5edd41873ddde2e0ed3183d827f2d16860078c5381e145d18f7bdc5c79ca",
+    "nextnano/output/2026-12-12_1541_density_check/1541_Al10_zFine.25K/Structure/material_indices.txt": "9a297069419ffc69b90374ba84652aa0c6b1298bb1593110171e261f99c997b4",
+    "nextnano/output/2026-12-12_1541_density_check/1541_Al10_zFine.25K/bias_00000/Quantum/active/kp6/probability_k00000_0001.fld": "50bf6e540aff7243dc3fbfd5641576d4d0796a40b9a1a6616153435ecd250cd8",
+    "nextnano/input/2026-12-12_1541_density_check/1541_Al10_zFine.25K.nnp": "e1145ee77ac78a8cb52b75098845a2715062e04ac73046332a9dd4e0f682fa26",
+    "nextnano/input/2026-12-12_1541_density_check/variants.json": "38e5dd36f32c757c768f96cd75598f2f02aefbe310dce1b2197861e234f3d46d",
+    "nextnano/output/2026-12-12_1541_density_check/audit.json": "338c7a0103793df107a28922b392cb4cdaf801695a463af4f598ef2529bdb5c2",
+    "nextnano/output/2026-12-12_1541_density_check/base_check.py": "19f243fd4d1bbe17d2ed51b52a8e60645730adfaabdd081db6a875c5ac077bdd"
+  },
+  "labels": {
+    "no_material_defined": -1,
+    "GaN": 280,
+    "WL_In15": 396,
+    "QD_In18p85": 397,
+    "Barrier_Al10": 398
+  },
+  "norm": 1.000000000000092,
+  "WL_lower_z_nm": 14.685340705326245,
+  "WL_upper_z_nm": 16.585340705326246,
+  "footprint_radius_nm": 10.843,
+  "total_WL": 0.8840538537826854,
+  "WL_under_QD": 0.8839368212563767,
+  "WL_outside": 0.00011703252630876618,
+  "under_given_WL": 0.9998676183291234,
+  "min_max_cell_rule_given_WL": [
+    0.9997824302386977,
+    0.9999680141481949
+  ],
+  "WL_fraction_within_5nm": 0.8891310655484401,
+  "material_probabilities": {
+    "Barrier_Al10": 0.11396650513709633,
+    "GaN": 5.845287726917509e-07,
+    "QD_In18p85": 0.0019790565514456325,
+    "WL_In15": 0.8840538537826855
+  },
+  "schematic_only": {
+    "outer_height_nm": 6.705,
+    "t_nm": 1.9,
+    "above_plane_nm": 4.805,
+    "diameter_nm": 21.686,
+    "base_z": 0,
+    "plot_xlim_nm": [
+      -19,
+      19
+    ],
+    "plot_ylim_nm": [
+      -1.5,
+      8.3
+    ]
+  },
+  "alt_QD_outline": "Only a schematic, no state recalculation for this alternative."
+}

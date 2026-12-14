@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source_sha256": "ae6923f8f8f24072c36ce0860103223b9f383117724c6d1e8a6daf3185a0a273",
+  "checks": [
+    "Direct binary decoding equals saved raw image",
+    "Exact valley-inclusive trace sum and spectrum masks",
+    "No excluded rows in fit",
+    "Independent least_squares from different initial guess agrees in tau within 0.002 ns",
+    "All 9 prediction/residual identities",
+    "Workbook row counts and figure sizes"
+  ],
+  "independent_tau_ns": 131.1104203691368
+}

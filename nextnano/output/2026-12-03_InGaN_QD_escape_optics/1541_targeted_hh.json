@@ -1,0 +1,160 @@
+{
+  "sample": "1541",
+  "parent_result": "nextnano/output/2026-12-03_InGaN_QD_preliminary/1541_QD_center",
+  "vdot_sampled_max_eV": -0.7891835359195895,
+  "vwl_sampled_max_eV": -0.5070545577294432,
+  "dot_only_reference_valence_eV": -1.022327851694677,
+  "central_box_nm": {
+    "x": [
+      -14.343,
+      14.343
+    ],
+    "y": [
+      -14.343,
+      14.343
+    ],
+    "z": [
+      11.885340705326247,
+      24.190340705326246
+    ]
+  },
+  "dofs_connected_box": 59976,
+  "dofs_dot_only": 7256,
+  "targeted_states": [
+    {
+      "hole_energies_eV": 1.0174993243574495,
+      "valence_reference_eV": -1.0174993243574495,
+      "weight_QD": 0.007419189378299965,
+      "weight_WL": 0.36352761243403386,
+      "residual": 6.284610288937071e-15
+    },
+    {
+      "hole_energies_eV": 1.0191966488185382,
+      "valence_reference_eV": -1.0191966488185382,
+      "weight_QD": 5.8764119444384974e-05,
+      "weight_WL": 0.7417162523462735,
+      "residual": 2.3824691480315387e-14
+    },
+    {
+      "hole_energies_eV": 1.0195739172309373,
+      "valence_reference_eV": -1.0195739172309373,
+      "weight_QD": 5.5573571299789714e-05,
+      "weight_WL": 0.7420324330821679,
+      "residual": 2.4305975443675844e-14
+    },
+    {
+      "hole_energies_eV": 1.0199523133387163,
+      "valence_reference_eV": -1.0199523133387163,
+      "weight_QD": 7.59290311014266e-05,
+      "weight_WL": 0.7502702866302262,
+      "residual": 7.607802097355418e-15
+    },
+    {
+      "hole_energies_eV": 1.0199523133426907,
+      "valence_reference_eV": -1.0199523133426907,
+      "weight_QD": 7.592903213047041e-05,
+      "weight_WL": 0.7502702866383264,
+      "residual": 1.765219683843837e-14
+    },
+    {
+      "hole_energies_eV": 1.0215938047142585,
+      "valence_reference_eV": -1.0215938047142585,
+      "weight_QD": 4.583648798921932e-05,
+      "weight_WL": 0.7402078008139283,
+      "residual": 1.2480458306952366e-14
+    },
+    {
+      "hole_energies_eV": 1.021801908753427,
+      "valence_reference_eV": -1.021801908753427,
+      "weight_QD": 0.0011820729079683704,
+      "weight_WL": 0.7035646365338032,
+      "residual": 6.403464698637702e-15
+    },
+    {
+      "hole_energies_eV": 1.022381882615653,
+      "valence_reference_eV": -1.022381882615653,
+      "weight_QD": 0.011382998383605819,
+      "weight_WL": 0.4147785816170463,
+      "residual": 5.9120810489643166e-15
+    },
+    {
+      "hole_energies_eV": 1.0227695275520519,
+      "valence_reference_eV": -1.0227695275520519,
+      "weight_QD": 0.01211530989300467,
+      "weight_WL": 0.38995707838988836,
+      "residual": 8.788378625480824e-15
+    },
+    {
+      "hole_energies_eV": 1.0242593710322851,
+      "valence_reference_eV": -1.0242593710322851,
+      "weight_QD": 0.2277478227057968,
+      "weight_WL": 0.3201215632778008,
+      "residual": 5.7374929589250275e-15
+    },
+    {
+      "hole_energies_eV": 1.0247741587839339,
+      "valence_reference_eV": -1.0247741587839339,
+      "weight_QD": 0.0099601189713742,
+      "weight_WL": 0.3971102610078739,
+      "residual": 8.361871118859682e-15
+    },
+    {
+      "hole_energies_eV": 1.0253769938109327,
+      "valence_reference_eV": -1.0253769938109327,
+      "weight_QD": 0.14543398174025532,
+      "weight_WL": 0.32532984790746144,
+      "residual": 2.0530183042341403e-14
+    },
+    {
+      "hole_energies_eV": 1.0253769938331605,
+      "valence_reference_eV": -1.0253769938331605,
+      "weight_QD": 0.1454339817427943,
+      "weight_WL": 0.32532984819405664,
+      "residual": 1.598396342296598e-14
+    },
+    {
+      "hole_energies_eV": 1.0266426074586161,
+      "valence_reference_eV": -1.0266426074586161,
+      "weight_QD": 0.1293288911167242,
+      "weight_WL": 0.31586016330088534,
+      "residual": 1.8603010310608675e-13
+    },
+    {
+      "hole_energies_eV": 1.0266426074645323,
+      "valence_reference_eV": -1.0266426074645323,
+      "weight_QD": 0.12932889114089924,
+      "weight_WL": 0.3158601637082018,
+      "residual": 5.166402643280311e-13
+    },
+    {
+      "hole_energies_eV": 1.0268718837661706,
+      "valence_reference_eV": -1.0268718837661706,
+      "weight_QD": 0.016067590950414153,
+      "weight_WL": 0.3936389729827704,
+      "residual": 2.175504466377846e-14
+    }
+  ],
+  "HH_effective_masses_mc_mt_over_m0": {
+    "GaN": [
+      1.8867924528301878,
+      0.25641025641025644
+    ],
+    "WL_In20": [
+      1.8115942028985492,
+      0.2324500232450023
+    ],
+    "QD_In25": [
+      1.79372197309417,
+      0.2271436683702442
+    ],
+    "Barrier_Al10": [
+      1.980198019801977,
+      0.2727024815925825
+    ],
+    "Barrier_Al20": [
+      2.0833333333333317,
+      0.29120559114735
+    ]
+  },
+  "method": "Scalar HH Hamiltonian with U_h=-max(HH,LH,SO) on stored nextnano field. Applied on the box of the previous 6-band solve using a finite-volume grid. Diagonal symmetric form using cell-volume factors, series mass interface flux, hard wall at exterior. First solve masked dot volume with artificial hard wall to find only an energy to target; remove the artificial wall, solve closest 16 eigenstates in the connected box and classify by QD/WL integration. No refit or change of nextnano material values. This diagnostic omits valence mixing and is not a substitute for a 6-band QD hole state."
+}

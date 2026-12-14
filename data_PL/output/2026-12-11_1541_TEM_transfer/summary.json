@@ -1,0 +1,3271 @@
+{
+  "model_settings": {
+    "attempt_ns": 1000.0,
+    "capture_ns": 0.1,
+    "wl_loss_ns": 0.1,
+    "sigma_eV": 0.06
+  },
+  "band_nm": [
+    [
+      505,
+      525
+    ],
+    [
+      545,
+      575
+    ]
+  ],
+  "TEM_counts_10nm_5nm": [
+    [
+      5,
+      7,
+      5,
+      9
+    ],
+    [
+      5,
+      3,
+      5,
+      0
+    ]
+  ],
+  "band_weights": [
+    [
+      0.34049653601133834,
+      0.4460386356594343,
+      0.27550865427580884,
+      0.016935810844829535
+    ],
+    [
+      0.0004254967029366324,
+      0.0712607450283984,
+      0.18192998797287607,
+      0.6538216766199331
+    ]
+  ],
+  "TEM_rows": [
+    {
+      "line": 4,
+      "label": "QD_3",
+      "image": "Camera 630 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 12.726,
+      "h_nm": 4.026,
+      "V_proxy_nm3": 341.39427241431935,
+      "bin": 1
+    },
+    {
+      "line": 13,
+      "label": "QD_6",
+      "image": "Camera 630 kx Ceta 0003_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 10.932,
+      "h_nm": 5.6,
+      "V_proxy_nm3": 350.41758751908986,
+      "bin": 1
+    },
+    {
+      "line": 10,
+      "label": "QD_3",
+      "image": "Camera 630 kx Ceta 0003_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 13.332,
+      "h_nm": 4.0,
+      "V_proxy_nm3": 372.2624434340743,
+      "bin": 1
+    },
+    {
+      "line": 11,
+      "label": "QD_4",
+      "image": "Camera 630 kx Ceta 0003_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 15.732,
+      "h_nm": 3.466,
+      "V_proxy_nm3": 449.1537770883111,
+      "bin": 1
+    },
+    {
+      "line": 34,
+      "label": "QD_1",
+      "image": "Camera 820 kx Ceta_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 16.619,
+      "h_nm": 3.263,
+      "V_proxy_nm3": 471.87337322318473,
+      "bin": 1
+    },
+    {
+      "line": 40,
+      "label": "QD_1",
+      "image": "Camera 820 kx Ceta 0002_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 16.0,
+      "h_nm": 3.889,
+      "V_proxy_nm3": 521.2865634052567,
+      "bin": 1
+    },
+    {
+      "line": 38,
+      "label": "QD_5",
+      "image": "Camera 820 kx Ceta_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 14.886,
+      "h_nm": 4.588,
+      "V_proxy_nm3": 532.3264685224491,
+      "bin": 1
+    },
+    {
+      "line": 45,
+      "label": "QD_1",
+      "image": "Camera 820 kx Ceta 0001_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 16.997,
+      "h_nm": 3.799,
+      "V_proxy_nm3": 574.6619797399228,
+      "bin": 1
+    },
+    {
+      "line": 17,
+      "label": "QD_3",
+      "image": "Camera 630 kx Ceta 0002_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 17.333,
+      "h_nm": 4.133,
+      "V_proxy_nm3": 650.1469082658097,
+      "bin": 1
+    },
+    {
+      "line": 37,
+      "label": "QD_4",
+      "image": "Camera 820 kx Ceta_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 16.211,
+      "h_nm": 4.792,
+      "V_proxy_nm3": 659.3788963170276,
+      "bin": 1
+    },
+    {
+      "line": 36,
+      "label": "QD_3",
+      "image": "Camera 820 kx Ceta_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 17.231,
+      "h_nm": 4.384,
+      "V_proxy_nm3": 681.538089726206,
+      "bin": 2
+    },
+    {
+      "line": 2,
+      "label": "QD_1",
+      "image": "Camera 630 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 18.18,
+      "h_nm": 4.026,
+      "V_proxy_nm3": 696.7230049271822,
+      "bin": 2
+    },
+    {
+      "line": 12,
+      "label": "QD_5",
+      "image": "Camera 630 kx Ceta 0003_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 17.732,
+      "h_nm": 4.266,
+      "V_proxy_nm3": 702.3198102459191,
+      "bin": 2
+    },
+    {
+      "line": 47,
+      "label": "QD_3",
+      "image": "Camera 820 kx Ceta 0001_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 19.196,
+      "h_nm": 3.699,
+      "V_proxy_nm3": 713.6814950599179,
+      "bin": 2
+    },
+    {
+      "line": 30,
+      "label": "QD_5",
+      "image": "Camera 500 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 18.065,
+      "h_nm": 4.839,
+      "V_proxy_nm3": 826.8565598698732,
+      "bin": 2
+    },
+    {
+      "line": 46,
+      "label": "QD_2",
+      "image": "Camera 820 kx Ceta 0001_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 21.596,
+      "h_nm": 3.799,
+      "V_proxy_nm3": 927.7149461834852,
+      "bin": 2
+    },
+    {
+      "line": 18,
+      "label": "QD_4",
+      "image": "Camera 630 kx Ceta 0002_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 21.467,
+      "h_nm": 4.533,
+      "V_proxy_nm3": 1093.772635885003,
+      "bin": 2
+    },
+    {
+      "line": 21,
+      "label": "QD_2",
+      "image": "Camera 630 kx Ceta 0001_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 21.045,
+      "h_nm": 4.867,
+      "V_proxy_nm3": 1128.6462130336265,
+      "bin": 2
+    },
+    {
+      "line": 24,
+      "label": "QD_5",
+      "image": "Camera 630 kx Ceta 0001_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 22.624,
+      "h_nm": 4.341,
+      "V_proxy_nm3": 1163.394998426718,
+      "bin": 2
+    },
+    {
+      "line": 23,
+      "label": "QD_4",
+      "image": "Camera 630 kx Ceta 0001_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 19.204,
+      "h_nm": 6.051,
+      "V_proxy_nm3": 1168.4474088915047,
+      "bin": 2
+    },
+    {
+      "line": 6,
+      "label": "QD_5",
+      "image": "Camera 630 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 21.686,
+      "h_nm": 4.805,
+      "V_proxy_nm3": 1183.180275921043,
+      "bin": 3
+    },
+    {
+      "line": 22,
+      "label": "QD_3",
+      "image": "Camera 630 kx Ceta 0001_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 22.755,
+      "h_nm": 4.472,
+      "V_proxy_nm3": 1212.4228057345601,
+      "bin": 3
+    },
+    {
+      "line": 48,
+      "label": "QD_4",
+      "image": "Camera 820 kx Ceta 0001_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 21.796,
+      "h_nm": 4.999,
+      "V_proxy_nm3": 1243.4701305573915,
+      "bin": 3
+    },
+    {
+      "line": 43,
+      "label": "QD_4",
+      "image": "Camera 820 kx Ceta 0002_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 23.556,
+      "h_nm": 4.333,
+      "V_proxy_nm3": 1258.8975914390119,
+      "bin": 3
+    },
+    {
+      "line": 35,
+      "label": "QD_2",
+      "image": "Camera 820 kx Ceta_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 21.921,
+      "h_nm": 5.098,
+      "V_proxy_nm3": 1282.6825236186817,
+      "bin": 3
+    },
+    {
+      "line": 41,
+      "label": "QD_2",
+      "image": "Camera 820 kx Ceta 0002_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 23.778,
+      "h_nm": 4.333,
+      "V_proxy_nm3": 1282.737988936494,
+      "bin": 3
+    },
+    {
+      "line": 5,
+      "label": "QD_4",
+      "image": "Camera 630 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 24.284,
+      "h_nm": 4.675,
+      "V_proxy_nm3": 1443.512955175267,
+      "bin": 3
+    },
+    {
+      "line": 16,
+      "label": "QD_2",
+      "image": "Camera 630 kx Ceta 0002_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 22.533,
+      "h_nm": 5.733,
+      "V_proxy_nm3": 1524.118018625979,
+      "bin": 3
+    },
+    {
+      "line": 27,
+      "label": "QD_2",
+      "image": "Camera 500 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 22.258,
+      "h_nm": 5.968,
+      "V_proxy_nm3": 1548.1025034017946,
+      "bin": 3
+    },
+    {
+      "line": 42,
+      "label": "QD_3",
+      "image": "Camera 820 kx Ceta 0002_BM-Ceta.tif",
+      "group": "5nm",
+      "D_nm": 30.0,
+      "h_nm": 3.667,
+      "V_proxy_nm3": 1728.0330391070656,
+      "bin": 3
+    },
+    {
+      "line": 28,
+      "label": "QD_3",
+      "image": "Camera 500 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 27.097,
+      "h_nm": 5.0,
+      "V_proxy_nm3": 1922.2552216931172,
+      "bin": 4
+    },
+    {
+      "line": 26,
+      "label": "QD_1",
+      "image": "Camera 500 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 24.516,
+      "h_nm": 6.129,
+      "V_proxy_nm3": 1928.8012064743227,
+      "bin": 4
+    },
+    {
+      "line": 31,
+      "label": "QD_6",
+      "image": "Camera 500 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 25.968,
+      "h_nm": 6.774,
+      "V_proxy_nm3": 2391.777739684823,
+      "bin": 4
+    },
+    {
+      "line": 3,
+      "label": "QD_2",
+      "image": "Camera 630 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 31.945,
+      "h_nm": 4.935,
+      "V_proxy_nm3": 2636.8872739876656,
+      "bin": 4
+    },
+    {
+      "line": 29,
+      "label": "QD_4",
+      "image": "Camera 500 kx Ceta_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 31.613,
+      "h_nm": 5.484,
+      "V_proxy_nm3": 2869.640487190482,
+      "bin": 4
+    },
+    {
+      "line": 15,
+      "label": "QD_1",
+      "image": "Camera 630 kx Ceta 0002_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 29.733,
+      "h_nm": 6.667,
+      "V_proxy_nm3": 3086.075445967481,
+      "bin": 4
+    },
+    {
+      "line": 9,
+      "label": "QD_2",
+      "image": "Camera 630 kx Ceta 0003_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 30.131,
+      "h_nm": 6.666,
+      "V_proxy_nm3": 3168.772223708469,
+      "bin": 4
+    },
+    {
+      "line": 20,
+      "label": "QD_1",
+      "image": "Camera 630 kx Ceta 0001_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 36.04,
+      "h_nm": 5.787,
+      "V_proxy_nm3": 3935.6971227612307,
+      "bin": 4
+    },
+    {
+      "line": 8,
+      "label": "QD_1",
+      "image": "Camera 630 kx Ceta 0003_BM-Ceta.tif",
+      "group": "10nm",
+      "D_nm": 39.463,
+      "h_nm": 5.733,
+      "V_proxy_nm3": 4674.775497611531,
+      "bin": 4
+    }
+  ],
+  "CWPL_source": {
+    "path": "data_PL/2026/CWPL/AlGaN_temperature/1541_CWPL_Arrhenius_Summary_2026.xlsx",
+    "sha256": "569b3376bae1e5cf52e6093f966a5ee723ee22e59658e2aec181ed0e0a6e9b30",
+    "sheet": "1541_CWPL_Arrhenius_Summary_202",
+    "rows": [
+      17,
+      28
+    ],
+    "columns": [
+      "B",
+      "D",
+      "E",
+      "F",
+      "G"
+    ],
+    "excitation": "He-Cd laser (325 nm) / 5 mW / チョッパー周波数 1.9 kHz / スリット幅 0.25 mm",
+    "measurement_date": "2026年10月15日 (今年の卒論用本番データ)",
+    "archived_arrhenius": [
+      10,
+      2.53,
+      61.5,
+      347.9,
+      42557.6
+    ]
+  },
+  "TRPL_source": {
+    "15": {
+      "single": {
+        "offset": 9587.611464029509,
+        "amp_slow": 9098.75463404934,
+        "slow_ns_inv": 0.007425519880805724,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 9153.52542390567,
+        "amp_slow": 8515.982101303613,
+        "slow_ns_inv": 0.005977178587896719,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 1538.5319098105515,
+        "fast_ns_inv": 0.03776071383508847
+      },
+      "single_score": {
+        "RMSE": 292.21200426868626,
+        "NRMSE_by_observed_range": 0.031136068648766484,
+        "R2": 0.9845040582238501
+      },
+      "two_score": {
+        "RMSE": 276.07729529980224,
+        "NRMSE_by_observed_range": 0.02941686684068089,
+        "R2": 0.9861680550157169
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 307.5752918899814,
+          "NRMSE_by_observed_range": 0.04192112469537494,
+          "R2": 0.9756474957312776
+        },
+        {
+          "RMSE": 339.19033164228216,
+          "NRMSE_by_observed_range": 0.046230111986134005,
+          "R2": 0.9703839136568694
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 9677.329710911461,
+              "amp_slow": 9489.211964777693,
+              "slow_ns_inv": 0.007758485807106772,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 308.957072890593,
+              "NRMSE_by_observed_range": 0.0298855748588296,
+              "R2": 0.9841528412189261
+            }
+          },
+          {
+            "parameters": {
+              "offset": 9306.09516649774,
+              "amp_slow": 9030.870781284335,
+              "slow_ns_inv": 0.0064770458677386004,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1872.5230269456779,
+              "fast_ns_inv": 0.07118266115984166
+            },
+            "score": {
+              "RMSE": 275.89230966499014,
+              "NRMSE_by_observed_range": 0.026687203488583756,
+              "R2": 0.9873632813717553
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 9472.609711235047,
+              "amp_slow": 8349.0181523003,
+              "slow_ns_inv": 0.007025536716709333,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 285.35621591532066,
+              "NRMSE_by_observed_range": 0.03226916384884179,
+              "R2": 0.9822606261302491
+            }
+          },
+          {
+            "parameters": {
+              "offset": 9369.256375094563,
+              "amp_slow": 8282.380878476546,
+              "slow_ns_inv": 0.006688147696801214,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "amp_fast": 1154.3848913166103,
+              "fast_ns_inv": 0.25668814769672266
+            },
+            "score": {
+              "RMSE": 276.8655397485152,
+              "NRMSE_by_observed_range": 0.03130900596500089,
+              "R2": 0.9833005787102573
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 9637.211001721053,
+              "amp_slow": 9061.51679233338,
+              "slow_ns_inv": 0.007514002231890932,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 295.3554039934793,
+              "NRMSE_by_observed_range": 0.03161586426819377,
+              "R2": 0.9837067394122472
+            }
+          },
+          {
+            "parameters": {
+              "offset": 6117.787594172616,
+              "amp_slow": 8827.994603437166,
+              "slow_ns_inv": 0.002335676309166374,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 4152.33782651903,
+              "fast_ns_inv": 0.017412822516886438
+            },
+            "score": {
+              "RMSE": 272.14176044434913,
+              "NRMSE_by_observed_range": 0.029130995551738075,
+              "R2": 0.9861672496029398
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 9450.032945593433,
+              "amp_slow": 9182.050452596312,
+              "slow_ns_inv": 0.007144003928333881,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 288.57426623351864,
+              "NRMSE_by_observed_range": 0.029202010345426698,
+              "R2": 0.9852248878452903
+            }
+          },
+          {
+            "parameters": {
+              "offset": 9039.879083137681,
+              "amp_slow": 8405.580530501358,
+              "slow_ns_inv": 0.0056830986889043035,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1738.914115092231,
+              "fast_ns_inv": 0.03291732441877146
+            },
+            "score": {
+              "RMSE": 269.82563924436823,
+              "NRMSE_by_observed_range": 0.027304760093539465,
+              "R2": 0.9870823945538746
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        161.91705830022755,
+        164.92047203731119,
+        156.8210094155886
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_15K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "97f49a1eea8aead257c791e325db51f2f336dbad5856f074d6bc676f346ed182",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.25[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,12:20:17\n"
+      ],
+      "scalar_background": 88.035390625,
+      "V_reference_mean": 56342.65,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 9542.371953124926
+    },
+    "50": {
+      "single": {
+        "offset": 9153.3592660294,
+        "amp_slow": 9192.22893877221,
+        "slow_ns_inv": 0.007545611089350829,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 8760.273232610642,
+        "amp_slow": 8425.682529549189,
+        "slow_ns_inv": 0.006095333921809386,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 1508.1823002633043,
+        "fast_ns_inv": 0.02826452886722988
+      },
+      "single_score": {
+        "RMSE": 265.4999267404583,
+        "NRMSE_by_observed_range": 0.027882790037854138,
+        "R2": 0.9874500863081567
+      },
+      "two_score": {
+        "RMSE": 255.1737351743171,
+        "NRMSE_by_observed_range": 0.026798333876738745,
+        "R2": 0.9884073194247692
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 287.1142447094396,
+          "NRMSE_by_observed_range": 0.037718634354890486,
+          "R2": 0.9792261116168112
+        },
+        {
+          "RMSE": 335.32267137406023,
+          "NRMSE_by_observed_range": 0.04405184857777782,
+          "R2": 0.9716642867556156
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 9226.726645513825,
+              "amp_slow": 9578.438309496709,
+              "slow_ns_inv": 0.007824156680542305,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 279.2493332629693,
+              "NRMSE_by_observed_range": 0.02744734944593652,
+              "R2": 0.9872594282095802
+            }
+          },
+          {
+            "parameters": {
+              "offset": 8989.074484595021,
+              "amp_slow": 9254.124442901428,
+              "slow_ns_inv": 0.006952201760953126,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1480.8022202235675,
+              "fast_ns_inv": 0.08845618195819524
+            },
+            "score": {
+              "RMSE": 256.90005136221816,
+              "NRMSE_by_observed_range": 0.025250643931807343,
+              "R2": 0.9892171637047116
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 9074.12380755555,
+              "amp_slow": 8440.914699115958,
+              "slow_ns_inv": 0.007258789584738222,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 260.6148613746106,
+              "NRMSE_by_observed_range": 0.031103337077765723,
+              "R2": 0.9855617099289619
+            }
+          },
+          {
+            "parameters": {
+              "offset": 8728.370250848046,
+              "amp_slow": 7696.496201438035,
+              "slow_ns_inv": 0.005922958318311105,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1291.5478378378389,
+              "fast_ns_inv": 0.022277345437524063
+            },
+            "score": {
+              "RMSE": 256.2537680173018,
+              "NRMSE_by_observed_range": 0.030582858099688557,
+              "R2": 0.9860408836205116
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 9159.96196839691,
+              "amp_slow": 9185.00327622546,
+              "slow_ns_inv": 0.007552216801176129,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 267.0535176819763,
+              "NRMSE_by_observed_range": 0.028534407274491382,
+              "R2": 0.9870078194908509
+            }
+          },
+          {
+            "parameters": {
+              "offset": 5256.357818288992,
+              "amp_slow": 8661.176369824234,
+              "slow_ns_inv": 0.0020045259451087834,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 4742.78050635646,
+              "fast_ns_inv": 0.014951925983207172
+            },
+            "score": {
+              "RMSE": 248.86275415341134,
+              "NRMSE_by_observed_range": 0.02659074197600178,
+              "R2": 0.9887175024927297
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 9035.491374433854,
+              "amp_slow": 9263.55673559072,
+              "slow_ns_inv": 0.007301923976000395,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 273.25753815807036,
+              "NRMSE_by_observed_range": 0.02680835261042476,
+              "R2": 0.9869647827480847
+            }
+          },
+          {
+            "parameters": {
+              "offset": 8670.44046673922,
+              "amp_slow": 8301.666777322796,
+              "slow_ns_inv": 0.0058426409219055645,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1716.7426055428955,
+              "fast_ns_inv": 0.025929519849682607
+            },
+            "score": {
+              "RMSE": 261.02106766430813,
+              "NRMSE_by_observed_range": 0.02560787478311565,
+              "R2": 0.9881060777684408
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        159.64286601535457,
+        152.82350806784206,
+        143.46820535543725
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_50K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "7d3ed7445925d1c357908fafc0da05fe36db5001ac91d019bf32e65d95467fb8",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.25[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,13:53:10\n"
+      ],
+      "scalar_background": 79.19734375,
+      "V_reference_mean": 50686.3,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 9066.776718749974
+    },
+    "75": {
+      "single": {
+        "offset": 8351.424611445675,
+        "amp_slow": 8131.36817300473,
+        "slow_ns_inv": 0.007914018904367394,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 8136.788054939126,
+        "amp_slow": 7849.234006279494,
+        "slow_ns_inv": 0.00698595690409376,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 1379.649262143163,
+        "fast_ns_inv": 0.09561572656375436
+      },
+      "single_score": {
+        "RMSE": 272.87726925955064,
+        "NRMSE_by_observed_range": 0.03155744989702238,
+        "R2": 0.9831886795997045
+      },
+      "two_score": {
+        "RMSE": 253.21601245314574,
+        "NRMSE_by_observed_range": 0.029283683642089452,
+        "R2": 0.9855239713020302
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 297.282678852408,
+          "NRMSE_by_observed_range": 0.045111180402490195,
+          "R2": 0.9709005403969584
+        },
+        {
+          "RMSE": 287.93256194482484,
+          "NRMSE_by_observed_range": 0.04369234627387362,
+          "R2": 0.9727022233992411
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 8446.367519924886,
+              "amp_slow": 8547.789252119772,
+              "slow_ns_inv": 0.008373155491166762,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 297.93355264913134,
+              "NRMSE_by_observed_range": 0.03081327465602785,
+              "R2": 0.9819038226799727
+            }
+          },
+          {
+            "parameters": {
+              "offset": 8141.5255428437795,
+              "amp_slow": 8091.7107897507985,
+              "slow_ns_inv": 0.007006120355399523,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 2183.2575787773712,
+              "fast_ns_inv": 0.10144518468447432
+            },
+            "score": {
+              "RMSE": 252.14990121911845,
+              "NRMSE_by_observed_range": 0.026078177807334794,
+              "R2": 0.9870381910092255
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 8227.003491443878,
+              "amp_slow": 7387.4592139332335,
+              "slow_ns_inv": 0.007365532686152343,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 257.6875972461377,
+              "NRMSE_by_observed_range": 0.03393752103860656,
+              "R2": 0.9816861119507578
+            }
+          },
+          {
+            "parameters": {
+              "offset": 7875.498629303034,
+              "amp_slow": 6655.084691541315,
+              "slow_ns_inv": 0.0058180902884978885,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1289.397185857263,
+              "fast_ns_inv": 0.02260806301229195
+            },
+            "score": {
+              "RMSE": 253.1192363110793,
+              "NRMSE_by_observed_range": 0.03333586676031624,
+              "R2": 0.9823297039413583
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 8393.170877696277,
+              "amp_slow": 8103.074350121939,
+              "slow_ns_inv": 0.008011100948932743,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 274.02104751328415,
+              "NRMSE_by_observed_range": 0.03223018672233427,
+              "R2": 0.9827131385921914
+            }
+          },
+          {
+            "parameters": {
+              "offset": 6717.6950307658,
+              "amp_slow": 7164.0865024362365,
+              "slow_ns_inv": 0.003738215706469572,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 3060.8368324407766,
+              "fast_ns_inv": 0.022451043109700364
+            },
+            "score": {
+              "RMSE": 249.077842112676,
+              "NRMSE_by_observed_range": 0.02929638227625002,
+              "R2": 0.9857170309568457
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 8203.33669033661,
+              "amp_slow": 8215.571407973206,
+              "slow_ns_inv": 0.0075414445689076515,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 273.3925521269643,
+              "NRMSE_by_observed_range": 0.030690677158393145,
+              "R2": 0.9834622792806427
+            }
+          },
+          {
+            "parameters": {
+              "offset": 7852.017228682,
+              "amp_slow": 7504.752490952585,
+              "slow_ns_inv": 0.005997698885254506,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1700.7792984612388,
+              "fast_ns_inv": 0.03968361489719744
+            },
+            "score": {
+              "RMSE": 251.08248180521457,
+              "NRMSE_by_observed_range": 0.028186178918412245,
+              "R2": 0.9860512554570567
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        140.8702100699379,
+        156.88565073171114,
+        137.00558476812347
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_75K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "e0293a55b5c80afa9acb2837eb22ef5f5fc4a3673ae1d85ff102789ef81b04a2",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.19[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,14:24:28\n"
+      ],
+      "scalar_background": 67.094375,
+      "V_reference_mean": 42940.4,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 8191.141874999905
+    },
+    "100": {
+      "single": {
+        "offset": 5886.3708493276845,
+        "amp_slow": 6306.065499536917,
+        "slow_ns_inv": 0.008084921260912122,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 5760.469228651501,
+        "amp_slow": 6140.570199660562,
+        "slow_ns_inv": 0.007345843044598335,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 1434.7228970997617,
+        "fast_ns_inv": 0.1908586325360542
+      },
+      "single_score": {
+        "RMSE": 211.33454448662087,
+        "NRMSE_by_observed_range": 0.02895390388911102,
+        "R2": 0.9832455633257625
+      },
+      "two_score": {
+        "RMSE": 190.01571733388357,
+        "NRMSE_by_observed_range": 0.02603311650005261,
+        "R2": 0.9864553465673005
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 220.97786582822965,
+          "NRMSE_by_observed_range": 0.043278077913871955,
+          "R2": 0.9732550119175044
+        },
+        {
+          "RMSE": 229.51699236572523,
+          "NRMSE_by_observed_range": 0.04495044895529295,
+          "R2": 0.9711480914282347
+        }
+      ],
+      "fit_actual_ns": [
+        492.8717911243439,
+        881.2158703804016
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 5948.973832689245,
+              "amp_slow": 6623.667283855691,
+              "slow_ns_inv": 0.008491734013211431,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 226.2271091462357,
+              "NRMSE_by_observed_range": 0.030179710398377302,
+              "R2": 0.9826039850723535
+            }
+          },
+          {
+            "parameters": {
+              "offset": 5730.4438857144305,
+              "amp_slow": 6275.294193851792,
+              "slow_ns_inv": 0.007173754260201025,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1679.9042319261307,
+              "fast_ns_inv": 0.10652665854071755
+            },
+            "score": {
+              "RMSE": 191.0857351341305,
+              "NRMSE_by_observed_range": 0.02549169358779762,
+              "R2": 0.9875887073871013
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 5777.750319903917,
+              "amp_slow": 5703.276675587483,
+              "slow_ns_inv": 0.007443947796444782,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 191.94816450923074,
+              "NRMSE_by_observed_range": 0.0338473222551986,
+              "R2": 0.9829540507080846
+            }
+          },
+          {
+            "parameters": {
+              "offset": 5494.334507283576,
+              "amp_slow": 4714.8366460435755,
+              "slow_ns_inv": 0.005567554360512991,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1378.808134869561,
+              "fast_ns_inv": 0.016412396091694963
+            },
+            "score": {
+              "RMSE": 189.79243234718115,
+              "NRMSE_by_observed_range": 0.03346718962214453,
+              "R2": 0.9833347801080634
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 5934.331080694081,
+              "amp_slow": 6275.399845764281,
+              "slow_ns_inv": 0.008238889382976625,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 213.37016754612455,
+              "NRMSE_by_observed_range": 0.030026761546035043,
+              "R2": 0.9826041698564919
+            }
+          },
+          {
+            "parameters": {
+              "offset": 5748.92273016676,
+              "amp_slow": 6142.788755059319,
+              "slow_ns_inv": 0.007303501843662324,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1436.9428875806334,
+              "fast_ns_inv": 0.18720519138685038
+            },
+            "score": {
+              "RMSE": 189.5927405133417,
+              "NRMSE_by_observed_range": 0.026680655856085297,
+              "R2": 0.9862652369811942
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 5792.79102072192,
+              "amp_slow": 6357.512518319662,
+              "slow_ns_inv": 0.007767508003765337,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 210.34008356720156,
+              "NRMSE_by_observed_range": 0.028079039322814317,
+              "R2": 0.9836275458038846
+            }
+          },
+          {
+            "parameters": {
+              "offset": 5683.849541509056,
+              "amp_slow": 6160.4651327473775,
+              "slow_ns_inv": 0.007083717236795253,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1447.7725673511065,
+              "fast_ns_inv": 0.1697694358783698
+            },
+            "score": {
+              "RMSE": 189.05100553523027,
+              "NRMSE_by_observed_range": 0.025237085240319146,
+              "R2": 0.9867740254351162
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        97.09797420290923,
+        130.51064484128426,
+        106.18814577593255
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_100K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "9c4b3c88eb88dbbcc7bf8791db09ef1b464a66c3b33baa1d2f599c6cda04c050",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.19[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,14:42:04\n"
+      ],
+      "scalar_background": 45.914296875000005,
+      "V_reference_mean": 29385.15,
+      "reference_rows": 20,
+      "peak_stored_ns": 482.39532113075256,
+      "ref_tail_band_offset": 5818.116484374938
+    },
+    "125": {
+      "single": {
+        "offset": 4503.889218732129,
+        "amp_slow": 5511.266411761803,
+        "slow_ns_inv": 0.00942276393562407,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 4374.767871270456,
+        "amp_slow": 5192.085304217597,
+        "slow_ns_inv": 0.008184603539064217,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 1118.45428037728,
+        "fast_ns_inv": 0.0919100371048016
+      },
+      "single_score": {
+        "RMSE": 179.4920492654275,
+        "NRMSE_by_observed_range": 0.029304824369865774,
+        "R2": 0.9840371496906499
+      },
+      "two_score": {
+        "RMSE": 161.19520199365925,
+        "NRMSE_by_observed_range": 0.026317583998964826,
+        "R2": 0.9871256820394435
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 190.06911979527126,
+          "NRMSE_by_observed_range": 0.04225636278240811,
+          "R2": 0.9723826751860154
+        },
+        {
+          "RMSE": 224.03333722576318,
+          "NRMSE_by_observed_range": 0.04980732263800882,
+          "R2": 0.9616307087353617
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 4572.172559671827,
+              "amp_slow": 5919.314069533636,
+              "slow_ns_inv": 0.010162053308583071,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 214.71739693192526,
+              "NRMSE_by_observed_range": 0.028840483133905394,
+              "R2": 0.9799903431926462
+            }
+          },
+          {
+            "parameters": {
+              "offset": 4392.412287610446,
+              "amp_slow": 5433.503321304509,
+              "slow_ns_inv": 0.008351973312321454,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 2082.4697282994657,
+              "fast_ns_inv": 0.12654280108220856
+            },
+            "score": {
+              "RMSE": 161.3691326982936,
+              "NRMSE_by_observed_range": 0.02167483313610395,
+              "R2": 0.9886982394238444
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 4423.034165091043,
+              "amp_slow": 4865.365790837461,
+              "slow_ns_inv": 0.008637251304543035,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 163.8928141356486,
+              "NRMSE_by_observed_range": 0.03048034482716178,
+              "R2": 0.9830783457818532
+            }
+          },
+          {
+            "parameters": {
+              "offset": 4225.907830031386,
+              "amp_slow": 3916.509087249223,
+              "slow_ns_inv": 0.006503019088378222,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1263.7012706839676,
+              "fast_ns_inv": 0.01922242170197733
+            },
+            "score": {
+              "RMSE": 161.1217397293118,
+              "NRMSE_by_observed_range": 0.029964987861132993,
+              "R2": 0.9836457257355048
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 4545.437075160108,
+              "amp_slow": 5489.045461742853,
+              "slow_ns_inv": 0.009620170805150501,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 182.21449675006016,
+              "NRMSE_by_observed_range": 0.030743124135323187,
+              "R2": 0.9835698868777265
+            }
+          },
+          {
+            "parameters": {
+              "offset": 4350.437487153182,
+              "amp_slow": 5179.755494967483,
+              "slow_ns_inv": 0.008044080556125153,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1142.8859141580115,
+              "fast_ns_inv": 0.08669236785444118
+            },
+            "score": {
+              "RMSE": 162.23721647265012,
+              "NRMSE_by_observed_range": 0.027372569001628218,
+              "R2": 0.9869750617005397
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 4387.797935249092,
+              "amp_slow": 5561.733586176234,
+              "slow_ns_inv": 0.00884980868890191,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 184.1430471268449,
+              "NRMSE_by_observed_range": 0.02916424566468883,
+              "R2": 0.9833435143105724
+            }
+          },
+          {
+            "parameters": {
+              "offset": 4125.869223381274,
+              "amp_slow": 4697.391864900565,
+              "slow_ns_inv": 0.0064511020649841684,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1611.3756030980337,
+              "fast_ns_inv": 0.03535305219932907
+            },
+            "score": {
+              "RMSE": 161.67050098324444,
+              "NRMSE_by_observed_range": 0.025605084096174336,
+              "R2": 0.9871609085156476
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        91.25225163103106,
+        105.54572399139902,
+        94.53720181826762
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_125K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "aa5488816536a16fc31c578d9f7073d460252bbcd34ed93940fe92cfd240e524",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.13[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,14:59:42\n"
+      ],
+      "scalar_background": 33.927890624999996,
+      "V_reference_mean": 21713.85,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 4259.744453124966
+    },
+    "150": {
+      "single": {
+        "offset": 2601.213174200214,
+        "amp_slow": 3796.610972594602,
+        "slow_ns_inv": 0.010248841913820845,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 2481.5820046908025,
+        "amp_slow": 3435.094923610752,
+        "slow_ns_inv": 0.008309664494042274,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 1054.3492229152196,
+        "fast_ns_inv": 0.08020931048569618
+      },
+      "single_score": {
+        "RMSE": 142.57427115210484,
+        "NRMSE_by_observed_range": 0.032104091680276566,
+        "R2": 0.9785941343512949
+      },
+      "two_score": {
+        "RMSE": 122.55436871235689,
+        "NRMSE_by_observed_range": 0.02759611995324472,
+        "R2": 0.9841835843527038
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 160.11829443859492,
+          "NRMSE_by_observed_range": 0.05065431649433709,
+          "R2": 0.9561696507442692
+        },
+        {
+          "RMSE": 129.65198134810976,
+          "NRMSE_by_observed_range": 0.04101612823413904,
+          "R2": 0.9712623443447708
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 2636.4838903152695,
+              "amp_slow": 4082.8168951988505,
+              "slow_ns_inv": 0.010915062168965841,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 156.5490384628995,
+              "NRMSE_by_observed_range": 0.032384989338622897,
+              "R2": 0.9773151727077385
+            }
+          },
+          {
+            "parameters": {
+              "offset": 2476.995603042162,
+              "amp_slow": 3537.3334497166124,
+              "slow_ns_inv": 0.008238561618642502,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1444.3182109530042,
+              "fast_ns_inv": 0.07493919065836833
+            },
+            "score": {
+              "RMSE": 122.44732134820747,
+              "NRMSE_by_observed_range": 0.025330434701739818,
+              "R2": 0.9861217966683177
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 2541.118369520909,
+              "amp_slow": 3292.240853031673,
+              "slow_ns_inv": 0.009233504247459808,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 126.98479476480135,
+              "NRMSE_by_observed_range": 0.0354607078371418,
+              "R2": 0.9778605155611496
+            }
+          },
+          {
+            "parameters": {
+              "offset": 2467.8558689951283,
+              "amp_slow": 3097.933491950564,
+              "slow_ns_inv": 0.00808629386060066,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 477.4457911873313,
+              "fast_ns_inv": 0.05711893876533697
+            },
+            "score": {
+              "RMSE": 122.93777070780098,
+              "NRMSE_by_observed_range": 0.03433056987093111,
+              "R2": 0.9792492055887491
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 2625.1721459932805,
+              "amp_slow": 3785.0850393390115,
+              "slow_ns_inv": 0.0104367016959003,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 144.41541924626412,
+              "NRMSE_by_observed_range": 0.03251867130066822,
+              "R2": 0.9783142624824259
+            }
+          },
+          {
+            "parameters": {
+              "offset": 2415.2847900802285,
+              "amp_slow": 3391.669389952497,
+              "slow_ns_inv": 0.007729180466290492,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1133.6391143444368,
+              "fast_ns_inv": 0.06829476701837092
+            },
+            "score": {
+              "RMSE": 121.20198685876778,
+              "NRMSE_by_observed_range": 0.027291598031697964,
+              "R2": 0.9847255161165409
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 2522.635548619678,
+              "amp_slow": 3824.995471444414,
+              "slow_ns_inv": 0.00960170613170279,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 145.77531523767078,
+              "NRMSE_by_observed_range": 0.03237293254223278,
+              "R2": 0.9776550604050386
+            }
+          },
+          {
+            "parameters": {
+              "offset": 2386.8996378191273,
+              "amp_slow": 3352.0313527255153,
+              "slow_ns_inv": 0.007442701235718976,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1180.7294225001654,
+              "fast_ns_inv": 0.06191059891068296
+            },
+            "score": {
+              "RMSE": 123.01045990923008,
+              "NRMSE_by_observed_range": 0.027317446126856087,
+              "R2": 0.9840890800432333
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        69.42577275173488,
+        86.05008223050426,
+        72.17521723869002
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_150K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "71ff792dfad6860c1fee0010bfca74bc7e17173e0ed10bbbb87cf5b72b7b5dbc",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.13[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,15:14:20\n"
+      ],
+      "scalar_background": 20.0521875,
+      "V_reference_mean": 12833.4,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 2399.6809375000144
+    },
+    "175": {
+      "single": {
+        "offset": 1434.5372053021836,
+        "amp_slow": 2611.3554947158514,
+        "slow_ns_inv": 0.012789942877945793,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 1351.5301310009272,
+        "amp_slow": 2192.550493591507,
+        "slow_ns_inv": 0.009605656472575125,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 980.4802449774464,
+        "fast_ns_inv": 0.07940623146807523
+      },
+      "single_score": {
+        "RMSE": 124.55822033928774,
+        "NRMSE_by_observed_range": 0.03907095995586171,
+        "R2": 0.9636287535071637
+      },
+      "two_score": {
+        "RMSE": 108.13773017922829,
+        "NRMSE_by_observed_range": 0.033920241586959776,
+        "R2": 0.9725862848948664
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 142.43919713902133,
+          "NRMSE_by_observed_range": 0.06737899580842974,
+          "R2": 0.9147269645820552
+        },
+        {
+          "RMSE": 124.6595516345184,
+          "NRMSE_by_observed_range": 0.058968567471389614,
+          "R2": 0.93468637183415
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 1467.6994707345227,
+              "amp_slow": 2954.041908229706,
+              "slow_ns_inv": 0.014390528629472408,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 146.55351247111366,
+              "NRMSE_by_observed_range": 0.03784956417125852,
+              "R2": 0.9585756799222276
+            }
+          },
+          {
+            "parameters": {
+              "offset": 1361.8419715619834,
+              "amp_slow": 2348.429319658077,
+              "slow_ns_inv": 0.009969541650649194,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1578.9456063402283,
+              "fast_ns_inv": 0.10209585237807986
+            },
+            "score": {
+              "RMSE": 108.13860458890693,
+              "NRMSE_by_observed_range": 0.027928358623167986,
+              "R2": 0.9774459547322037
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 1389.3788891059069,
+              "amp_slow": 2134.4951075058048,
+              "slow_ns_inv": 0.010963697520168807,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 110.40050395074309,
+              "NRMSE_by_observed_range": 0.04522757228625255,
+              "R2": 0.9598080342939307
+            }
+          },
+          {
+            "parameters": {
+              "offset": 1189.9889403524253,
+              "amp_slow": 1203.4698105875455,
+              "slow_ns_inv": 0.004960065826290965,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1231.7783617111747,
+              "fast_ns_inv": 0.019963895715187422
+            },
+            "score": {
+              "RMSE": 106.75195135292918,
+              "NRMSE_by_observed_range": 0.04373287642479663,
+              "R2": 0.9624206918568922
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 1473.3818036649175,
+              "amp_slow": 2602.9724280830005,
+              "slow_ns_inv": 0.01347254935789497,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 126.52642488092178,
+              "NRMSE_by_observed_range": 0.040385070182228276,
+              "R2": 0.9633833334674069
+            }
+          },
+          {
+            "parameters": {
+              "offset": 1378.8684065156742,
+              "amp_slow": 2227.031732415574,
+              "slow_ns_inv": 0.010128800920256573,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 938.4627096413003,
+              "fast_ns_inv": 0.08853052664114107
+            },
+            "score": {
+              "RMSE": 110.83908710904784,
+              "NRMSE_by_observed_range": 0.035377940347605275,
+              "R2": 0.9719002658115418
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 1387.9257611225455,
+              "amp_slow": 2616.9625058827064,
+              "slow_ns_inv": 0.011972938931361119,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 125.54886848679632,
+              "NRMSE_by_observed_range": 0.038335532362380347,
+              "R2": 0.9623360226249497
+            }
+          },
+          {
+            "parameters": {
+              "offset": 1264.6629622127361,
+              "amp_slow": 1933.0812309975754,
+              "slow_ns_inv": 0.007582512687160984,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1213.2620053184362,
+              "fast_ns_inv": 0.046694944249876316
+            },
+            "score": {
+              "RMSE": 106.5898666592052,
+              "NRMSE_by_observed_range": 0.0325465241707495,
+              "R2": 0.972852339326993
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        56.96538351387791,
+        59.362791265208465,
+        56.515879811748704
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_175K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "a7b88ee213bf0e759c545bc3b68eda02d6049f587f43e00e676fc66d8b97f25f",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.8[sec], CountingRate=0.13[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,15:39:59\n"
+      ],
+      "scalar_background": 13.305546875,
+      "V_reference_mean": 8515.55,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 1308.6927343750192
+    },
+    "200": {
+      "single": {
+        "offset": 670.0671254191512,
+        "amp_slow": 1649.664041302341,
+        "slow_ns_inv": 0.014811883142626752,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 609.3344939905666,
+        "amp_slow": 1300.6080183951785,
+        "slow_ns_inv": 0.010103176872321965,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 985.988902287634,
+        "fast_ns_inv": 0.11539363863450136
+      },
+      "single_score": {
+        "RMSE": 92.00863198010424,
+        "NRMSE_by_observed_range": 0.04080205409317221,
+        "R2": 0.9477676852921387
+      },
+      "two_score": {
+        "RMSE": 67.90595855905602,
+        "NRMSE_by_observed_range": 0.030113507121532303,
+        "R2": 0.9715489765577592
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 102.5537168584672,
+          "NRMSE_by_observed_range": 0.0861795939987108,
+          "R2": 0.8664063550822046
+        },
+        {
+          "RMSE": 78.68492295743815,
+          "NRMSE_by_observed_range": 0.06612178399784631,
+          "R2": 0.9213559199272542
+        }
+      ],
+      "fit_actual_ns": [
+        488.6813759803772,
+        877.1281838417053
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 687.5585782129152,
+              "amp_slow": 1891.726043891807,
+              "slow_ns_inv": 0.01667001457063804,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 101.83870711496307,
+              "NRMSE_by_observed_range": 0.040524754124537266,
+              "R2": 0.9478408451045709
+            }
+          },
+          {
+            "parameters": {
+              "offset": 603.3148982388814,
+              "amp_slow": 1313.2338891336024,
+              "slow_ns_inv": 0.009707618895241818,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1249.253091461756,
+              "fast_ns_inv": 0.08743031737612
+            },
+            "score": {
+              "RMSE": 69.10676113809978,
+              "NRMSE_by_observed_range": 0.027499705984122227,
+              "R2": 0.9759815006209749
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 629.1934578378688,
+              "amp_slow": 1251.7212996982696,
+              "slow_ns_inv": 0.011423827215881215,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 70.45950564362538,
+              "NRMSE_by_observed_range": 0.04395477582259796,
+              "R2": 0.9522590790983256
+            }
+          },
+          {
+            "parameters": {
+              "offset": 614.154872464602,
+              "amp_slow": 1195.804637542735,
+              "slow_ns_inv": 0.01043521806059837,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "amp_fast": 376.34424537855887,
+              "fast_ns_inv": 0.2604352180605966
+            },
+            "score": {
+              "RMSE": 67.16784912685037,
+              "NRMSE_by_observed_range": 0.041901340690486316,
+              "R2": 0.9566155105188482
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 694.0277640248023,
+              "amp_slow": 1649.8522321441449,
+              "slow_ns_inv": 0.015691769751071522,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 94.35792365049564,
+              "NRMSE_by_observed_range": 0.04184386858115065,
+              "R2": 0.9471292989373931
+            }
+          },
+          {
+            "parameters": {
+              "offset": 618.7733380985538,
+              "amp_slow": 1304.6208104348802,
+              "slow_ns_inv": 0.010377150178610729,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 975.2499343096057,
+              "fast_ns_inv": 0.11784764220616065
+            },
+            "score": {
+              "RMSE": 69.87137849045622,
+              "NRMSE_by_observed_range": 0.03098509023966986,
+              "R2": 0.9710094175468571
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 644.1230164186214,
+              "amp_slow": 1647.4223919885285,
+              "slow_ns_inv": 0.013877298601278055,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 91.61101950138186,
+              "NRMSE_by_observed_range": 0.04048211202005343,
+              "R2": 0.9465133907053314
+            }
+          },
+          {
+            "parameters": {
+              "offset": 588.1763841500812,
+              "amp_slow": 1285.7989267166874,
+              "slow_ns_inv": 0.009455390701997201,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1013.0345930180507,
+              "fast_ns_inv": 0.10871917440977615
+            },
+            "score": {
+              "RMSE": 67.29495989780176,
+              "NRMSE_by_observed_range": 0.029737056958816205,
+              "R2": 0.9711387782191694
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        39.94205022208721,
+        37.42965355470263,
+        41.8492831818169
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_200K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "f0b46b6e5beefc162e63c15903107b05ef53baf5e73576540b2de1346da41991",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.8[sec], CountingRate=0.13[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,16:07:19\n"
+      ],
+      "scalar_background": 6.953046875,
+      "V_reference_mean": 4449.95,
+      "reference_rows": 20,
+      "peak_stored_ns": 478.2043695449829,
+      "ref_tail_band_offset": 572.7002343749954
+    },
+    "250": {
+      "single": {
+        "offset": 376.7148219524133,
+        "amp_slow": 1129.1581873945177,
+        "slow_ns_inv": 0.018794832327136076,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 337.2325662469012,
+        "amp_slow": 773.9976737236071,
+        "slow_ns_inv": 0.01125623221116738,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 757.7393696604513,
+        "fast_ns_inv": 0.0999698385854246
+      },
+      "single_score": {
+        "RMSE": 68.67785979009473,
+        "NRMSE_by_observed_range": 0.046341335890752615,
+        "R2": 0.9301895461766253
+      },
+      "two_score": {
+        "RMSE": 53.17592673659005,
+        "NRMSE_by_observed_range": 0.03588119212995314,
+        "R2": 0.9581479157823818
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 76.9590782558924,
+          "NRMSE_by_observed_range": 0.09741655475429341,
+          "R2": 0.7940076289508913
+        },
+        {
+          "RMSE": 56.964963608372805,
+          "NRMSE_by_observed_range": 0.07210754887135742,
+          "R2": 0.8871381746198612
+        }
+      ],
+      "fit_actual_ns": [
+        488.6813759803772,
+        877.1281838417053
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 391.968310996632,
+              "amp_slow": 1413.6621077811797,
+              "slow_ns_inv": 0.023158715683404114,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 80.7156942902771,
+              "NRMSE_by_observed_range": 0.041392663738604014,
+              "R2": 0.9286882996620267
+            }
+          },
+          {
+            "parameters": {
+              "offset": 337.3493872489115,
+              "amp_slow": 812.3189064229323,
+              "slow_ns_inv": 0.011272401389269302,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 1142.2500411472984,
+              "fast_ns_inv": 0.09987120441431886
+            },
+            "score": {
+              "RMSE": 52.95123618526504,
+              "NRMSE_by_observed_range": 0.027154480095007955,
+              "R2": 0.9693099903359698
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 352.82341635527075,
+              "amp_slow": 787.2214608554882,
+              "slow_ns_inv": 0.013765393509280096,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 55.34065164534778,
+              "NRMSE_by_observed_range": 0.053676674728756694,
+              "R2": 0.9228779993923418
+            }
+          },
+          {
+            "parameters": {
+              "offset": 341.2295794169037,
+              "amp_slow": 718.302812745709,
+              "slow_ns_inv": 0.01189284198110606,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 260.0700329165087,
+              "fast_ns_inv": 0.1671587311725343
+            },
+            "score": {
+              "RMSE": 53.02708755187992,
+              "NRMSE_by_observed_range": 0.051432674638099196,
+              "R2": 0.9291915155757291
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 386.35008151169404,
+              "amp_slow": 1132.1367332582934,
+              "slow_ns_inv": 0.01954688206154371,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 69.75275807758534,
+              "NRMSE_by_observed_range": 0.048171794252476474,
+              "R2": 0.9323321186163834
+            }
+          },
+          {
+            "parameters": {
+              "offset": 331.97345485263696,
+              "amp_slow": 768.2723525355345,
+              "slow_ns_inv": 0.010930279650778165,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 766.6275264833414,
+              "fast_ns_inv": 0.09794347318182647
+            },
+            "score": {
+              "RMSE": 52.994017600940204,
+              "NRMSE_by_observed_range": 0.036598078453688294,
+              "R2": 0.9609416851995654
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 361.93202929137306,
+              "amp_slow": 1123.5021942878016,
+              "slow_ns_inv": 0.017657629221455903,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 68.87667463626305,
+              "NRMSE_by_observed_range": 0.04604055791194107,
+              "R2": 0.9264468231164535
+            }
+          },
+          {
+            "parameters": {
+              "offset": 324.1266003813468,
+              "amp_slow": 754.3947980794092,
+              "slow_ns_inv": 0.010370751625866726,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 783.334413424569,
+              "fast_ns_inv": 0.0938039159453975
+            },
+            "score": {
+              "RMSE": 53.13137713856039,
+              "NRMSE_by_observed_range": 0.03551562642951938,
+              "R2": 0.9562317443575834
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        37.24999521643795,
+        28.088390989217398,
+        31.432407731848784
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_250K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "3e365900196ef3a1bf1776c2d8b6d30c45e9b98638b6a6af5b4aea3b71e1132d",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.9[sec], CountingRate=0.13[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,16:30:22\n"
+      ],
+      "scalar_background": 4.73640625,
+      "V_reference_mean": 3031.3,
+      "reference_rows": 20,
+      "peak_stored_ns": 478.2043695449829,
+      "ref_tail_band_offset": 296.87203124999854
+    },
+    "300": {
+      "single": {
+        "offset": 201.19615486865638,
+        "amp_slow": 517.7145818679317,
+        "slow_ns_inv": 0.014887541071545178,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "two_mode": {
+        "offset": 174.0518016045318,
+        "amp_slow": 398.4560857979297,
+        "slow_ns_inv": 0.009129149658354551,
+        "success": true,
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amp_fast": 411.5308688760843,
+        "fast_ns_inv": 0.14310608068911046
+      },
+      "single_score": {
+        "RMSE": 56.03704425883487,
+        "NRMSE_by_observed_range": 0.0691815361220173,
+        "R2": 0.8277549280754731
+      },
+      "two_score": {
+        "RMSE": 49.85041913661864,
+        "NRMSE_by_observed_range": 0.06154372732915788,
+        "R2": 0.863688030139553
+      },
+      "blocked_CV": [
+        {
+          "RMSE": 59.474347509006314,
+          "NRMSE_by_observed_range": 0.13100076543833833,
+          "R2": 0.6317151599296429
+        },
+        {
+          "RMSE": 61.023026633587676,
+          "NRMSE_by_observed_range": 0.1344119529374162,
+          "R2": 0.6122855761542814
+        }
+      ],
+      "fit_actual_ns": [
+        490.77659845352173,
+        879.1722655296326
+      ],
+      "fit_rows": 188,
+      "wavelength_pixels": 443,
+      "sensitivity": {
+        "5–400": [
+          {
+            "parameters": {
+              "offset": 216.48269250561688,
+              "amp_slow": 680.1032809076431,
+              "slow_ns_inv": 0.020944291796514004,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 65.37902449419457,
+              "NRMSE_by_observed_range": 0.05806307681544731,
+              "R2": 0.8314086093608248
+            }
+          },
+          {
+            "parameters": {
+              "offset": 174.43621242380976,
+              "amp_slow": 415.30131006207677,
+              "slow_ns_inv": 0.009184617270288756,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 728.2262349028344,
+              "fast_ns_inv": 0.14320197107599658
+            },
+            "score": {
+              "RMSE": 49.69235864679305,
+              "NRMSE_by_observed_range": 0.04413175723516197,
+              "R2": 0.9026047576819471
+            }
+          }
+        ],
+        "20–400": [
+          {
+            "parameters": {
+              "offset": 182.09789889346325,
+              "amp_slow": 383.0077149837718,
+              "slow_ns_inv": 0.010431271627144759,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 50.624499149534905,
+              "NRMSE_by_observed_range": 0.09868323420961816,
+              "R2": 0.7871064501493493
+            }
+          },
+          {
+            "parameters": {
+              "offset": -1551.1891429364814,
+              "amp_slow": 1857.1891743763556,
+              "slow_ns_inv": 0.00020000000011384726,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "amp_fast": 286.64300830523007,
+              "fast_ns_inv": 0.018975274250056507
+            },
+            "score": {
+              "RMSE": 49.76325295089398,
+              "NRMSE_by_observed_range": 0.09700439171714076,
+              "R2": 0.7942885108612204
+            }
+          }
+        ],
+        "10–350": [
+          {
+            "parameters": {
+              "offset": 213.54357797681175,
+              "amp_slow": 519.2090127232294,
+              "slow_ns_inv": 0.016455415591316715,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 57.24951091737736,
+              "NRMSE_by_observed_range": 0.07067840853997097,
+              "R2": 0.825019383380963
+            }
+          },
+          {
+            "parameters": {
+              "offset": 184.24549508162386,
+              "amp_slow": 400.47688357189924,
+              "slow_ns_inv": 0.009981252725747783,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 404.0653113531571,
+              "fast_ns_inv": 0.15221005333470825
+            },
+            "score": {
+              "RMSE": 51.188445976691206,
+              "NRMSE_by_observed_range": 0.06319561231690177,
+              "R2": 0.860108840124249
+            }
+          }
+        ],
+        "10–450": [
+          {
+            "parameters": {
+              "offset": 188.04142500332586,
+              "amp_slow": 515.313768401699,
+              "slow_ns_inv": 0.013332220400464239,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0
+              ]
+            },
+            "score": {
+              "RMSE": 55.64469005113353,
+              "NRMSE_by_observed_range": 0.06592972754873545,
+              "R2": 0.827364584440762
+            }
+          },
+          {
+            "parameters": {
+              "offset": 159.78375083166912,
+              "amp_slow": 394.30290532522514,
+              "slow_ns_inv": 0.008009908995985275,
+              "success": true,
+              "boundary": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amp_fast": 421.4316335387915,
+              "fast_ns_inv": 0.12964640174398895
+            },
+            "score": {
+              "RMSE": 49.193916629855536,
+              "NRMSE_by_observed_range": 0.05828663107802705,
+              "R2": 0.8650710189282025
+            }
+          }
+        ]
+      },
+      "sub_band_shared_shape_RMSE": [
+        34.05973516703519,
+        26.21989480479631,
+        29.49412435921935
+      ],
+      "path": "data_PL/2026/学会で使用するdata/2026.5.26(1541)/1541(温度依存性)/1541_300K_Trigger0.5mW_1000uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "sha256": "aa0215e135141838e70ab3cf8a00084980aa2238c72a72e2d0ac9b150cbfe64d",
+      "metadata": [
+        "HiPic,1.0,100,1.0,0,0,4,8,0,0,0,01-01-1970,00:00:00,0,0,0,0,0, , , , ,0,0,0,0,0, , ,0,, , , ,0,0,, ,0,0,0,0,0,0,0,0,0,0,2,1,nm,*0614924,2,1,us,*0619020,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0.0,0,0,StopCondition:PhotonCounting, Frame=15000, Time=504.8[sec], CountingRate=0.13[%]\n",
+        "Streak:Time=1 us, Mode=Operate, Shutter=0, MCPGain=10, MCPSwitch=1, \n",
+        "Spectrograph:Wavelength=130.000[nm], Grating=2 : 600g/mm, SlitWidthIn=100[um], Mode=Spectrograph\n",
+        "Date:2011/09/30,16:52:47\n"
+      ],
+      "scalar_background": 3.858828125,
+      "V_reference_mean": 2469.65,
+      "reference_rows": 20,
+      "peak_stored_ns": 480.2998900413513,
+      "ref_tail_band_offset": 154.43914062499925
+    }
+  },
+  "TRPL_archive_sha256": "398af95714fca1806efd60b59d1303bbb512289a2f9cbad9e8ed3b3af19e1fe7",
+  "nextnano_levels_sha256": "e0b1abe32cbb15fedfb9f661574329e07c374ba8231f38eb0a5eb4d607609e85",
+  "metrics": {
+    "Local return only": {
+      "fit": {
+        "CW_relative_RMSE": 0.08452035497784224,
+        "TRPL_median_NRMSE_by_band": [
+          0.039255540987938035,
+          0.10419649084726919
+        ],
+        "TRPL_median_pooled": 0.08033800800851493
+      },
+      "holdout": {
+        "CW_relative_RMSE": 0.1179993102584403,
+        "TRPL_median_NRMSE_by_band": [
+          0.040898368193411264,
+          0.10403800102532942
+        ],
+        "TRPL_median_pooled": 0.08119942062313995
+      },
+      "rates": {
+        "rad_scale_ns": 0.0007055119973986903,
+        "nonrad_0_ns": 1.0000000000023346e-06,
+        "nonrad_prefactor_ns": 0.7625306604924362,
+        "nonrad_activation_eV": 0.0665918117751799,
+        "parameters_at_bound_zero_based": [
+          1
+        ]
+      },
+      "p": [
+        -7.25658678128986,
+        -13.81551055796194,
+        -0.2711125608271065,
+        0.0665918117751799
+      ],
+      "cw_scale": 34106.785671591206,
+      "folds": [
+        {
+          "temperature_K": [
+            15.0,
+            75.0,
+            150.0,
+            225.0,
+            300.0
+          ],
+          "p": [
+            -7.277900866918546,
+            -13.81551055793132,
+            -0.22290847223626115,
+            0.06760697790632265
+          ],
+          "cw_scale": 35608.20112119729,
+          "at_bound": [
+            1
+          ]
+        },
+        {
+          "temperature_K": [
+            25.0,
+            100.0,
+            175.0,
+            250.0
+          ],
+          "p": [
+            -7.1229346095262835,
+            -13.815510551705422,
+            -0.13161813677816836,
+            0.06881115329487779
+          ],
+          "cw_scale": 31491.940864845517,
+          "at_bound": [
+            1
+          ]
+        },
+        {
+          "temperature_K": [
+            50.0,
+            125.0,
+            200.0,
+            275.0
+          ],
+          "p": [
+            -7.38583705593209,
+            -13.815510557964272,
+            -0.4885154069616564,
+            0.0632838619331084
+          ],
+          "cw_scale": 35228.908729712064,
+          "at_bound": [
+            1
+          ]
+        }
+      ],
+      "CWPL_only": {
+        "CW_relative_RMSE": 0.08467261082110623,
+        "TRPL_median_NRMSE_by_band": [
+          0.11624888355636818,
+          0.1044036802282942
+        ],
+        "TRPL_median_pooled": 0.1105024708528532
+      },
+      "TRPL_only": {
+        "CW_relative_RMSE": 1.2117024184009868,
+        "TRPL_median_NRMSE_by_band": [
+          0.03706006432003019,
+          0.08307722251667407
+        ],
+        "TRPL_median_pooled": 0.06623599280162076
+      }
+    },
+    "Shared WL": {
+      "fit": {
+        "CW_relative_RMSE": 0.08444050908100162,
+        "TRPL_median_NRMSE_by_band": [
+          0.03926454236509426,
+          0.10417114517004014
+        ],
+        "TRPL_median_pooled": 0.08032296537116956
+      },
+      "holdout": {
+        "CW_relative_RMSE": 0.11792592110314859,
+        "TRPL_median_NRMSE_by_band": [
+          0.040918170822828996,
+          0.10402763524763056
+        ],
+        "TRPL_median_pooled": 0.08118919343628003
+      },
+      "rates": {
+        "rad_scale_ns": 0.0007050794510319588,
+        "nonrad_0_ns": 1.0000000000026774e-06,
+        "nonrad_prefactor_ns": 0.7602939375987375,
+        "nonrad_activation_eV": 0.0665531603687087,
+        "parameters_at_bound_zero_based": [
+          1
+        ]
+      },
+      "p": [
+        -7.2572000650025466,
+        -13.815510557961597,
+        -0.27405016047579095,
+        0.0665531603687087
+      ],
+      "cw_scale": 34113.662037477196,
+      "folds": [
+        {
+          "temperature_K": [
+            15.0,
+            75.0,
+            150.0,
+            225.0,
+            300.0
+          ],
+          "p": [
+            -7.277570590111459,
+            -13.815510557925776,
+            -0.22349033666005988,
+            0.06759395440407574
+          ],
+          "cw_scale": 35609.58982708701,
+          "at_bound": [
+            1
+          ]
+        },
+        {
+          "temperature_K": [
+            25.0,
+            100.0,
+            175.0,
+            250.0
+          ],
+          "p": [
+            -7.12362128523895,
+            -13.815510530480138,
+            -0.13506705389372467,
+            0.06876505716096015
+          ],
+          "cw_scale": 31498.73197992922,
+          "at_bound": [
+            1
+          ]
+        },
+        {
+          "temperature_K": [
+            50.0,
+            125.0,
+            200.0,
+            275.0
+          ],
+          "p": [
+            -7.387599872322345,
+            -13.815510557964272,
+            -0.49325181727096196,
+            0.06323090447851243
+          ],
+          "cw_scale": 35242.96172057101,
+          "at_bound": [
+            1
+          ]
+        }
+      ],
+      "CWPL_only": {
+        "CW_relative_RMSE": 0.08431017278415623,
+        "TRPL_median_NRMSE_by_band": [
+          0.08912219232536268,
+          0.10933071158409706
+        ],
+        "TRPL_median_pooled": 0.10013065702518234
+      },
+      "TRPL_only": {
+        "CW_relative_RMSE": 1.2077786804172808,
+        "TRPL_median_NRMSE_by_band": [
+          0.0370601144809341,
+          0.08307725379831897
+        ],
+        "TRPL_median_pooled": 0.06623609322917842
+      }
+    }
+  },
+  "sensitivity": {
+    "10nm only": {
+      "Local return only": {
+        "CW_relative_RMSE": 0.08615523800622057,
+        "TRPL_median_pooled": 0.07921227707350281,
+        "p": [
+          -7.088508269341199,
+          -13.815510536259467,
+          -0.2362736760868591,
+          0.06986659850918245
+        ]
+      },
+      "Shared WL": {
+        "CW_relative_RMSE": 0.08608386097541494,
+        "TRPL_median_pooled": 0.07920017835263649,
+        "p": [
+          -7.089010485757848,
+          -13.81551052132243,
+          -0.2394762722994056,
+          0.06982156090148836
+        ]
+      }
+    },
+    "5nm only": {
+      "Local return only": {
+        "CW_relative_RMSE": 0.09096492752854436,
+        "TRPL_median_pooled": 0.08124260103955436,
+        "p": [
+          -7.528837820547061,
+          -13.815510557927809,
+          -0.40124978116444215,
+          0.06146472172202281
+        ]
+      },
+      "Shared WL": {
+        "CW_relative_RMSE": 0.09087405916044515,
+        "TRPL_median_pooled": 0.08125152131277821,
+        "p": [
+          -7.529733791692644,
+          -13.815510557917264,
+          -0.4039631104750896,
+          0.06143467294226515
+        ]
+      }
+    },
+    "sigma 40 meV": {
+      "Local return only": {
+        "CW_relative_RMSE": 0.08453522356945707,
+        "TRPL_median_pooled": 0.08114255731199685,
+        "p": [
+          -7.251640465423494,
+          -13.815510557964272,
+          -0.2688379969526266,
+          0.06650074066607593
+        ]
+      },
+      "Shared WL": {
+        "CW_relative_RMSE": 0.08445559490877691,
+        "TRPL_median_pooled": 0.08112665302269674,
+        "p": [
+          -7.2522885569246585,
+          -13.815510557964272,
+          -0.2717959448284686,
+          0.06646230160721942
+        ]
+      }
+    },
+    "sigma 90 meV": {
+      "Local return only": {
+        "CW_relative_RMSE": 0.08453343760917642,
+        "TRPL_median_pooled": 0.07159697402477183,
+        "p": [
+          -7.26663733554173,
+          -13.815510556815616,
+          -0.2694202333241906,
+          0.06700359575453269
+        ]
+      },
+      "Shared WL": {
+        "CW_relative_RMSE": 0.08445367806516323,
+        "TRPL_median_pooled": 0.0716012953026782,
+        "p": [
+          -7.267131656716535,
+          -13.815510556655902,
+          -0.2722781161847488,
+          0.06696438899867456
+        ]
+      }
+    },
+    "attempt 10x": {
+      "Local return only": {
+        "CW_relative_RMSE": 0.08359200943660632,
+        "TRPL_median_pooled": 0.08015554794917562,
+        "p": [
+          -7.262186703245308,
+          -13.815510557961105,
+          -0.3078337895823243,
+          0.06607596883111347
+        ]
+      },
+      "Shared WL": {
+        "CW_relative_RMSE": 0.08314172542817358,
+        "TRPL_median_pooled": 0.0800372162176591,
+        "p": [
+          -7.263399020818016,
+          -13.815510557811395,
+          -0.33115538776803033,
+          0.06571149986695692
+        ]
+      }
+    },
+    "rigid optical shift from previous anchor": {
+      "energy_shift_eV": 0.05726626878773722,
+      "Local return only": {
+        "CW_relative_RMSE": 0.08452836016589205,
+        "TRPL_median_pooled": 0.08232366195571206,
+        "p": [
+          -7.124669223460993,
+          -13.81551050868182,
+          -0.14228900607219208,
+          0.06658716420383551
+        ]
+      },
+      "Shared WL": {
+        "CW_relative_RMSE": 0.08445780691662827,
+        "TRPL_median_pooled": 0.08232898740799233,
+        "p": [
+          -7.125472085931542,
+          -13.815510499997163,
+          -0.14515035341734067,
+          0.06655263948007016
+        ]
+      }
+    }
+  },
+  "room_temperature_first_arrival": {
+    "small_to_large": 0.0009011284123668251,
+    "large_to_small": 2.853236042682706e-05,
+    "small_to_large_attempt_10x": 0.00858341000311801,
+    "large_to_small_attempt_10x": 0.0002848885720353708,
+    "first_escape_small": 0.003695863537461874,
+    "first_escape_large": 0.0001112731895222137
+  },
+  "holdout": "three folds of complete kinetic temperatures. Per-band affine readout nuisance on full held-out traces.",
+  "CW_300K_counts_ratio_to_measured": {
+    "Local return only": 1.0740138547539524,
+    "Shared WL": 1.0729799465026388
+  }
+}

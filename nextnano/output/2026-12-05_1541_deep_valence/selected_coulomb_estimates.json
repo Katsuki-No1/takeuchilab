@@ -1,0 +1,74 @@
+{
+  "PL_eV": 2.338823525429571,
+  "method": "Frozen-density screened direct Coulomb integral with uniform effective static permittivity. Values are evaluated on 0.30 and 0.22 nm resampling grids. This is a magnitude check with prescribed single-particle densities. It does not solve a correlated exciton or carrier population.",
+  "cases": {
+    "1541_shape_low": {
+      "ground_pair": {
+        "pair": {
+          "e": 1,
+          "h": 1,
+          "E_eV": 2.251989935101,
+          "delta_from_TRPL_eV": -0.08683359032857085,
+          "mx2": 3.604273862066534e-05,
+          "my2": 3.604273860611682e-05,
+          "mz2": 2.721620993674083e-22,
+          "inplane_M2": 3.6042738613391076e-05,
+          "e_above_ground_eV": 0.0,
+          "h_above_hole_ground_eV": 0.0
+        },
+        "e_QD_fraction": 0.8520874375449836,
+        "h_QD_fraction": 0.0005694800811721834,
+        "h_WL_fraction": 0.9503353544943832,
+        "frozen_direct_coulomb_eV": [
+          0.027788526647775202,
+          0.027813538649442488
+        ],
+        "estimated_photon_eV": 2.2241763964515577
+      },
+      "strongest_TE_near_5meV": {
+        "pair": {
+          "e": 2,
+          "h": 9,
+          "E_eV": 2.338743604895,
+          "delta_from_TRPL_eV": -7.99205345711762e-05,
+          "mx2": 2.3043826977486964e-05,
+          "my2": 2.210270764877534e-05,
+          "mz2": 4.258116146963982e-07,
+          "inplane_M2": 2.2573267313131153e-05,
+          "e_above_ground_eV": 0.06551224307299996,
+          "h_above_hole_ground_eV": 0.021241426720999934
+        },
+        "e_QD_fraction": 0.8683465310022301,
+        "h_QD_fraction": 0.0005402094323878944,
+        "h_WL_fraction": 0.9473933592094123,
+        "frozen_direct_coulomb_eV": [
+          0.02480947671675898,
+          0.024824194991924526
+        ],
+        "estimated_photon_eV": 2.3139194099030753
+      },
+      "strongest_TE_near_25meV": {
+        "pair": {
+          "e": 2,
+          "h": 6,
+          "E_eV": 2.327571745568,
+          "delta_from_TRPL_eV": -0.011251779861570999,
+          "mx2": 3.079754458881772e-05,
+          "my2": 3.315909355593924e-05,
+          "mz2": 3.8338659390872423e-07,
+          "inplane_M2": 3.197831907237848e-05,
+          "e_above_ground_eV": 0.06551224307299996,
+          "h_above_hole_ground_eV": 0.010069567394
+        },
+        "e_QD_fraction": 0.8683465310022301,
+        "h_QD_fraction": 0.0005960187501013538,
+        "h_WL_fraction": 0.9557673951853901,
+        "frozen_direct_coulomb_eV": [
+          0.025710552136263616,
+          0.025727305820926343
+        ],
+        "estimated_photon_eV": 2.301844439747074
+      }
+    }
+  }
+}

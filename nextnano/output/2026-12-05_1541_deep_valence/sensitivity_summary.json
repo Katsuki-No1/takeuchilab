@@ -1,0 +1,90 @@
+{
+  "TRPL_max_eV": 2.338823525429571,
+  "rows": [
+    {
+      "case": "baseline",
+      "label": "Baseline",
+      "transition_eV": 2.092681232647,
+      "hole_QD_fraction": 0.0014657292483277217,
+      "hole_WL_fraction": 0.9662584035077826,
+      "inplane_M2": 1.292964700424005e-06,
+      "electron_z_nm": null,
+      "hole_z_nm": null,
+      "electron_minus_hole_z_nm": 5.1226265776942235,
+      "static_potential_contribution_to_transition_eV": -0.9975549050718916,
+      "difference_from_baseline_eV": 0.0,
+      "difference_from_TRPL_eV": -0.24614229278257094
+    },
+    {
+      "case": "1541_shape_low",
+      "label": "Shape \u00b7 low",
+      "transition_eV": 2.251989935101,
+      "hole_QD_fraction": 0.0005694800811721834,
+      "hole_WL_fraction": 0.9503353544943832,
+      "inplane_M2": 3.6042738613391076e-05,
+      "electron_z_nm": 19.019579624519828,
+      "hole_z_nm": 15.052185077310956,
+      "electron_minus_hole_z_nm": 3.9673945472088685,
+      "static_potential_contribution_to_transition_eV": -0.8559761880411284,
+      "difference_from_baseline_eV": 0.15930870245400008,
+      "difference_from_TRPL_eV": -0.08683359032857085
+    },
+    {
+      "case": "1541_shape_mid",
+      "label": "Shape \u00b7 mid",
+      "transition_eV": 2.099858210851,
+      "hole_QD_fraction": 0.001114716361896184,
+      "hole_WL_fraction": 0.9636867148321808,
+      "inplane_M2": 2.722808525271571e-06,
+      "electron_z_nm": 19.898673859108413,
+      "hole_z_nm": 15.107316702542958,
+      "electron_minus_hole_z_nm": 4.7913571565654545,
+      "static_potential_contribution_to_transition_eV": -0.9979793146883793,
+      "difference_from_baseline_eV": 0.007176978203999873,
+      "difference_from_TRPL_eV": -0.23896531457857106
+    },
+    {
+      "case": "1541_qd_in22",
+      "label": "QD In 22%",
+      "transition_eV": 2.212558320323,
+      "hole_QD_fraction": 0.0008826561598177712,
+      "hole_WL_fraction": 0.9618370751661406,
+      "inplane_M2": 2.2678481155028647e-06,
+      "electron_z_nm": 20.209650702900948,
+      "hole_z_nm": 15.094574101712146,
+      "electron_minus_hole_z_nm": 5.115076601188803,
+      "static_potential_contribution_to_transition_eV": -0.9280920470215513,
+      "difference_from_baseline_eV": 0.11987708767600003,
+      "difference_from_TRPL_eV": -0.1262652051065709
+    },
+    {
+      "case": "1541_wl_thick",
+      "label": "WL 2.16 nm",
+      "transition_eV": 2.065801733408,
+      "hole_QD_fraction": 0.00029570125685745934,
+      "hole_WL_fraction": 0.967647265043531,
+      "inplane_M2": 5.08811910116617e-07,
+      "electron_z_nm": 20.757323498217644,
+      "hole_z_nm": 15.385842711178084,
+      "electron_minus_hole_z_nm": 5.371480787039563,
+      "static_potential_contribution_to_transition_eV": -1.0258243076283553,
+      "difference_from_baseline_eV": -0.026879499239000015,
+      "difference_from_TRPL_eV": -0.27302179202157095
+    },
+    {
+      "case": "1541_wl_in17",
+      "label": "WL In 17%",
+      "transition_eV": 2.1440002367239996,
+      "hole_QD_fraction": 0.004862906633312682,
+      "hole_WL_fraction": 0.9675595974342811,
+      "inplane_M2": 1.8852024524869848e-06,
+      "electron_z_nm": 20.274705213379367,
+      "hole_z_nm": 15.201476866820272,
+      "electron_minus_hole_z_nm": 5.073228346559097,
+      "static_potential_contribution_to_transition_eV": -0.9543949620888829,
+      "difference_from_baseline_eV": 0.05131900407699952,
+      "difference_from_TRPL_eV": -0.19482328870557142
+    }
+  ],
+  "method": "For comparable sensitivity use ground electron and highest valence state in each native output. Excited states and occupation may differ. Compute energy differences inside each same-case reference. Position and electrostatic contribution use the probability-weighted native potential, trilinearly interpolated. Static contribution is a fixed-density expectation, not an estimate of a zero-field solve. No broadening, exciton correction, shift or fit."
+}

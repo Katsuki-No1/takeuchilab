@@ -1,0 +1,71 @@
+{
+  "sample_id": "synthetic-example",
+  "measurements": [
+    {
+      "id": "pulse_example",
+      "sample_id": "synthetic-example",
+      "cohort": "illustration",
+      "temperature_K": 100,
+      "al_fraction": 0.1,
+      "kind": "trpl",
+      "source": {
+        "format": "inline",
+        "time_ns": [-10, 0, 10, 20, 30, 40, 50, 60, 70, 80],
+        "wavelength_nm": [500, 520, 540]
+      },
+      "analysis_time_ns": [-10, 80],
+      "time_bin_signal": "integral",
+      "excitation": {
+        "time_zero_ns": 0,
+        "pulse_width_ns": 0,
+        "injection": {"B": 1}
+      },
+      "irf": {"mode": "gaussian", "sigma_ns": 1},
+      "optics": {
+        "spectra": {"B": {"center_eV": 2.38, "sigma_eV": 0.1}},
+        "spectrometer_fwhm_eV": 0.002
+      },
+      "background": {"mode": "fixed", "value": 0},
+      "gain": 1
+    },
+    {
+      "id": "cw_example",
+      "sample_id": "synthetic-example",
+      "cohort": "illustration",
+      "temperature_K": 100,
+      "al_fraction": 0.1,
+      "kind": "cwpl",
+      "source": {"format": "inline", "wavelength_nm": [520]},
+      "generation": {"B": 0.02},
+      "optics": {
+        "spectra": {"B": {"center_eV": 2.38, "sigma_eV": 0.1}},
+        "energy_bounds_eV": [[2.1, 2.65]]
+      },
+      "background": {"mode": "fixed", "value": 0},
+      "gain": 1
+    }
+  ],
+  "models": {
+    "two_state": {
+      "topology": "two_state",
+      "parameters": {
+        "escape_scale": {"value": 0.2, "bounds": [0, 1]},
+        "activation": {"value": 0.015}
+      },
+      "removal_ns_inv": {"B": 0.04, "W": 0.03},
+      "radiative_ns_inv": {"B": 0.015},
+      "rates_ns_inv": {
+        "B:W": {
+          "prefactor_ns_inv": {"parameter": "escape_scale"},
+          "activation_eV": {"parameter": "activation"}
+        },
+        "W:B": 0.05
+      }
+    },
+    "one_state": {
+      "topology": "single_decay",
+      "removal_ns_inv": {"B": 0.04},
+      "radiative_ns_inv": {"B": 0.015}
+    }
+  }
+}

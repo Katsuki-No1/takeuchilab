@@ -1,0 +1,360 @@
+{
+  "large": "1541_xyp95",
+  "small": "1541_xyp75",
+  "method": "Trilinearly interpolate the large-box valence spinor on the small-box coordinates. Sum complex amplitude products over all six components before taking the squared modulus. Trapezoidal volume integration; normalize by the norm of the restricted large-box state. Sum overlaps across all small-domain states within 25 meV of the large-domain state to reduce sensitivity to degeneracy.",
+  "rows": [
+    {
+      "role": "e1_largest_QD_hole",
+      "large_h": 143,
+      "large_h_eV": -0.724894058054,
+      "right_weight_in_left_box": 0.7152118710896946,
+      "sum_window_projection": 0.7050607632772231,
+      "three_strongest": [
+        {
+          "h": 140,
+          "eV": -0.723354411285,
+          "delta_from_larger_eV": 0.0015396467689999804,
+          "projection_weight": 0.33502260392237004
+        },
+        {
+          "h": 139,
+          "eV": -0.723354411285,
+          "delta_from_larger_eV": 0.0015396467689999804,
+          "projection_weight": 0.1735838167865938
+        },
+        {
+          "h": 94,
+          "eV": -0.702102494257,
+          "delta_from_larger_eV": 0.02279156379699998,
+          "projection_weight": 0.08105490388388804
+        }
+      ],
+      "all_window_states": [
+        {
+          "h": 91,
+          "eV": -0.700034248948,
+          "delta_from_larger_eV": 0.02485980910599994,
+          "projection_weight": 1.2475821145932122e-18
+        },
+        {
+          "h": 92,
+          "eV": -0.700034248948,
+          "delta_from_larger_eV": 0.02485980910599994,
+          "projection_weight": 1.0498353424876387e-19
+        },
+        {
+          "h": 93,
+          "eV": -0.702102494257,
+          "delta_from_larger_eV": 0.02279156379699998,
+          "projection_weight": 0.009391858479556179
+        },
+        {
+          "h": 94,
+          "eV": -0.702102494257,
+          "delta_from_larger_eV": 0.02279156379699998,
+          "projection_weight": 0.08105490388388804
+        },
+        {
+          "h": 95,
+          "eV": -0.70226291321,
+          "delta_from_larger_eV": 0.022631144843999973,
+          "projection_weight": 1.106128436657704e-18
+        },
+        {
+          "h": 96,
+          "eV": -0.70226291321,
+          "delta_from_larger_eV": 0.022631144843999973,
+          "projection_weight": 1.2509695253667664e-16
+        },
+        {
+          "h": 97,
+          "eV": -0.702856231578,
+          "delta_from_larger_eV": 0.022037826475999944,
+          "projection_weight": 4.906063722520151e-18
+        },
+        {
+          "h": 98,
+          "eV": -0.702856231578,
+          "delta_from_larger_eV": 0.022037826475999944,
+          "projection_weight": 4.8855085375001034e-17
+        },
+        {
+          "h": 99,
+          "eV": -0.702932693744,
+          "delta_from_larger_eV": 0.021961364309999953,
+          "projection_weight": 0.0004387006313643459
+        },
+        {
+          "h": 100,
+          "eV": -0.702932693744,
+          "delta_from_larger_eV": 0.021961364309999953,
+          "projection_weight": 0.0005668701983786493
+        },
+        {
+          "h": 101,
+          "eV": -0.70388806759,
+          "delta_from_larger_eV": 0.02100599046399998,
+          "projection_weight": 1.0116454629665031e-17
+        },
+        {
+          "h": 102,
+          "eV": -0.70388806759,
+          "delta_from_larger_eV": 0.02100599046399998,
+          "projection_weight": 1.1396401779168965e-17
+        },
+        {
+          "h": 103,
+          "eV": -0.703933448971,
+          "delta_from_larger_eV": 0.020960609083000015,
+          "projection_weight": 0.0010375520896144406
+        },
+        {
+          "h": 104,
+          "eV": -0.703933448971,
+          "delta_from_larger_eV": 0.020960609083000015,
+          "projection_weight": 0.0019173655983690727
+        },
+        {
+          "h": 105,
+          "eV": -0.704876312023,
+          "delta_from_larger_eV": 0.020017746030999928,
+          "projection_weight": 3.826555284399131e-18
+        },
+        {
+          "h": 106,
+          "eV": -0.704876312023,
+          "delta_from_larger_eV": 0.020017746030999928,
+          "projection_weight": 1.7977844712678404e-19
+        },
+        {
+          "h": 107,
+          "eV": -0.705737775227,
+          "delta_from_larger_eV": 0.019156282826999993,
+          "projection_weight": 5.746883636032196e-20
+        },
+        {
+          "h": 108,
+          "eV": -0.705737775227,
+          "delta_from_larger_eV": 0.019156282826999993,
+          "projection_weight": 4.1450336775185594e-19
+        },
+        {
+          "h": 109,
+          "eV": -0.705960294105,
+          "delta_from_larger_eV": 0.018933763948999927,
+          "projection_weight": 6.01265661954789e-05
+        },
+        {
+          "h": 110,
+          "eV": -0.705960294105,
+          "delta_from_larger_eV": 0.018933763948999927,
+          "projection_weight": 5.6772658157214985e-05
+        },
+        {
+          "h": 111,
+          "eV": -0.706854796488,
+          "delta_from_larger_eV": 0.018039261565999998,
+          "projection_weight": 0.0037738307802798795
+        },
+        {
+          "h": 112,
+          "eV": -0.706854796488,
+          "delta_from_larger_eV": 0.018039261565999998,
+          "projection_weight": 0.0019486384170621747
+        },
+        {
+          "h": 113,
+          "eV": -0.709775998993,
+          "delta_from_larger_eV": 0.015118059060999944,
+          "projection_weight": 0.00043796243088038933
+        },
+        {
+          "h": 114,
+          "eV": -0.709775998993,
+          "delta_from_larger_eV": 0.015118059060999944,
+          "projection_weight": 2.870269216228601e-05
+        },
+        {
+          "h": 115,
+          "eV": -0.709909372535,
+          "delta_from_larger_eV": 0.014984685519000007,
+          "projection_weight": 1.507486066565528e-17
+        },
+        {
+          "h": 116,
+          "eV": -0.709909372535,
+          "delta_from_larger_eV": 0.014984685519000007,
+          "projection_weight": 6.220150336639807e-18
+        },
+        {
+          "h": 117,
+          "eV": -0.711979065582,
+          "delta_from_larger_eV": 0.012914992472000009,
+          "projection_weight": 5.257565348043641e-19
+        },
+        {
+          "h": 118,
+          "eV": -0.711979065582,
+          "delta_from_larger_eV": 0.012914992472000009,
+          "projection_weight": 1.900385947139124e-18
+        },
+        {
+          "h": 119,
+          "eV": -0.712207255586,
+          "delta_from_larger_eV": 0.012686802468000025,
+          "projection_weight": 5.171618930397113e-06
+        },
+        {
+          "h": 120,
+          "eV": -0.712207255586,
+          "delta_from_larger_eV": 0.012686802468000025,
+          "projection_weight": 0.00030085640514477044
+        },
+        {
+          "h": 121,
+          "eV": -0.715102253016,
+          "delta_from_larger_eV": 0.009791805038000034,
+          "projection_weight": 8.771933282891351e-19
+        },
+        {
+          "h": 122,
+          "eV": -0.715102253016,
+          "delta_from_larger_eV": 0.009791805038000034,
+          "projection_weight": 1.7012204298526505e-19
+        },
+        {
+          "h": 123,
+          "eV": -0.715411141513,
+          "delta_from_larger_eV": 0.009482916540999975,
+          "projection_weight": 6.011626184495936e-09
+        },
+        {
+          "h": 124,
+          "eV": -0.715411141513,
+          "delta_from_larger_eV": 0.009482916540999975,
+          "projection_weight": 3.4434480337876977e-07
+        },
+        {
+          "h": 125,
+          "eV": -0.716192181869,
+          "delta_from_larger_eV": 0.008701876184999957,
+          "projection_weight": 0.0011669629839203045
+        },
+        {
+          "h": 126,
+          "eV": -0.716192181869,
+          "delta_from_larger_eV": 0.008701876184999957,
+          "projection_weight": 0.0008531843211408688
+        },
+        {
+          "h": 127,
+          "eV": -0.716232490671,
+          "delta_from_larger_eV": 0.008661567382999946,
+          "projection_weight": 4.698411941724018e-17
+        },
+        {
+          "h": 128,
+          "eV": -0.716232490671,
+          "delta_from_larger_eV": 0.008661567382999946,
+          "projection_weight": 2.1330583227717785e-16
+        },
+        {
+          "h": 129,
+          "eV": -0.717350370998,
+          "delta_from_larger_eV": 0.007543687055999948,
+          "projection_weight": 0.016540720747868293
+        },
+        {
+          "h": 130,
+          "eV": -0.717350370998,
+          "delta_from_larger_eV": 0.007543687055999948,
+          "projection_weight": 0.042740919466974434
+        },
+        {
+          "h": 131,
+          "eV": -0.717875574684,
+          "delta_from_larger_eV": 0.007018483369999995,
+          "projection_weight": 3.0530222832153572e-18
+        },
+        {
+          "h": 132,
+          "eV": -0.717875574684,
+          "delta_from_larger_eV": 0.007018483369999995,
+          "projection_weight": 6.127905634406713e-18
+        },
+        {
+          "h": 133,
+          "eV": -0.71824508265,
+          "delta_from_larger_eV": 0.0066489754040000015,
+          "projection_weight": 0.009000985657601808
+        },
+        {
+          "h": 134,
+          "eV": -0.71824508265,
+          "delta_from_larger_eV": 0.0066489754040000015,
+          "projection_weight": 0.016274884629465428
+        },
+        {
+          "h": 135,
+          "eV": -0.719561484684,
+          "delta_from_larger_eV": 0.005332573369999927,
+          "projection_weight": 3.141709569270835e-18
+        },
+        {
+          "h": 136,
+          "eV": -0.719561484684,
+          "delta_from_larger_eV": 0.005332573369999927,
+          "projection_weight": 1.265695478269439e-18
+        },
+        {
+          "h": 137,
+          "eV": -0.721988501442,
+          "delta_from_larger_eV": 0.002905556611999982,
+          "projection_weight": 1.593957088881836e-17
+        },
+        {
+          "h": 138,
+          "eV": -0.721988501442,
+          "delta_from_larger_eV": 0.002905556611999982,
+          "projection_weight": 1.542685390355285e-17
+        },
+        {
+          "h": 139,
+          "eV": -0.723354411285,
+          "delta_from_larger_eV": 0.0015396467689999804,
+          "projection_weight": 0.1735838167865938
+        },
+        {
+          "h": 140,
+          "eV": -0.723354411285,
+          "delta_from_larger_eV": 0.0015396467689999804,
+          "projection_weight": 0.33502260392237004
+        },
+        {
+          "h": 141,
+          "eV": -0.723704807136,
+          "delta_from_larger_eV": 0.0011892509179999289,
+          "projection_weight": 9.19929888175341e-19
+        },
+        {
+          "h": 142,
+          "eV": -0.723704807136,
+          "delta_from_larger_eV": 0.0011892509179999289,
+          "projection_weight": 7.015336580209052e-18
+        },
+        {
+          "h": 143,
+          "eV": -0.724349922651,
+          "delta_from_larger_eV": 0.0005441354030000234,
+          "projection_weight": 0.0016295147341913651
+        },
+        {
+          "h": 144,
+          "eV": -0.724349922651,
+          "delta_from_larger_eV": 0.0005441354030000234,
+          "projection_weight": 0.007227507220683331
+        }
+      ]
+    }
+  ]
+}

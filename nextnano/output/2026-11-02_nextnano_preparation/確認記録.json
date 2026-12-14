@@ -1,0 +1,150 @@
+{
+  "activity_date_jst": "2026-11-02",
+  "scope": "目的・データ・環境・必要パラメータ・シミュレーション手法の調査。新規物理計算やPL再解析は実施しない。",
+  "metadata_inspection_only": true,
+  "data_processing_performed": false,
+  "sources": [
+    {
+      "kind": "CWPL資料",
+      "path": "/home/clann/takeuchilab/data_PL/analysed_data/CWPL/1537_CW_未完成.pptx",
+      "exists": true,
+      "bytes": 602609,
+      "sha256": "e98c6013b59d316959f89d1786d5e4dba3a4c8effcb8d6335bc2deb2059b1aea",
+      "measurement_count_if_checked": null,
+      "note": "1537のCWPL保存資料。既存監査とのSHA-256一致を確認。"
+    },
+    {
+      "kind": "CWPL既存解釈",
+      "path": "/home/clann/takeuchilab/data_PL/analysed_data/CWPL/1537_spectral_bands/1537_CWPL_帯域解析と考察.md",
+      "exists": true,
+      "bytes": 11300,
+      "sha256": "4a9e56c979238152c7cbf70cc22ff0bbd181121060fd65a9eaf324bd1d9b6a19",
+      "measurement_count_if_checked": null,
+      "note": "固定帯域は物理的に同一のQD群ではないと記載。"
+    },
+    {
+      "kind": "CWPL既存フィット",
+      "path": "/home/clann/takeuchilab/data_PL/analysed_data/CWPL/1537_gaussian_model_selection/1537_CWPL_gaussian_model_selection.md",
+      "exists": true,
+      "bytes": 6684,
+      "sha256": "d2462cac8773023cfe4ec878e446bab2bc8e8b404ce926d468c6c655ac2b1066",
+      "measurement_count_if_checked": null,
+      "note": "合計3成分はQD候補2個＋背景1個。今回のQD3群の実験的同定とは扱わない。"
+    },
+    {
+      "kind": "TEM測定表",
+      "path": "/home/clann/takeuchilab/TEM_QD/量子ドットのTEM解析/Kimura_QD_results_merged.csv",
+      "exists": true,
+      "bytes": 3147,
+      "sha256": "fff4dd61a2dc80db001b55fbb8e55137e1b9dc963a72ba70b13e30e68b422796",
+      "measurement_count_if_checked": 27,
+      "note": "1537という対応は本人の指定。高さ・直径の列と行数を確認。"
+    },
+    {
+      "kind": "TEM測定表",
+      "path": "/home/clann/takeuchilab/TEM_QD/量子ドットのTEM解析/1541_10nm_5nm_Jun.csv",
+      "exists": true,
+      "bytes": 4360,
+      "sha256": "b0b9c0a4d705436bfdb25fc1bd64f95db5230c0275909396e4f380de77872c72",
+      "measurement_count_if_checked": 39,
+      "note": "1541。高さ・直径の列と行数を確認。"
+    },
+    {
+      "kind": "TEM測定表",
+      "path": "/home/clann/takeuchilab/TEM_QD/量子ドットのTEM解析/1542.xlsx",
+      "exists": true,
+      "bytes": 12590,
+      "sha256": "63451b097dd12d5c8383bd4398ab826fe4db879211e975f805742ae0cb49d083",
+      "measurement_count_if_checked": 36,
+      "note": "1542。先頭シートと有効なD_nm/h_nm数値対をread_onlyで確認。"
+    },
+    {
+      "kind": "環境確認記録",
+      "path": "/home/clann/takeuchilab/nextnano/output/2026-11-02_QD_PL_PLE_feasibility/capability_checks/manifest.json",
+      "exists": true,
+      "bytes": 4071,
+      "sha256": "87f52094f63b2e75883efcf07c58f39db6146f413866a9d2d442cbafe20ab95a",
+      "measurement_count_if_checked": null,
+      "note": "同日のバージョン表示・公式3D入力2件の構文チェック記録を再利用。"
+    },
+    {
+      "kind": "文献参照表",
+      "path": "/home/clann/takeuchilab/nextnano/input/2026-11-02_III-N_literature_params/prams.csv",
+      "exists": true,
+      "bytes": 9458,
+      "sha256": "ae21cec25468200856e75d005e4a743d1531aba2efe0d26a5cccdf4b28c42138",
+      "measurement_count_if_checked": null,
+      "note": "既存の格子定数・バンドギャップ表。今回は変更・数値追加なし。"
+    }
+  ],
+  "trpl_file_inventory": [
+    {
+      "directory": "/home/clann/takeuchilab/data_PL/2026/2026-07-1537",
+      "candidate_file_count": 16,
+      "example": "/home/clann/takeuchilab/data_PL/2026/2026-07-1537/2026.7.15(1537励起光依存本測定)/1537/1537_15K_Trigger0.5mW_100uW_500ns_slit100um_15000frames_420LPF_grating500nm_center125nm_gain10__49counts.img",
+      "verification": "ファイル配置のみ確認。画像内容・測定条件の再検証・積分・寿命フィットは未実施。"
+    },
+    {
+      "directory": "/home/clann/takeuchilab/data_PL/2026/2026-07-27-1541",
+      "candidate_file_count": 12,
+      "example": "/home/clann/takeuchilab/data_PL/2026/2026-07-27-1541/励起高強度比較/1541_10K_Trigger0.5mW_1600uW_1us_slit100um_15000frames_420LPF_grating500nm_center130nm_gain10__49counts.img",
+      "verification": "ファイル配置のみ確認。画像内容・測定条件の再検証・積分・寿命フィットは未実施。"
+    },
+    {
+      "directory": "/home/clann/takeuchilab/data_PL/2026/2026-07-30-1542",
+      "candidate_file_count": 10,
+      "example": "/home/clann/takeuchilab/data_PL/2026/2026-07-30-1542/1542_100K_Trigger0.5mW_1mW_500ns_slit100um_15000frames_420LPF_grating500nm_center125nm_gain10__49counts.img",
+      "verification": "ファイル配置のみ確認。画像内容・測定条件の再検証・積分・寿命フィットは未実施。"
+    }
+  ],
+  "CWPL_primary_source_hash_matches_previous_audit": true,
+  "EDS_status": "存在は本人説明。絶対InGaN組成として使えない。ファイル・定量条件は未確認。",
+  "structure_status": "本人の層順序・Al比0/10/20%・QD3層という説明。層厚の数値表・試料番号対応は未確認。",
+  "WL_status": "本人は厚さをある程度把握。数値・範囲・測定条件は未共有。",
+  "PLE_status": "実測データは今回の手持ちとして未提示。未測定とは断定しない。",
+  "environment": {
+    "WSL_kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "WSL_system_python": "3.12.3",
+    "WSL_logical_processors": 8,
+    "WSL_memory": {
+      "MemTotal": "6965476 kB",
+      "MemAvailable": "6247616 kB"
+    },
+    "Windows_observed_logical_processors": 8,
+    "Windows_observed_total_memory_GiB": 13.74,
+    "Windows_observed_free_memory_GiB": 2.18,
+    "memory_note": "一時点の可変量。Windows exeの容量判断にWSL空きメモリを代用しない。3D本番時のメモリ使用量は未検証。",
+    "installation_windows": "C:\\Program Files\\nextnano\\2026_05_19",
+    "license_file_exists": true,
+    "license_contents_read": false,
+    "nextnanopy_in_WSL_system_python": false,
+    "other_python_environments_checked": false,
+    "package_installation_performed": false,
+    "prior_version_records": [
+      {
+        "action": "version",
+        "product": "nextnano3",
+        "exit_code": 0,
+        "version_line": "nextnano3 - next generation 3D nano device simulator (version 2.7.2)"
+      },
+      {
+        "action": "version",
+        "product": "nextnano++",
+        "exit_code": 0,
+        "version_line": "nextnano++ 2.4.27 from 2025-12-11 (library 2025-07-29)"
+      }
+    ],
+    "prior_parser_records": [
+      {
+        "input_filename": "QD_GaN_Andreev_PRB_2000_3D_nn3.nn3",
+        "exit_code": 0,
+        "limitation": "Syntax parsing only; no strain, Poisson, eigenstates, optical transitions, exciton, or PLE numerical calculation performed."
+      },
+      {
+        "input_filename": "QD_GaN_Andreev_PRB_2000_3D_nn3_WL-only.nn3",
+        "exit_code": 0,
+        "limitation": "Syntax parsing only; no strain, Poisson, eigenstates, optical transitions, exciton, or PLE numerical calculation performed."
+      }
+    ]
+  }
+}

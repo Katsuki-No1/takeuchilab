@@ -1,0 +1,19 @@
+{
+  "sample": "1541",
+  "quantity": "areal dot density, per active layer",
+  "unit": "cm^-2",
+  "operator": ">",
+  "lower_bound": 30000000000.0,
+  "dots_per_layer_cell": 1,
+  "square_cell": true,
+  "L_exclusive_upper_nm": 57.735026918962575,
+  "default_lateral_period_nm": 46.0,
+  "default_equivalent_cm-2": 47258979206.04915,
+  "sample_measured_value": null,
+  "source": "user instruction 2026-12-12 and growth information slide 3, series-level bound",
+  "growth_slides": "/mnt/c/Users/clann/Documents/takeuchi_lab/学会/学会data/InGaNQD(2025)/Growth conditions of InGaN QDs samples .pptx",
+  "growth_slides_sha256": "f67ffddbfb2a9c96d8c1d6def14d6d33de53f76d3bcecfcfd50034bff61ae0cb",
+  "structure_pdf": "/mnt/c/Users/clann/OneDrive/sample_structureA-C.pdf",
+  "structure_pdf_sha256": "a774c71a7652e412118b29076d9d0eb06b2b2580520f5974ded5e98dbe00441a",
+  "note": "46 nm retained for traceability only. 57.5 nm is a grid-matched near-bound sensitivity. Do not infer a pair distance, volume density or carrier density."
+}
