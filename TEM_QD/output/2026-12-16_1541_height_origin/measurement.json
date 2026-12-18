@@ -1,0 +1,80 @@
+{
+  "source": "TEM_QD/量子ドットのTEM解析/1541_10nm_5nm_Jun.csv",
+  "source_sha256": "b0b9c0a4d705436bfdb25fc1bd64f95db5230c0275909396e4f380de77872c72",
+  "examples": [
+    {
+      "line": 6,
+      "source": "/mnt/c/Users/clann/Documents/takeuchi_lab/学会/学会data/InGaNQD(2025)/InGaN QD TEM/1541/dm3+tif/Camera 630 kx Ceta_BM-Ceta.tif",
+      "sha256": "321ffad33d5f2b6a52f04338a2dbed559a16381d258fa2055c3a13593a320321",
+      "row": [
+        "5",
+        "QD_5",
+        "Camera 630 kx Ceta_BM-Ceta.tif",
+        "382.5",
+        "1407",
+        "501",
+        "111",
+        "16.557",
+        "60.904",
+        "21.686",
+        "4.805",
+        "0.222",
+        "0.043",
+        "0.043",
+        "",
+        ""
+      ],
+      "window_xyxy": [
+        0,
+        1197,
+        822,
+        1477
+      ],
+      "ybase": 1407.0,
+      "top": 1296.0,
+      "hypothetical_wl_top": 1383.8990634755462,
+      "img_shape": [
+        2039,
+        2039,
+        3
+      ]
+    },
+    {
+      "line": 34,
+      "source": "/mnt/c/Users/clann/Documents/takeuchi_lab/学会/学会data/InGaNQD(2025)/InGaN QD TEM/1541/dm3+tif/Camera 820 kx Ceta_BM-Ceta.tif",
+      "sha256": "97ca93cf352732a713ae185b90c133c52bb378cd4c10af15960c3405ab7fe991",
+      "row": [
+        "1",
+        "QD_1",
+        "Camera 820 kx Ceta_BM-Ceta.tif",
+        "781.5",
+        "894",
+        "489",
+        "96",
+        "26.56",
+        "30.383",
+        "16.619",
+        "3.263",
+        "0.196",
+        "0.034",
+        "0.034",
+        "",
+        "5nm"
+      ],
+      "window_xyxy": [
+        341,
+        684,
+        1221,
+        964
+      ],
+      "ybase": 894.0,
+      "top": 798.0,
+      "hypothetical_wl_top": 864.5792215752375,
+      "img_shape": [
+        2034,
+        2034,
+        3
+      ]
+    }
+  ]
+}
