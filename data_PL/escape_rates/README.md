@@ -35,6 +35,7 @@ WSLのリポジトリ直下で使用する。`preflight`はデータのパスと
 |---|---|---|
 | `single_decay` | B | 1状態の比較 |
 | `two_state` | B, W | B ⇄ W |
+| `QWM` | B, W, M | QD ⇄ WL ⇄ GaN母層。任意でQD ⇄ GaN母層 |
 | `M0` | H, L | 発光2群の独立再結合 |
 | `MW` | H, L, W | H/L ⇄ W |
 | `MW_lower` | H, L, W, M- | MW＋WL ⇄ 下側GaN |
@@ -43,6 +44,30 @@ WSLのリポジトリ直下で使用する。`preflight`はデータのパスと
 | `MWGD` | H, L, W, M+, M- | MWG＋H ⇄ L |
 
 同じ観測を`models`の複数モデルへ渡せる。モデル間で状態名が変わる場合、`conditions.<観測id>`にそのモデルの`optics`・`excitation`または`generation`を指定する。観測窓・誤差・IRF・背景は共通。
+
+<a id="arrival-budget"></a>
+
+### QDに到達する前後の収支（2026-12-19）
+
+[QWMのひな形](QWM.model.template.json)は1モデル分。`models`の下の任意の名前に割り当てる。未確定の値は`null`。B、W、MはQD、WL、母層。方向別に分ける場合は既存のMWG等のH・LとM+・M−にも同じ指定が使える。[式と適用条件](../../研究日誌/熱脱出の最終モデル設計メモ.md#dos-first-capture-2026-12-19)
+
+1. `partitions`は同じ種、同じエネルギー原点、共通の投影面積で指定する。低占有・群内熱化の極限で、各準位またはサブバンド端について次の面密度に `degeneracy` と exp(−E/kBT) を掛けて足す。0Dは `dot_density_cm2`、2Dは A、3Dは A^(3/2) × `thickness_nm` × 10⁻⁷。A = m kBT / (2πℏ²) × 10⁻⁴ cm⁻²、m は `dos_mass_m0` × 自由電子質量（SI）。`energy_eV` は単数または配列で、他の物性も準位ごとに指定できる。等価層やスピンは一度だけ数え、WLに厚さを再乗算しない。3Dの有効厚に母層の共有体積を重複させない。WL・GaNが混成した状態を別々に数えない。
+2. `W:B`など下りの速度を外部から与え、逆過程は`balance_from`で kᵢⱼ = kⱼᵢ Zⱼ/Zᵢ とする。絶対捕獲速度は状態数比だけから得られない。生成・消滅には適用しない。BからMの直接経路は初期ひな形では無効。必要な対照でのみ`M:B`と`B:M`を加える。
+3. CWでは観測条件の`generation`、パルスでは`excitation.injection`に生成量を指定する。例えば母層起点の単位応答は`{"M": 1}`。まずB、W、Mを起点別に確認し、吸収・照射条件と整合する重みで合成する。未吸収光を含めない。母層生成の割合を実験値として固定していない。
+4. `radiative_ns_inv`、`nonradiative_ns_inv`、`outflow_ns_inv`の和が不可逆除去率。明示した移動は含めない。省略した成分は0。旧形式の`removal_ns_inv`と非放射・流出の個別指定は併用できない。旧形式で収支を求めると放射以外の残差は非放射に一括され、外部流出と識別できない。`qd_only: true`は観測重みからW・Mを除く。これらの放射は物理収支に残る。経験的な`optics.weights`は放射率を含む校正済みの観測係数として扱う。
+5. `arrival_budget: true`で`arrays.npz`のモデル・測定ごとに以下を追加。全て無限時間での生成1個当たりの量。有限窓の通過回数、実測光子数、内部量子効率の実測値と区別する。電子・正孔を個別に追うとき、片方の到達は発光可能な対の成立を保証しない。
+
+|出力|読み方|
+|---|---|
+|`states`, `source_fraction`, `log_partitions`|状態順、生成割合、指定した場合の ln Z |
+|`first_qd_by_state`, `first_qd_fraction`, `never_qd_fraction`|QD直接生成を含む初回到達先と合計、未到達分。後二者の和は1 |
+|`never_qd_radiative`, `never_qd_nonradiative`, `never_qd_outflow`|初回到達前に放射、非放射、領域外流出で終わった内訳 |
+|`first_exit_by_state`, `first_recapture_by_state`, `recaptured_fraction`|QD集合からの初回脱出先、最初の戻り先、戻った割合。群内のH⇄Lを除く |
+|`recapture_given_exit`, `qd_yield_given_arrival`|初回脱出後に戻る条件付き確率、初回到達後のQD発光収率。分母0の場合は出力しない |
+|`emitted_by_state`, `nonradiative_by_state`, `outflow_by_state`|往復を含む最終転帰。全状態の3種の合計は1 |
+|`qd_photon_yield`, `total_photon_yield`|QD光子収率と全状態の光子収率。前者は到達率×到達後の条件付き収率 |
+
+### 旧形式と共通の設定
 
 `removal_ns_inv`は放射を含む全除去率。明示したGaNへの移動はここから除く。`radiative_ns_inv`はその内訳で、全除去率以下の値。`rates_ns_inv`は`"W:M-"`のように方向を指定し、省略した枝は0になる。時間はns、エネルギーはeV。速度は定数、`prefactor_ns_inv`と`activation_eV`によるArrhenius型、または`target_minus_origin_eV`・`distance_nm`・`localization_nm`を追加したホッピング候補を使用できる。エネルギー差の符号とキャリアの帰属は設定に記録する。
 

@@ -233,6 +233,21 @@ def rate_value(value, spec):
     return rates.thermal_rate(pre, barrier, temperature)
 
 
+def partition_logs(model, temperature):
+    groups = model["partitions"]
+    if any("dimension" in g for g in groups.values()):
+        if not all("dimension" in g for g in groups.values()):
+            raise ValueError("do not mix sheet densities with unspecified state counts")
+        return {s: rates.log_sheet_partition(g, temperature) for s, g in groups.items()}
+    return {s: rates.log_partition(g["energy_eV"], g["state_count"], temperature)
+            for s, g in groups.items()}
+
+
+def channel(model, spec, states, name):
+    return state_vector({s: rate_value(v, spec) for s, v in model.get(name, {}).items()},
+                        states, name)
+
+
 def kinetic_model(model, spec):
     states, allowed = rates.MODELS[model["topology"]]
     definition = model.get("rates_ns_inv", {})
@@ -240,6 +255,7 @@ def kinetic_model(model, spec):
         raise ValueError(f"unsupported transition in {model['topology']}")
     routes = {key: rate_value(value, spec) for key, value in definition.items()
               if not (isinstance(value, dict) and "balance_from" in value)}
+    partitions = None
     for edge, value in definition.items():
         if not isinstance(value, dict) or "balance_from" not in value:
             continue
@@ -247,14 +263,20 @@ def kinetic_model(model, spec):
         reverse = value["balance_from"]
         if reverse != f"{target}:{origin}" or reverse not in routes:
             raise ValueError(f"{edge}: balance_from must be an explicit reverse edge")
-        partitions = model["partitions"]
-        log_z = [rates.log_partition(partitions[s]["energy_eV"], partitions[s]["state_count"],
-                                     spec["temperature_K"]) for s in (origin, target)]
-        routes[edge] = float(np.exp(np.log(routes[reverse]) + log_z[1] - log_z[0])
-                             ) if routes[reverse] > 0 else 0.
-    removal = {key: rate_value(value, spec) for key, value in model["removal_ns_inv"].items()}
+        if partitions is None:
+            partitions = partition_logs(model, spec["temperature_K"])
+        routes[edge] = (float(np.exp(np.log(routes[reverse]) + partitions[target]
+                                     - partitions[origin])) if routes[reverse] else 0.)
+    radiative = channel(model, spec, states, "radiative_ns_inv")
+    if "nonradiative_ns_inv" in model or "outflow_ns_inv" in model:
+        if "removal_ns_inv" in model:
+            raise ValueError("choose total removal or explicit channels, not both")
+        nonrad = channel(model, spec, states, "nonradiative_ns_inv")
+        outflow = channel(model, spec, states, "outflow_ns_inv")
+        removal = dict(zip(states, radiative + nonrad + outflow))
+    else:
+        removal = {key: rate_value(value, spec) for key, value in model["removal_ns_inv"].items()}
     generator, transfer, loss = rates.population_matrix(states, removal, routes)
-    radiative = state_vector(model.get("radiative_ns_inv", {}), states, "radiative rates")
     if np.any(radiative > loss):
         raise ValueError("radiative rate must be included in total removal")
     return states, generator, transfer, loss, radiative
@@ -284,6 +306,9 @@ def predict(model, measurement, parameters, *, details=False):
                                   rates.HC_EV_NM / edges_nm[:-1]))
         optics["energy_bounds_eV"] = bounds[measurement.wavelength_mask]
     weights, fp = rates.spectral_weights(optics, measurement.wavelength, states, radiative)
+    qd_mask = np.array([s in ("H", "L", "B") for s in states])
+    if model.get("qd_only", False):
+        weights[:, ~qd_mask] = 0.
     gain = float(rates.nonnegative(spec["gain"], "detection gain"))
     background = spec["background"].get("value", 0.)
     if spec["kind"] == "cwpl":
@@ -324,6 +349,13 @@ def predict(model, measurement, parameters, *, details=False):
         "before_irf": internal, "mode_decay_ns_inv": -response.eigenvalues,
         "background": np.broadcast_to(background, result.shape),
     }
+    if model.get("arrival_budget", False):
+        source = generation if spec["kind"] == "cwpl" else injection
+        outflow = channel(model, spec, states, "outflow_ns_inv")
+        detail.update(rates.arrival_budget(generator, source, qd_mask, radiative, outflow))
+        if "partitions" in model:
+            logs = partition_logs(model, spec["temperature_K"])
+            detail["log_partitions"] = np.array([logs[s] for s in states])
     if cumulative is not None:
         detail["passages_in_window"] = cumulative[None, :] * transfer
         detail["removal_in_window"] = cumulative * loss

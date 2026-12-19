@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.constants import Boltzmann, electron_mass, hbar
 from scipy.linalg import expm
 from scipy.special import logsumexp, ndtr
 
@@ -15,6 +16,7 @@ LOWER = ("W:M-", "M-:W")
 DIRECT = ("H:L", "L:H")
 MODELS = {
     "two_state": (("B", "W"), ("B:W", "W:B")),
+    "QWM": (("B", "W", "M"), ("B:W", "W:B", "M:W", "W:M", "B:M", "M:B")),
     "single_decay": (("B",), ()),
     "M0": (("H", "L"), ()),
     "MW": (("H", "L", "W"), WL),
@@ -48,6 +50,105 @@ def log_partition(energies_eV, state_counts, temperature_K):
     if not np.isfinite(temperature_K) or temperature_K <= 0 or not len(energy):
         raise ValueError("partition needs states and positive temperature")
     return logsumexp(np.log(weights) - energy / (KB_EV_K * temperature_K))
+
+
+def log_sheet_partition(group, temperature_K):
+    """Boltzmann-weighted states per cm², per carrier species and common energy zero.
+
+    Inputs are per level/subband. Multiplicity includes spin, valley and any
+    equivalent layers actually represented. Each 3D slab is counted only once.
+    """
+    if not np.isfinite(temperature_K) or temperature_K <= 0:
+        raise ValueError("positive temperature required")
+    dim = group["dimension"]
+    if dim not in (0, 2, 3):
+        raise ValueError("dimension must be 0, 2 or 3")
+    fields = {0: {"dot_density_cm2"}, 2: {"dos_mass_m0"},
+              3: {"dos_mass_m0", "thickness_nm"}}[dim]
+    if set(group) != fields | {"dimension", "energy_eV", "degeneracy"}:
+        raise ValueError(f"incorrect fields for {dim}D partition")
+    energies = np.atleast_1d(np.asarray(group["energy_eV"], dtype=float))
+    if energies.ndim != 1:
+        raise ValueError("one-dimensional list of energies required")
+
+    def positive(name):
+        v = np.broadcast_to(np.asarray(group[name], dtype=float), energies.shape)
+        if not np.isfinite(v).all() or np.any(v <= 0):
+            raise ValueError(f"{name} must contain finite positive values")
+        return v
+
+    if dim == 0:
+        count = positive("dot_density_cm2")
+    else:
+        mass = positive("dos_mass_m0") * electron_mass
+        # m*kT/(2*pi*hbar²) has dimensions m^-2. Convert before taking powers.
+        count = (mass * Boltzmann * temperature_K / (2*np.pi*hbar**2) * 1e-4)**(dim/2)
+        if dim == 3:
+            count *= positive("thickness_nm") * 1e-7
+    return log_partition(energies, count * positive("degeneracy"), temperature_K)
+
+
+def arrival_budget(generator, source, qd_mask, radiative, outflow):
+    """Infinite-horizon outcomes per generated effective excitation, not time-bin flux.
+
+    Columns are origins. Stop at first QD entry, then track the first exit
+    from the entire QD set. Direct transfers inside the set are not recaptures.
+    """
+    source = nonnegative(source, "generation")
+    q = np.asarray(qd_mask, dtype=bool)
+    if not q.any() or source.ndim != 1 or source.sum() <= 0 or q.shape != source.shape:
+        raise ValueError("need a QD set and a nonzero source")
+    initial = source / source.sum()
+    matrix = -np.asarray(generator, dtype=float)
+    radiative = nonnegative(radiative, "radiative")
+    outflow = nonnegative(outflow, "outflow")
+    if (matrix.shape != (source.size, source.size) or not np.isfinite(matrix).all()
+            or np.any(matrix[~np.eye(source.size, dtype=bool)] > 0)
+            or radiative.shape != q.shape or outflow.shape != q.shape):
+        raise ValueError("invalid generator or rate dimensions")
+    nonrad = matrix.sum(axis=0) - radiative - outflow
+    if np.any(nonrad < -1e-10):
+        raise ValueError("emission and outflow exceed total removal")
+    nonrad = np.maximum(0., nonrad)  # Roundoff in column sums only.
+
+    def residence(mask, start):
+        time = np.zeros_like(initial)
+        if np.any(start[mask]):
+            try:
+                time[mask] = np.linalg.solve(matrix[np.ix_(mask, mask)], start[mask])
+            except np.linalg.LinAlgError as exc:
+                raise ValueError("arrival budget requires transient populations") from exc
+        if not np.isfinite(time).all() or np.any(time < -1e-10):
+            raise ValueError("invalid integrated population")
+        return time
+
+    pre = residence(~q, initial)
+    first = np.where(q, initial - matrix @ pre, 0.)
+    q_visit = residence(q, first)
+    exit_to = np.where(~q, -matrix @ q_visit, 0.)
+    excursion = residence(~q, exit_to)
+    returned = np.where(q, -matrix @ excursion, 0.)
+    total = residence(np.ones_like(q), initial)
+    light = radiative * total
+    if not (np.isclose(first.sum() + (radiative + nonrad + outflow) @ pre, 1., rtol=1e-8)
+            and np.isclose((radiative + nonrad + outflow) @ total, 1., rtol=1e-8)
+            and returned.sum() <= first.sum() + 1e-9
+            and light[q].sum() <= first.sum() + 1e-9):
+        raise ValueError("arrival budget failed conservation check")
+    result = dict(
+        source_fraction=initial, first_qd_by_state=first, never_qd_radiative=pre*radiative,
+        never_qd_nonradiative=pre*nonrad, never_qd_outflow=pre*outflow,
+        first_qd_fraction=first.sum(), never_qd_fraction=(radiative + nonrad + outflow) @ pre,
+        first_exit_by_state=exit_to, first_recapture_by_state=returned,
+        recaptured_fraction=returned.sum(), emitted_by_state=light,
+        nonradiative_by_state=nonrad*total, outflow_by_state=outflow*total,
+        qd_photon_yield=light[q].sum(), total_photon_yield=light.sum(),
+    )
+    if first.sum() > 0:
+        result["qd_yield_given_arrival"] = light[q].sum()/first.sum()
+    if exit_to.sum() > 0:
+        result["recapture_given_exit"] = returned.sum()/exit_to.sum()
+    return result
 
 
 def population_matrix(states, removal, routes):

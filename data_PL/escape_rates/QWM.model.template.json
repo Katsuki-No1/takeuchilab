@@ -1,0 +1,49 @@
+{
+  "topology": "QWM",
+  "arrival_budget": true,
+  "qd_only": true,
+  "partitions": {
+    "B": {
+      "dimension": 0,
+      "energy_eV": 0,
+      "degeneracy": null,
+      "dot_density_cm2": null
+    },
+    "W": {
+      "dimension": 2,
+      "energy_eV": null,
+      "degeneracy": null,
+      "dos_mass_m0": null
+    },
+    "M": {
+      "dimension": 3,
+      "energy_eV": null,
+      "degeneracy": null,
+      "dos_mass_m0": null,
+      "thickness_nm": null
+    }
+  },
+  "rates_ns_inv": {
+    "W:B": null,
+    "B:W": {
+      "balance_from": "W:B"
+    },
+    "M:W": null,
+    "W:M": {
+      "balance_from": "M:W"
+    }
+  },
+  "radiative_ns_inv": {
+    "B": null,
+    "W": null,
+    "M": null
+  },
+  "nonradiative_ns_inv": {
+    "B": null,
+    "W": null,
+    "M": null
+  },
+  "outflow_ns_inv": {
+    "M": null
+  }
+}
