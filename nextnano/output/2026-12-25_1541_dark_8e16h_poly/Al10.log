@@ -1,0 +1,547 @@
+Exit code: -1
+Wall seconds: 5871.0921713
+nextnano++ 2.4.27 from 2025-12-11 (library 2025-07-29)
+Start time: Fri 2026-12-25, 16:38:49 (+0900)
+Simulation process uses 3 of 8 available OpenMP threads (specified via command line).
+BLAS and LAPACK libraries use 1 of 4 available threads (specified via command line).
+[Local launch, registration and path details omitted]
+      Defined 1D section 'axis' in z-direction at   x = 0  y = 0
+
+********* Simulation Grid *********
+
+Creating grid 1 using:
+    pos = -23       spacing = 1.15
+    pos = -19       spacing = 0.96
+    pos = 0         spacing = 0.96
+    pos = 19        spacing = 0.96
+    pos = 23        spacing = 1.15
+
+Creating grid 2 using:
+    pos = -23       spacing = 1.15
+    pos = -19       spacing = 0.96
+    pos = 0         spacing = 0.96
+    pos = 19        spacing = 0.96
+    pos = 23        spacing = 1.15
+
+Creating grid 3 using:
+    pos = -28       spacing = 0.25
+    pos = -27.5         spacing = 0.25
+    pos = -8        spacing = 0.9
+    pos = 0         spacing = 0.45
+    pos = 3.87019722        spacing = 0.32
+    pos = 4.07019722        spacing = 0.32
+    pos = 4.27019722        spacing = 0.32
+    pos = 4.47019722        spacing = 0.32
+    pos = 4.67019722        spacing = 0.32
+    pos = 4.87019722        spacing = 0.32
+    pos = 8.54519722        spacing = 0.42
+    pos = 8.9235216         spacing = 0.42
+    pos = 9.30184598        spacing = 0.42
+    pos = 9.68017035        spacing = 0.42
+    pos = 10.0584947        spacing = 0.42
+    pos = 10.4368191        spacing = 0.42
+    pos = 10.8151435        spacing = 0.45
+    pos = 14.6853407        spacing = 0.32
+    pos = 14.8853407        spacing = 0.32
+    pos = 15.0853407        spacing = 0.32
+    pos = 15.2853407        spacing = 0.32
+    pos = 15.4853407        spacing = 0.32
+    pos = 15.6853407        spacing = 0.32
+    pos = 19.3603407        spacing = 0.42
+    pos = 19.7386651        spacing = 0.42
+    pos = 20.1169895        spacing = 0.42
+    pos = 20.4953138        spacing = 0.42
+    pos = 20.8736382        spacing = 0.42
+    pos = 21.2519626        spacing = 0.42
+    pos = 21.630287         spacing = 0.45
+    pos = 25.5004842        spacing = 0.32
+    pos = 25.7004842        spacing = 0.32
+    pos = 25.9004842        spacing = 0.32
+    pos = 26.1004842        spacing = 0.32
+    pos = 26.3004842        spacing = 0.32
+    pos = 26.5004842        spacing = 0.32
+    pos = 30.1754842        spacing = 0.42
+    pos = 30.5538086        spacing = 0.42
+    pos = 30.9321329        spacing = 0.42
+    pos = 31.3104573        spacing = 0.42
+    pos = 31.6887817        spacing = 0.42
+    pos = 32.0671061        spacing = 0.42
+    pos = 32.4454304        spacing = 0.45
+    pos = 36.3156277        spacing = 0.32
+
+Grid dimension: 49 * 49 * 156
+Number of unique grid points: 359424
+Range in 1-direction:   -23 , ... , 23
+Range in 2-direction:   -23 , ... , 23
+Range in 3-direction:   -28 , ... , 36.3156277
+
+
+********* Rotation Matrix *********
+ 1.0000000,  0.0000000,  0.0000000
+ 0.0000000,  1.0000000,  0.0000000
+ 0.0000000,  0.0000000,  1.0000000
+
+********* Periodicity *************
+  0-direction:  periodic
+  1-direction:  periodic
+  2-direction:  not periodic
+
+
+Start initializing structure.
+Finished initializing structure.
+Structure initialization time: 0.046[s]
+
+Setting reference vacuum level to 6.3 eV.
+
+NOTE: Electron minimum density is 1 cm^-3.
+NOTE: Hole minimum density is 1 cm^-3.
+
+NOTE: Electron maximum density is 1e+30 cm^-3.
+NOTE: Hole maximum density is 1e+30 cm^-3.
+
+***** Quantum Subgrid (active) ******
+      dimensions: (-23,23) (-23,23) (0.5,35.8)
+Grid dimension: 49 * 49 * 100
+Number of unique grid points: 230400
+Range in 1-direction:   -23 , ... , 23
+Range in 2-direction:   -23 , ... , 23
+Range in 3-direction:   0.905008241 , ... , 35.6623225
+
+   spin quantization axis: (0,0,1)
+
+********* STRUCTURE OUTPUT *****************************************************
+
+Writing (final) region indices...
+Writing last material region indices...
+Writing material indices...
+
+********* START CALCULATION ****************************************************
+
+Determine dirichlet points for contacts...
+
+Performing strain minimization...
+    cg start:   1.000000000000000E-012  6.241509074460762E-008       10000
+       initial error:    107.400123045614
+    cg matmuls:          197
+    cg residual (rel,abs):   4.910862669145504E-010  5.274272549263405E-008
+
+Calculating piezoelectric charges...
+
+Calculating pyroelectric charges...
+
+Writing strain tensor (simulation system)...
+Writing piezoelectric charge density...
+Writing pyroelectric charge density...
+
+Discretizing Poisson equation...
+
+
+
+
+========= STARTING CALCULATION FOR BIAS POINT ==================================
+back  0.000000 V
+
+Determine electron Fermi level dirichlet values in contacts...
+Determine hole Fermi level dirichlet values in contacts...
+Initialize Fermi levels...
+Fermi level initial solution time: 0.146[s]
+
+Initialize contacts as charge neutral...
+
+Determine potential Dirichlet values in Schottky and ohmic contacts...
+Update contact discretization in Poisson equation...
+
+Initialize electrostatic potential...
+
+Solving nonlinear Poisson equation using classical densities...
+  Newton step: 1    6055.822840147329
+  Newton step: 2    821.0907044487982
+  Newton step: 3    136.5435720360985
+  Newton step: 4    74.73017388006369
+  Newton step: 5    44.03835680695821
+  Newton step: 6    36.22866693771201
+  Newton step: 7    30.76333596530248
+  Newton step: 8    28.57946805787379
+  Newton step: 9    26.37596162153912
+  Newton step: 10   25.26229957416555
+  Newton step: 11   23.99251106872759
+  Newton step: 12   21.42157277409795
+  Newton step: 13   17.93027656973262
+  Newton step: 14   12.65517853252765
+  Newton step: 15   1.189526112023962
+  Newton step: 16   0.1611293256353804
+  Newton step: 17   0.005806647243720732
+  Newton achieved/desired residual: 8.69987304e-06 0.00180951282
+
+Computing classical densities...
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -1.45102241
+  conduction band minimum: -0.732317757
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -0.779687464 22.8030319
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =           18         147
+        2940
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.1959648 2.31274152
+   arpack_ch_poly: iterations(ARPACK,poly,matmul) =           21         341
+        6820
+   arpack_ch_vec - converged eigenvalues:           17  of           16
+   arpack_ch_vec - used upper eigenvalues:           16
+
+
+Computing quantum densities...
+
+******  SOLVING QUANTUM-POISSON EQUATIONS *----------------------------
+*----  Terminates after:   max_iter = 30
+                        wanted residual =       1.000000000e-03[1]
+
+QUANTUM-POISSON:  iteration = 1 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    21.11839210310611
+  Newton step: 2    19.34715287134911
+  Newton step: 3    13.05677514605873
+  Newton step: 4    3.176132092532427
+  Newton step: 5    0.7316909888732409
+  Newton step: 6    0.07805080043849716
+  Newton achieved/desired residual: 0.00116372617 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.23375139
+  conduction band minimum: -1.83791709
+
+ Solving 1 approximate (subspace) 1-band real Schroedinger equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full real symmetric eigenvalue solver:           1           8
+
+ Solving 1 approximate (subspace) 6-band k.p equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full complex hermitian eigenvalue solver:           1          16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 7.926276201e+01   Residual_HDensity = 4.197731829e-27
+QUANTUM-POISSON:   Residual_potential = 1.228916698e+00
+
+QUANTUM-POISSON:  iteration = 2 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    0.001163726171621931
+  Newton achieved/desired residual: 3.03009152e-07 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.23373665
+  conduction band minimum: -1.83791213
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -1.8852818 22.0509434
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =            7          79
+        1580
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.6999931 1.2419467
+   arpack_ch_poly: iterations(ARPACK,poly,matmul) =           25         391
+        7820
+   arpack_ch_vec - converged eigenvalues:           17  of           16
+   arpack_ch_vec - used upper eigenvalues:           16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 7.236545555e+00   Residual_HDensity = 1.086673794e-40
+QUANTUM-POISSON:   Residual_potential = 2.518441867e-05
+
+QUANTUM-POISSON:  iteration = 3 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    3.573912835641999
+  Newton achieved/desired residual: 0.000946368033 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.22354225
+  conduction band minimum: -1.82529542
+
+ Solving 1 approximate (subspace) 1-band real Schroedinger equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full real symmetric eigenvalue solver:           1           8
+
+ Solving 1 approximate (subspace) 6-band k.p equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full complex hermitian eigenvalue solver:           1          16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 8.311094484e-01   Residual_HDensity = 1.990118881e-40
+QUANTUM-POISSON:   Residual_potential = 1.317813715e-01
+
+QUANTUM-POISSON:  iteration = 4 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    0.000946368032797555
+  Newton achieved/desired residual: 1.9074211e-07 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.22352655
+  conduction band minimum: -1.82528739
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -1.87265706 22.0604649
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =           10          95
+        1900
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.6965675 1.30487287
+   arpack_ch_poly: iterations(ARPACK,poly,matmul) =           22         356
+        7120
+   arpack_ch_vec - converged eigenvalues:           17  of           16
+   arpack_ch_vec - used upper eigenvalues:           16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 6.826544748e+00   Residual_HDensity = 3.782669858e-42
+QUANTUM-POISSON:   Residual_potential = 2.330223811e-05
+
+QUANTUM-POISSON:  iteration = 5 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    3.794769875154136
+  Newton achieved/desired residual: 0.00101571073 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.23355973
+  conduction band minimum: -1.83157379
+
+ Solving 1 approximate (subspace) 1-band real Schroedinger equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full real symmetric eigenvalue solver:           1           8
+
+ Solving 1 approximate (subspace) 6-band k.p equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full complex hermitian eigenvalue solver:           1          16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 8.443286088e-01   Residual_HDensity = 1.966492563e-40
+QUANTUM-POISSON:   Residual_potential = 1.300043287e-01
+
+QUANTUM-POISSON:  iteration = 6 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    0.001015710731520034
+  Newton achieved/desired residual: 1.89859607e-07 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.23354419
+  conduction band minimum: -1.83156486
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -1.8789345 22.0511208
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =           10          96
+        1920
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.7000275 1.24300086
+   arpack_ch_poly: iterations(ARPACK,poly,matmul) =           24         378
+        7560
+   arpack_ch_vec - converged eigenvalues:           17  of           16
+   arpack_ch_vec - used upper eigenvalues:           16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 7.356717087e+00   Residual_HDensity = 2.454056621e-42
+QUANTUM-POISSON:   Residual_potential = 2.299839609e-05
+
+QUANTUM-POISSON:  iteration = 7 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    3.922723854370087
+  Newton achieved/desired residual: 0.00108629382 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.22353205
+  conduction band minimum: -1.82675217
+
+ Solving 1 approximate (subspace) 1-band real Schroedinger equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full real symmetric eigenvalue solver:           1           8
+
+ Solving 1 approximate (subspace) 6-band k.p equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full complex hermitian eigenvalue solver:           1          16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 8.524975008e-01   Residual_HDensity = 1.962028267e-40
+QUANTUM-POISSON:   Residual_potential = 1.295647202e-01
+
+QUANTUM-POISSON:  iteration = 8 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    0.001086293818440336
+  Newton achieved/desired residual: 1.93934969e-07 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.2235163
+  conduction band minimum: -1.82674241
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -1.87411213 22.0604763
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =           10          95
+        1900
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.6965523 1.30474293
+   arpack_ch_poly: iterations(ARPACK,poly,matmul) =           22         355
+        7100
+   arpack_ch_vec - converged eigenvalues:           17  of           16
+   arpack_ch_vec - used upper eigenvalues:           16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 7.595106062e+00   Residual_HDensity = 3.698158700e-42
+QUANTUM-POISSON:   Residual_potential = 2.318351208e-05
+
+QUANTUM-POISSON:  iteration = 9 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    4.038943709885181
+  Newton achieved/desired residual: 0.00139801268 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.23359559
+  conduction band minimum: -1.81279007
+
+ Solving 1 approximate (subspace) 1-band real Schroedinger equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full real symmetric eigenvalue solver:           1           8
+
+ Solving 1 approximate (subspace) 6-band k.p equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full complex hermitian eigenvalue solver:           1          16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 9.159912889e-01   Residual_HDensity = 1.975271125e-40
+QUANTUM-POISSON:   Residual_potential = 1.293926254e-01
+
+QUANTUM-POISSON:  iteration = 10 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    0.001398012677669907
+  Newton achieved/desired residual: 1.86079349e-07 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.23357913
+  conduction band minimum: -1.8127784
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -1.86014807 22.0510864
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =           10          95
+        1900
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.7002068 1.24305391
+   arpack_ch_poly: iterations(ARPACK,poly,matmul) =           22         356
+        7120
+   arpack_ch_vec - converged eigenvalues:           17  of           16
+   arpack_ch_vec - used upper eigenvalues:           16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 8.016179333e+00   Residual_HDensity = 2.444910209e-42
+QUANTUM-POISSON:   Residual_potential = 2.678999047e-05
+
+QUANTUM-POISSON:  iteration = 11 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    4.313732765979993
+  Newton achieved/desired residual: 0.00161358996 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.22349722
+  conduction band minimum: -1.84160832
+
+ Solving 1 approximate (subspace) 1-band real Schroedinger equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full real symmetric eigenvalue solver:           1           8
+
+ Solving 1 approximate (subspace) 6-band k.p equation(s):
+   Solving dense hermitian eigenvalue problem (standard solver)...
+      Full complex hermitian eigenvalue solver:           1          16
+
+
+Computing quantum densities...
+
+QUANTUM-POISSON:   Residual_EDensity = 9.604301113e-01   Residual_HDensity = 1.976566900e-40
+QUANTUM-POISSON:   Residual_potential = 1.291179779e-01
+
+QUANTUM-POISSON:  iteration = 12 of 30 ----------------------------
+
+Solving nonlinear Poisson equation using predicted quantum densities...
+  Newton step: 1    0.001613589961088489
+  Newton achieved/desired residual: 1.97949413e-07 0.00180951282
+
+Solving Quantum Mechanics ---- (and calculate density)
+
+  valence band maximum: -2.22348028
+  conduction band minimum: -1.84159442
+
+ Solving 1 exact 1-band real Schroedinger equation(s):
+
+   arpack_poly - POLY: -1.88896406 22.0605106
+   arpack_rs_poly: iterations(ARPACK,poly,matmul) =            9          87
+        1740
+   arpack_rs_vec - converged eigenvalues:            9  of            8
+   arpack_rs_vec - used lower eigenvalues:            8
+
+ Solving 1 exact 6-band k.p equation(s):
+
+   arpack_poly - POLY: -34.6965103 1.30467892

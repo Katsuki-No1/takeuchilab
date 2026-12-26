@@ -1,0 +1,67 @@
+{
+  "csv": "Al10.memory.csv",
+  "sha256": "93fc4473d1727a45411e470539dfd353315e847ec766032ea090a4598399815d",
+  "rows": 2061,
+  "elapsed_at_last_row_s": 167930.326,
+  "summed_intervals_le_10s": 4179.990999999988,
+  "cumulative_cpu_s": 10460.469,
+  "gaps_over_10s": [
+    {
+      "before_s": 32.5,
+      "after_s": 912.811,
+      "gap_s": 880.311,
+      "cpu_change_s": 3.828
+    },
+    {
+      "before_s": 915.704,
+      "after_s": 1940.874,
+      "gap_s": 1025.17,
+      "cpu_change_s": 1.609
+    },
+    {
+      "before_s": 2003.249,
+      "after_s": 3831.447,
+      "gap_s": 1828.198,
+      "cpu_change_s": 2.64
+    },
+    {
+      "before_s": 3835.473,
+      "after_s": 163852.045,
+      "gap_s": 160016.57200000001,
+      "cpu_change_s": 0.125
+    }
+  ],
+  "start_available_GiB": 2.0395355224609375,
+  "os_total_GiB": 13.739498138427734,
+  "peak_working_set": {
+    "row_zero_based": 573,
+    "elapsed_s": 164912.716,
+    "shown_s": 1162.3809999999728,
+    "GiB": 2.0204544067382812
+  },
+  "sampled_peak_private": {
+    "row_zero_based": 1748,
+    "elapsed_s": 167297.204,
+    "shown_s": 3546.868999999985,
+    "GiB": 2.170703887939453
+  },
+  "min_available": {
+    "row_zero_based": 106,
+    "elapsed_s": 163965.202,
+    "shown_s": 214.86699999997717,
+    "GiB": 0.06604385375976562
+  },
+  "min_commit_headroom": {
+    "row_zero_based": 365,
+    "elapsed_s": 164491.1,
+    "shown_s": 740.7649999999928,
+    "GiB": 8.075874328613281
+  },
+  "below_350_MiB": [
+    {
+      "start_s": 163965.202,
+      "end_s": 163971.39,
+      "span_s": 6.188000000023749
+    }
+  ]
+}

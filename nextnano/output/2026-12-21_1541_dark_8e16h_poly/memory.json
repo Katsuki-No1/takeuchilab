@@ -1,0 +1,36 @@
+{
+  "csv": "Al10.memory.csv",
+  "sha256": "0a21ea446f9ae5302527a055e9f53206ea66577c815b053c55e70555e5207102",
+  "rows": 1177,
+  "elapsed_at_last_row_s": 2386.442,
+  "summed_intervals_le_10s": 2386.3790000000004,
+  "cumulative_cpu_s": 6042.078,
+  "gaps_over_10s": [],
+  "start_available_GiB": 2.8456459045410156,
+  "os_total_GiB": 13.739498138427734,
+  "peak_working_set": {
+    "row_zero_based": 44,
+    "elapsed_s": 88.991,
+    "shown_s": 88.928,
+    "GiB": 2.1355018615722656
+  },
+  "sampled_peak_private": {
+    "row_zero_based": 823,
+    "elapsed_s": 1668.871,
+    "shown_s": 1668.8080000000002,
+    "GiB": 2.1706886291503906
+  },
+  "min_available": {
+    "row_zero_based": 456,
+    "elapsed_s": 924.648,
+    "shown_s": 924.585,
+    "GiB": 0.48554229736328125
+  },
+  "min_commit_headroom": {
+    "row_zero_based": 1029,
+    "elapsed_s": 2087.226,
+    "shown_s": 2087.1630000000005,
+    "GiB": 6.709697723388672
+  },
+  "below_350_MiB": []
+}

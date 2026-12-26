@@ -1,0 +1,24 @@
+{
+  "complete": false,
+  "why": "user-requested stop during iteration 4",
+  "sha256": {
+    "Al10.nnp": "a073d8ac83847e10be7d5b6c56e118423d2aaaf7fde85bb1643ff0b5f290c205",
+    "grid_x.dat": "00f6b09976b2573c7b9a2ec03919f7983957afb9a7a061186e457aa50d4f568a",
+    "grid_y.dat": "243f94762cbb0ddf9cff13df261ec8cef75f0165ae0875bf356e06e14a00be23",
+    "grid_z.dat": "a4697a0eade22b5e9ff92f8be32b130d803f5ee25c0b54a50d8ba9f35ba3c9d2",
+    "bias_00000/iteration_quantum_poisson.dat": "c641ee2cd191ca04960ecf6de2dc63aa2921e4134f0e9c8c88e20e30982ca6b9",
+    "Structure/materials.fld": "051814b76a07c6c1f18f03b876a29952cca45df84f9e37d73614517db8fd19f6",
+    "Structure/materials_1d_axis.dat": "f45fde7ce2f7c7c784ea272cce66985e7b5fd29668d1523dab4995ebad789864",
+    "Structure/material_indices.txt": "b20c542033ed784070d12dcd22511682d86ffadfe9038bdf709b58f415b47d6b",
+    "Structure/regions_all.fld": "05fc1651928ae8cb13f8eb3acc81314a99bb15703a359284aa1b51642a500222",
+    "Structure/regions_all_1d_axis.dat": "1e46c2bcb143b876691524a1019f6ecc403f0b13bdd55c8d236ceb9463a47aec",
+    "Structure/regions_material.fld": "1b30e8ecd70b290f1ecc11bf087331f746ab13690397145d153a38651d104cf9",
+    "Structure/regions_material_1d_axis.dat": "51cec0c8e1c15f9f7f08a7ce79ae3d208aaaef964703f5548844f2714c911bf9",
+    "Strain/polarization_charge_density_piezo.fld": "4e9114ee9ee137cc558af1d9a74ede61921b9686f881d44a02cb88362107b7de",
+    "Strain/polarization_charge_density_piezo_1d_axis.dat": "a7e5b49bd64e2b7dd415ec79b9ee86045fdf417b10231d269c3dd38cf75fd37e",
+    "Strain/polarization_charge_density_pyro.fld": "8fcd2c2334478d68849ed355d4903e96890519444ca2729e5bd962169085d0bb",
+    "Strain/polarization_charge_density_pyro_1d_axis.dat": "f424362a75714f9d7f591f84fc624aefdecaed5bac4f2dedbd65a7e8ceef5f54",
+    "Strain/strain_simulation.fld": "9d7cdcb7bfde9544e46b5090fb7be799e54ae7ed4e8e47226c92384400041ce0",
+    "Strain/strain_simulation_1d_axis.dat": "b2e98f00c2d8ecc42c314ce3f1ae3afe7de9305cd2832c88ff2e562fd7d8737a"
+  }
+}

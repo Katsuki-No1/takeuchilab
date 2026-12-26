@@ -1,0 +1,65 @@
+{
+  "condition_source": null,
+  "mode": null,
+  "temperature_K": null,
+  "n_GaN_nm": null,
+  "buffer_nm": null,
+  "cap_nm": null,
+  "donors_cm3": null,
+  "donor_energy_eV": null,
+  "donor_degeneracy": null,
+  "electron_states": 24,
+  "hole_states": 48,
+  "cw": {
+    "GaN": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "WL_In10": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "QD_In40": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "Barrier_Al10": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "Barrier_Al20": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    }
+  }
+}

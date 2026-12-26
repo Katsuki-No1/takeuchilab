@@ -12,7 +12,9 @@ BASE = HERE.parent / "2026-12-03_InGaN_QD_preliminary"
 REF = HERE.parent / "2026-11-03_III-N_material_params"
 KEYS = {"GaN": "GaN", "WL_In10": "WL_In20", "QD_In40": "QD_In25",
         "Barrier_Al10": "Barrier_Al10", "Barrier_Al20": "Barrier_Al20"}
-BOX = {"x": [-20.5, 20.5], "y": [-20.5, 20.5], "z": [0.5, 35.8]}
+# The parent grid spans +/-23 nm. A smaller lateral box breaks WL periodicity.
+BOX = {"x": [-23.0, 23.0], "y": [-23.0, 23.0], "z": [0.5, 35.8]}
+STACK_TOP_NM = 36.3156276671
 CURRENTS = """currents {
     electron_mobility { low_field_model = constant }
     hole_mobility { low_field_model = constant }
@@ -99,16 +101,29 @@ def device(c, template, barrier):
                         "impurities { donor { name = ND "
                         f"energy = {c['donor_energy_eV']} degeneracy = {c['donor_degeneracy']} }} }}")
     body = body.replace(" contact { name = fermi }", "")
+    slab = f"    region {{ cuboid {{ x = {BOX['x']} y = {BOX['y']} z = "
+    top = STACK_TOP_NM + c["cap_nm"]
     if cw:
         body = body.replace("structure {", CURRENTS + "structure {\n    output_generation {}")
-        for name, a in c["cw"].items():
+
+        def generation(name):
+            rate = c["cw"][name]["generation_cm3_s"]
+            return f" generation {{ constant {{ add = no rate = {rate} }} }}"
+
+        # Only the active stack and cap are pumped. Leave the undoped buffer,
+        # n-GaN and ohmic contact dark, without imposing a carrier reflecting wall.
+        background = '    region { everywhere {} binary { name = "GaN" } }'
+        before, after = body.split(background)
+        illuminated = slab + f"[0.0,{top}] }}" + generation("GaN") + " }"
+        for name in KEYS:
+            if name == "GaN":  # Al00 spacers already have the GaN source.
+                continue
             token = f'binary {{ name = "{name}" }}'
-            body = body.replace(token, token + " generation { constant { add = no "
-                                + f"rate = {a['generation_cm3_s']} }} }}")
+            after = after.replace(token, token + generation(name))
+        body = before + background + "\n" + illuminated + after
     interface = -c["buffer_nm"]
     bottom = interface - c["n_GaN_nm"]
     contact = bottom + min(0.5, c["n_GaN_nm"]/4)
-    slab = "    region { cuboid { x = [-23,23] y = [-23,23] z = "
     lower = (slab + f"[{bottom},{interface}] }} doping {{ constant {{ name = ND "
              + f"conc = {c['donors_cm3']} }} }} }}\n"
              + slab + f"[{bottom},{contact}] }} contact {{ name = back }} }}\n")
@@ -118,11 +133,14 @@ def device(c, template, barrier):
                                   for z, step in [(bottom, .25), (contact, .25), (interface, .9)]))
     cap = c["cap_nm"]
     body = body.replace("        line { pos = 40.4456276671 spacing = 0.9 }",
-                        f"        line {{ pos = {36.3156276671 + cap} spacing = 0.9 }}" if cap else "")
+                        f"        line {{ pos = {top} spacing = 0.9 }}" if cap else "")
     body = body.replace("output_carrier_densities {}", "output_carrier_densities {} output_ionized_dopant_densities {}")
     body = body.replace("output_potential {}", "output_potential {} output_electric_field {}")
-    body = body.replace("z = [11.8851434809,24.1902869618]",
-                        f"z = {BOX['z']}\n        no_density = no\n        output_quantum_densities {{}}")
+    old_box = "x = [-20.5,20.5] y = [-20.5,20.5] z = [11.8851434809,24.1902869618]"
+    if body.count(old_box) != 1:
+        raise ValueError("review parent quantum boundaries")
+    coordinates = " ".join(f"{axis} = {BOX[axis]}" for axis in "xyz")
+    body = body.replace(old_box, coordinates + "\n        no_density = no\n        output_quantum_densities {}")
     for band, n in (("Gamma", c["electron_states"]), ("kp_6band", c["hole_states"])):
         body = body.replace(band + " { num_ev = 2 }", band + f" {{ num_ev = {n} }}")
     return body.replace("max_num = 2", f"max_num = {max(c['electron_states'], c['hole_states'])}")
@@ -164,6 +182,9 @@ def build(c, target):
         geom = parent["cases"][al]["geometry"]
         del geom["central_quantum_box_nm"]
         geom["quantum_box_nm"] = BOX
+        if BOX["x"] != [-geom["xy_half_nm"], geom["xy_half_nm"]] or BOX["y"] != BOX["x"]:
+            raise ValueError("WL quantum region must span the full lateral period")
+        geom["generation_z_nm"] = [0., STACK_TOP_NM + c["cap_nm"]] if c["mode"] == "cw" else None
         manifest["cases"][al] = dict(
             sha256=write(al, device(c, source.read_text(), barrier), names),
             geometry=geom, insertion_material=barrier, source_fraction=1.,
