@@ -1,0 +1,18 @@
+test_log_and_residual (__main__.TestGate.test_log_and_residual) ... ok
+test_missing (__main__.TestGate.test_missing) ... ok
+test_periodic (__main__.TestGate.test_periodic) ... ok
+test_real_nonconvergence (__main__.TestGate.test_real_nonconvergence) ... skipped 'local extended diagnostic'
+test_real_offset (__main__.TestGate.test_real_offset) ... skipped 'local extended diagnostic'
+test_real_tail (__main__.TestGate.test_real_tail) ... skipped 'local extended diagnostic'
+test_staged (__main__.TestGate.test_staged) ... ok
+test_vertical (__main__.TestGate.test_vertical) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK (skipped=3)
+Empty data: STOP pilot
+Empty data: STOP first
+Empty data: STOP final
+49 entries checked
+98c76fecbb1b240b11a749f289576a040dd104d97629c3be2d8cde0c5cea55fd 1541_surface_gate_2026-12-29.zip

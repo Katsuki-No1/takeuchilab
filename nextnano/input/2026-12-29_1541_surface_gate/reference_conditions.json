@@ -1,0 +1,65 @@
+{
+  "condition_source": "1541 numerical pilot ONLY. 300 K Al10 from 2026-12-18. Use bottom -8 nm GaN as buffer; top terminates on fourth barrier per growth slide (boundary assumption). ND=1e18 cm-3 and 20 nm truncated n-GaN are sensitivity settings only, not measured or inferred. Shallow Si-like donor scenario 30 meV, g=2. No pump. Three QD layers. No proof of sufficient states, substrate thickness or mesh convergence.",
+  "mode": "dark",
+  "temperature_K": 300.0,
+  "n_GaN_nm": 20.0,
+  "buffer_nm": 8.0,
+  "cap_nm": 0.0,
+  "donors_cm3": 1e+18,
+  "donor_energy_eV": 0.03,
+  "donor_degeneracy": 2,
+  "electron_states": 8,
+  "hole_states": 16,
+  "cw": {
+    "GaN": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "WL_In10": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "QD_In40": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "Barrier_Al10": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    },
+    "Barrier_Al20": {
+      "generation_cm3_s": null,
+      "mu_n_cm2_Vs": null,
+      "mu_p_cm2_Vs": null,
+      "tau_n_s": null,
+      "tau_p_s": null,
+      "nref_n_cm3": null,
+      "nref_p_cm3": null,
+      "B_cm3_s": null
+    }
+  }
+}

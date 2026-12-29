@@ -1,0 +1,13 @@
+test_log_and_residual (__main__.TestGate.test_log_and_residual) ... ok
+test_missing (__main__.TestGate.test_missing) ... ok
+test_periodic (__main__.TestGate.test_periodic) ... ok
+test_real_nonconvergence (__main__.TestGate.test_real_nonconvergence) ... ok
+test_real_offset (__main__.TestGate.test_real_offset) ... ok
+test_real_tail (__main__.TestGate.test_real_tail) ... ok
+test_staged (__main__.TestGate.test_staged) ... ok
+test_vertical (__main__.TestGate.test_vertical) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.135s
+
+OK

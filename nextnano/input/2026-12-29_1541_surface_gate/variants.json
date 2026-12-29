@@ -1,0 +1,433 @@
+{
+  "sample": "1541",
+  "bulk": {
+    "sha256": "51c73bf018b7a8f45918e1230a47c1a5a40bd06d4959179c22bbb8854b43799f",
+    "order": [
+      "GaN",
+      "WL_In10",
+      "QD_In40",
+      "Barrier_Al10",
+      "Barrier_Al20"
+    ]
+  },
+  "reference": "reference.json",
+  "cases": {
+    "trap32": {
+      "e": 32,
+      "h": 64,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "998ee44457b8bf19ab0fea813d25c3f9dcedfebe0d1bfb75718e853bf24bf732",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "trap40": {
+      "e": 40,
+      "h": 80,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "98f50bf08c1cebb490f97bceb7d0cd166552dd21edd6fd1901b50ebebc0485e0",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "trap50": {
+      "e": 50,
+      "h": 100,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "f0c79f22ec1ac1f6e69e61233eb08fe2bc7d62027fd0272cd5b39672245d0d69",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "fineTrap40": {
+      "e": 40,
+      "h": 80,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "coarse": false,
+      "alpha": 0.5,
+      "cycles": 50,
+      "sha256": "e59876af473c678ab882cd5f3e7cb97215db8f86f8058f38c4205795aa274b2e",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "fineTrap50": {
+      "e": 50,
+      "h": 100,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "coarse": false,
+      "alpha": 0.5,
+      "cycles": 50,
+      "sha256": "2d939350544c561af874c3937fb3f1ef3b078c7db5f60d0850df60e7b0c26098",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "sheet32": {
+      "e": 32,
+      "h": 32,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "alpha": 0.5,
+      "cycles": 30,
+      "sha256": "d1f921dac9cd6621c8dfa52e14a5fc19581cb991a10d65aef88ce0cda301884c",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "mix12": {
+      "e": 12,
+      "h": 24,
+      "pin": 1.0,
+      "alpha": 0.5,
+      "cycles": 30,
+      "sha256": "293291765c33508cf05ea5f8f4da973c3498bc6d3cfa1cae638b9fcbfc204578",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "step16": {
+      "e": 16,
+      "h": 32,
+      "pin": 1.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "8ca97807728295a5162de7b6b8ab1a5a85eb2774eedb7844a0148ffcf26da74c",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "cFree": {
+      "e": 0,
+      "h": 0,
+      "pin": null,
+      "classical": true,
+      "sha256": "9a6ebec003eb733578821036ed83e30257dea36cdf56e538e9961d1f95135069",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "cPin": {
+      "e": 0,
+      "h": 0,
+      "pin": 1.0,
+      "classical": true,
+      "sha256": "87b283b22a8d46d3df829bc3dbe3b1b30eb7e802884f2cc455975b51a3693e33",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "cHigh": {
+      "e": 0,
+      "h": 0,
+      "pin": 1.4,
+      "classical": true,
+      "sha256": "9288aa097358b331cfc4daff08a03a9a1a1761ce9f739870afedc060d5d67afa",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "cSheet": {
+      "e": 0,
+      "h": 0,
+      "pin": null,
+      "sheet": 1000000000000.0,
+      "classical": true,
+      "sha256": "d2d2173dbdefb4ac5a8756880a75ac7812b5d1112b872ee10beb626380fed825",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "cStrong": {
+      "e": 0,
+      "h": 0,
+      "pin": null,
+      "sheet": 5000000000000.0,
+      "classical": true,
+      "sha256": "3eed2cab43d66e47291cd1c7659e36409b91fee8984178be874cc4b4d98b947b",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "cCap": {
+      "e": 0,
+      "h": 0,
+      "pin": 1.0,
+      "cap": 3.0,
+      "classical": true,
+      "sha256": "e8d9f491c50f586a873aafa4858f97c120f68a6f7fa3e4f3e30feba2afd79725",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 9.14014348089633,
+        "cap_above_AlGaN_nm": 3.0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "mix16": {
+      "e": 32,
+      "h": 32,
+      "pin": 1.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "f18af76844f4287ad54acc4e8fb3b919535d77370f4d15961d4f01bd6a178b48",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "mix24": {
+      "e": 24,
+      "h": 48,
+      "pin": 1.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "f15620fb22470c6b0e9176c1c23be3c05b189bce48634767fe685a0650d32163",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "mix32": {
+      "e": 32,
+      "h": 64,
+      "pin": 1.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "4d71ba9fb5e69ec4382ad864b61525281bb516babbef150de89aabc673e36477",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "mix50": {
+      "e": 50,
+      "h": 100,
+      "pin": 1.0,
+      "alpha": 0.5,
+      "cycles": 36,
+      "sha256": "c066fa85e32bfa2b974325ae0467cac863e28125ab80c8fa72ce6c46664f9508",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "exact12": {
+      "e": 12,
+      "h": 24,
+      "pin": 1.0,
+      "exact": true,
+      "cycles": 16,
+      "sha256": "e092687421f8716694d30b9098fa6dda7b0aae110c6bf3f439f6b545d612fed4",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "pin12": {
+      "e": 12,
+      "h": 24,
+      "pin": 1.0,
+      "sha256": "2b73c49823c6398d56949540009fb65a1d2b8d71f3279c87d92aab5e1fbd38c3",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "pin24": {
+      "e": 24,
+      "h": 48,
+      "pin": 1.0,
+      "sha256": "681bd82269bf1f6958b9f2a8f27bff8aa351292813a458c95b248441c9127d61",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "full32": {
+      "e": 32,
+      "h": 64,
+      "pin": 1.0,
+      "coarse": false,
+      "alpha": 0.5,
+      "cycles": 50,
+      "sha256": "b3b74005e57166cd14f2400d3c92120530e8f6b28bd4cdbccf0117d70d6be91d",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    },
+    "full50": {
+      "e": 50,
+      "h": 100,
+      "pin": 1.0,
+      "coarse": false,
+      "alpha": 0.5,
+      "cycles": 50,
+      "sha256": "4cb0da28b6d44666354c891dda2b81128c46df8b82f36f9fae62067a953ab453",
+      "geometry": {
+        "lateral_nm": 24.314,
+        "apex_to_next_base_nm": 6.140143480896332,
+        "apex_to_AlGaN_nm": 2.269946256466418,
+        "apex_to_surface_nm": 6.140143480896332,
+        "cap_above_AlGaN_nm": 0,
+        "period_nm": 46.0,
+        "minimum_lateral_nm": 2.3,
+        "minimum_GaN_nm": 0.9
+      }
+    }
+  }
+}
